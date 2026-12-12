@@ -1,5 +1,5 @@
 /* ==========================================================================
-   L.I.M.E.S. 재단 아카이브 데이터 파일 (archive.js)
+   L.M.S. 재단 아카이브 데이터 파일 (archive.js)
    - 본문 작성 문법:
      1) [[텍스트]]  → 검은 검열 바 (클릭 시 숨겨진 텍스트 공개)
      2) **텍스트**  → 굵게 강조
@@ -10,7 +10,7 @@
 window.LIMES_DATA = {
   // 1. 사이트 기본 정보 (헤더·강령·하단 경고문)
   site: {
-    code: "L.I.M.E.S.",
+    code: "L.M.S.",
     fullName: "Liminal Incident Management & Entity Security",
     koreanName: "리메스 재단",
     terminalId: "TERM-KR-04 // DEEP ARCHIVE v1.0",
