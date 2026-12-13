@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LIMES // RESTRICTED ARCHIVE</title>
+  <title>LIMES // RESTRICTED SERVER</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,24 +11,24 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700;800&family=Michroma&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* 지정 컬러 팔레트 */
+      /* 지정 컬러 팔레트 — 고대비 블랙사이트 재해석 */
       --mint: #09D8C7;
-      --mint-soft: rgba(9, 216, 199, 0.12);
-      --mint-line: rgba(9, 216, 199, 0.42);
+      --mint-dim: rgba(9, 216, 199, 0.11);
+      --mint-line: rgba(9, 216, 199, 0.45);
       --slate: #17364F;
       --navy: #0D1A2F;
-      --void: #060C15;
-      --void-deep: #04070D;
+      --black: #03060B;
+      --surface: #070E19;
       --plum: #411E3A;
-      --plum-soft: rgba(65, 30, 58, 0.46);
+      --plum-dim: rgba(65, 30, 58, 0.45);
       --crimson: #BD0927;
-      --crimson-soft: rgba(189, 9, 39, 0.2);
-      --crimson-line: rgba(189, 9, 39, 0.65);
+      --crimson-dim: rgba(189, 9, 39, 0.18);
+      --crimson-line: rgba(189, 9, 39, 0.7);
       --maroon: #500A1F;
 
-      --text-main: #E7F2F3;
-      --text-sub: #9AB3C3;
-      --text-dim: #587487;
+      --text: #E9F3F4;
+      --sub: #95B0C1;
+      --dim: #546F82;
 
       --brand: 'Michroma', sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -38,8 +38,8 @@
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; height: 100%;
-      background: var(--void);
-      color: var(--text-main);
+      background: var(--black);
+      color: var(--text);
       font-family: var(--sans);
       line-height: 1.72;
       word-break: keep-all;
@@ -47,167 +47,187 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 전역 다크 그리드 + 플럼/크림슨 대기 그림자 */
+    /* 전역 블랙사이트 배경 질감 + 크림슨/플럼 심연 음영 */
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background:
-        radial-gradient(circle at 10% 10%, rgba(9, 216, 199, 0.09) 0%, transparent 38%),
-        radial-gradient(circle at 90% 18%, rgba(65, 30, 58, 0.36) 0%, transparent 44%),
-        radial-gradient(circle at 78% 92%, rgba(80, 10, 31, 0.34) 0%, transparent 45%),
-        linear-gradient(rgba(23, 54, 79, 0.24) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(23, 54, 79, 0.24) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(ellipse at 12% 0%, rgba(9, 216, 199, 0.08) 0%, transparent 40%),
+        radial-gradient(ellipse at 92% 10%, rgba(80, 10, 31, 0.34) 0%, transparent 42%),
+        radial-gradient(ellipse at 80% 100%, rgba(65, 30, 58, 0.35) 0%, transparent 45%),
+        linear-gradient(rgba(23, 54, 79, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 54, 79, 0.2) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     }
-    /* CRT 스캔라인 + 노이즈 */
     body::after {
       content: ""; position: fixed; inset: 0; z-index: 95; pointer-events: none;
       background: repeating-linear-gradient(
-        0deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 1px, transparent 1px, transparent 3px
+        0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 1px, transparent 1px, transparent 3px
       );
-      opacity: 0.38;
+      opacity: 0.4;
     }
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
 
     /* =========================================================================
-       BREACH LOADER OVERLAY (느린 복호화 + 72.4% 방화벽 차단 경고/돌파)
+       BREACH SHUTTER & LOADER (느린 침투 + 72.4% 방화벽 차단 + 100% 셔터 돌파)
        ========================================================================= */
+    #shutter-top, #shutter-bot {
+      position: fixed; left: 0; right: 0; height: 50vh; z-index: 190;
+      background: var(--black); pointer-events: none;
+      opacity: 0; visibility: hidden;
+      transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.25s ease;
+    }
+    #shutter-top { top: 0; border-bottom: 2px solid var(--mint); transform: translateY(0); }
+    #shutter-bot { bottom: 0; border-top: 2px solid var(--crimson); transform: translateY(0); }
+    #shutter-top.closed, #shutter-bot.closed { opacity: 1; visibility: visible; transform: translateY(0); }
+    #shutter-top.split { opacity: 1; visibility: visible; transform: translateY(-102%); }
+    #shutter-bot.split { opacity: 1; visibility: visible; transform: translateY(102%); }
+
     #breach-loader {
-      position: fixed; inset: 0; z-index: 200;
-      background: var(--void-deep);
-      display: flex; align-items: center; justify-content: center; padding: 24px;
+      position: fixed; inset: 0; z-index: 210;
+      background: rgba(3, 6, 11, 0.96);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
       opacity: 0; visibility: hidden; pointer-events: none;
       transition: opacity 0.22s ease, visibility 0.22s ease;
     }
-    #breach-loader.active {
-      opacity: 1; visibility: visible; pointer-events: auto;
-    }
+    #breach-loader.active { opacity: 1; visibility: visible; pointer-events: auto; }
+
     .loader-window {
-      width: 100%; max-width: 540px;
-      border: 1px solid var(--crimson-line);
-      background: rgba(13, 26, 47, 0.94);
-      box-shadow: 0 0 60px rgba(189, 9, 39, 0.22), 0 0 28px rgba(9, 216, 199, 0.12);
+      width: 100%; max-width: 580px;
+      border: 1px solid var(--slate);
+      background: linear-gradient(155deg, rgba(13, 26, 47, 0.96) 0%, rgba(3, 6, 11, 0.98) 78%);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.9), 0 0 32px rgba(9, 216, 199, 0.12);
       position: relative; overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
     .loader-top-bar {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 7px 14px; background: var(--crimson); color: #fff;
+      padding: 8px 14px; background: var(--slate); color: var(--mint);
       font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em;
+      transition: background 0.2s, color 0.2s;
     }
-    .loader-body { padding: 26px 24px 24px; }
+    .loader-body { padding: 26px 24px 24px; position: relative; }
     .loader-head {
       display: flex; align-items: center; gap: 18px; margin-bottom: 20px;
       padding-bottom: 18px; border-bottom: 1px dashed var(--slate);
     }
     .loader-logo {
-      width: 66px; height: 66px; object-fit: contain; flex-shrink: 0;
-      animation: heavyLogoGlitch 0.42s steps(2, end) infinite;
+      width: 68px; height: 68px; object-fit: contain; flex-shrink: 0;
+      animation: heavyLogoGlitch 0.48s steps(2, end) infinite;
     }
     .loader-brand {
-      font-family: var(--brand); font-size: 24px; letter-spacing: 0.18em; color: #fff;
-      line-height: 1.1;
+      font-family: var(--brand); font-size: 24px; letter-spacing: 0.18em; color: #fff; line-height: 1.1;
     }
     .loader-status {
-      margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--mint);
-      letter-spacing: 0.1em;
+      margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--mint); letter-spacing: 0.08em;
     }
     .loader-pct-row {
       display: flex; justify-content: space-between; align-items: baseline;
       font-family: var(--mono); margin-bottom: 8px;
     }
-    .loader-pct-label { font-size: 11px; color: var(--text-sub); letter-spacing: 0.12em; }
-    .loader-pct-num {
-      font-family: var(--brand); font-size: 28px; color: var(--mint); letter-spacing: 0.06em;
-    }
+    .loader-pct-label { font-size: 10.5px; color: var(--sub); letter-spacing: 0.14em; }
+    .loader-pct-num { font-family: var(--brand); font-size: 32px; color: var(--mint); letter-spacing: 0.05em; }
     .loader-bar-shell {
-      height: 12px; padding: 2px; border: 1px solid var(--mint-line);
-      background: var(--void-deep); margin-bottom: 16px;
+      height: 14px; padding: 2px; border: 1px solid var(--mint-line);
+      background: var(--black); margin-bottom: 16px;
     }
     .loader-bar-fill {
       height: 100%; width: 0%;
-      background: repeating-linear-gradient(
-        90deg, var(--mint) 0 10px, rgba(9, 216, 199, 0.45) 10px 13px
-      );
-      box-shadow: 0 0 14px rgba(9, 216, 199, 0.7);
-      transition: width 0.07s linear;
+      background: repeating-linear-gradient(90deg, var(--mint) 0 10px, rgba(9, 216, 199, 0.35) 10px 13px);
+      box-shadow: 0 0 16px rgba(9, 216, 199, 0.7);
+      transition: width 0.08s linear;
     }
     .loader-logs {
-      height: 118px; overflow: hidden; padding: 10px 12px;
-      background: rgba(4, 7, 13, 0.85); border: 1px solid var(--slate);
-      font-family: var(--mono); font-size: 11px; line-height: 1.65; color: var(--text-sub);
+      height: 126px; overflow: hidden; padding: 11px 13px;
+      background: rgba(3, 6, 11, 0.92); border: 1px solid var(--slate);
+      font-family: var(--mono); font-size: 11px; line-height: 1.7; color: var(--sub);
     }
     .loader-logs .ok { color: var(--mint); }
-    .loader-logs .err { color: #ff6e82; font-weight: 700; }
+    .loader-logs .err { color: #ff6278; font-weight: 700; }
 
-    /* 72.4% 방화벽 차단 경고 및 강제 돌파 상태 */
+    /* 72.4% 방화벽 차단 경고 */
     .loader-window.breach-warn {
       border-color: var(--crimson);
-      box-shadow: 0 0 75px rgba(189, 9, 39, 0.55), inset 0 0 32px rgba(189, 9, 39, 0.22);
+      box-shadow: 0 0 90px rgba(189, 9, 39, 0.65), inset 0 0 40px rgba(189, 9, 39, 0.25);
     }
+    .loader-window.breach-warn .loader-top-bar { background: var(--crimson); color: #fff; }
     .loader-window.breach-warn .loader-pct-num,
-    .loader-window.breach-warn .loader-status {
-      color: #ff5c74;
-    }
-    .loader-window.breach-warn .loader-bar-shell {
-      border-color: var(--crimson);
-    }
+    .loader-window.breach-warn .loader-status { color: #ff5c74; }
+    .loader-window.breach-warn .loader-bar-shell { border-color: var(--crimson); }
     .loader-window.breach-warn .loader-bar-fill {
-      background: repeating-linear-gradient(
-        90deg, var(--crimson) 0 10px, rgba(189, 9, 39, 0.45) 10px 13px
-      );
-      box-shadow: 0 0 18px rgba(189, 9, 39, 0.85);
+      background: repeating-linear-gradient(90deg, var(--crimson) 0 10px, rgba(189, 9, 39, 0.4) 10px 13px);
+      box-shadow: 0 0 20px rgba(189, 9, 39, 0.9);
+    }
+
+    /* 100% 돌파 완료 클라이맥스 스탬프 */
+    .loader-granted-stamp {
+      position: absolute; inset: 0; z-index: 5;
+      background: rgba(3, 6, 11, 0.92);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 24px; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .loader-window.breach-granted .loader-granted-stamp { opacity: 1; }
+    .loader-window.breach-granted {
+      border-color: var(--mint);
+      box-shadow: 0 0 100px rgba(9, 216, 199, 0.45);
+    }
+    .granted-box {
+      border: 2px solid var(--mint); padding: 14px 30px;
+      background: rgba(9, 216, 199, 0.1);
+      font-family: var(--brand); font-size: 24px; letter-spacing: 0.22em; color: var(--mint);
+      text-shadow: 0 0 18px rgba(9, 216, 199, 0.75);
+      animation: stampPop 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    .granted-sub {
+      margin-top: 14px; font-family: var(--mono); font-size: 11px;
+      color: var(--text); letter-spacing: 0.2em;
+    }
+    @keyframes stampPop {
+      from { transform: scale(1.35); opacity: 0; filter: blur(4px); }
+      to { transform: scale(1); opacity: 1; filter: blur(0); }
     }
 
     /* =========================================================================
-       VIEW 0: 비밀 아카이브 첫 화면 (탈우주 · 하드 글리치 · 대형 로고)
+       VIEW 0: 침투 게이트 (대형 로고 + 얇은 LIMES + 하드 글리치)
        ========================================================================= */
     #gate-screen {
       position: fixed; inset: 0; z-index: 80;
-      background: var(--void-deep);
+      background: var(--black);
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 22px 30px; overflow: hidden;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
-    #gate-screen.exited {
-      opacity: 0; visibility: hidden; pointer-events: none;
-    }
-
-    #matrix-canvas {
-      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
-    }
+    #gate-screen.exited { opacity: 0; visibility: hidden; pointer-events: none; }
+    #matrix-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
     .gate-tear-bar {
       position: absolute; left: 0; right: 0; height: 4px; z-index: 3; pointer-events: none;
       background: linear-gradient(90deg, transparent 0%, var(--mint) 30%, var(--crimson) 70%, transparent 100%);
-      opacity: 0;
-      animation: tearSweep 5.2s infinite;
+      opacity: 0; animation: tearSweep 4.8s infinite;
     }
     @keyframes tearSweep {
-      0%, 86%, 100% { top: -10%; opacity: 0; }
-      87% { top: 24%; opacity: 0.7; height: 2px; }
-      89% { top: 68%; opacity: 0.85; height: 6px; }
-      91% { top: 41%; opacity: 0.5; height: 2px; }
-      93% { opacity: 0; }
+      0%, 84%, 100% { top: -10%; opacity: 0; }
+      85% { top: 22%; opacity: 0.75; height: 2px; }
+      87% { top: 69%; opacity: 0.9; height: 6px; }
+      89% { top: 40%; opacity: 0.55; height: 2px; }
+      91% { opacity: 0; }
     }
 
     .gate-bar {
       position: relative; z-index: 4;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      font-family: var(--mono); font-size: 11px; color: var(--text-sub);
+      font-family: var(--mono); font-size: 11px; color: var(--sub);
       border-bottom: 1px solid var(--slate); padding-bottom: 11px;
     }
-    .gate-bar.bottom {
-      border-bottom: 0; border-top: 1px solid var(--slate);
-      padding-bottom: 0; padding-top: 11px;
-    }
+    .gate-bar.bottom { border-bottom: 0; border-top: 1px solid var(--slate); padding-bottom: 0; padding-top: 11px; }
     .gate-bar-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .dot-pulse {
       width: 7px; height: 7px; border-radius: 50%; background: var(--mint);
-      box-shadow: 0 0 9px var(--mint); display: inline-block; animation: blink 1.4s infinite;
+      box-shadow: 0 0 9px var(--mint); display: inline-block; animation: blink 1.3s infinite;
     }
-    .dot-pulse.red { background: var(--crimson); box-shadow: 0 0 9px var(--crimson); }
+    .dot-pulse.red { background: var(--crimson); box-shadow: 0 0 10px var(--crimson); }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
 
     .danger-stamp {
@@ -220,27 +240,23 @@
     }
 
     .gate-center {
-      position: relative; z-index: 4;
-      margin: auto; width: 100%; max-width: 860px;
+      position: relative; z-index: 4; margin: auto; width: 100%; max-width: 880px;
       display: flex; flex-direction: column; align-items: center;
     }
-
     .lockup-frame {
-      position: relative; width: 100%;
-      padding: 42px 44px;
-      background: linear-gradient(135deg, rgba(13, 26, 47, 0.72) 0%, rgba(6, 12, 21, 0.88) 65%, rgba(65, 30, 58, 0.32) 100%);
-      border: 1px solid rgba(23, 54, 79, 0.9);
-      display: flex; flex-direction: column; align-items: center;
-      margin-bottom: 26px;
+      position: relative; width: 100%; padding: 44px 46px;
+      background: linear-gradient(135deg, rgba(13, 26, 47, 0.72) 0%, rgba(3, 6, 11, 0.9) 62%, rgba(80, 10, 31, 0.34) 100%);
+      border: 1px solid rgba(23, 54, 79, 0.92);
+      display: flex; flex-direction: column; align-items: center; margin-bottom: 26px;
     }
     .lockup-frame::before, .lockup-frame::after {
-      content: ""; position: absolute; width: 22px; height: 22px;
+      content: ""; position: absolute; width: 24px; height: 24px;
       border-color: var(--mint); border-style: solid; pointer-events: none;
     }
     .lockup-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
     .lockup-frame::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
     .bracket-tr, .bracket-bl {
-      position: absolute; width: 22px; height: 22px;
+      position: absolute; width: 24px; height: 24px;
       border-color: var(--crimson); border-style: solid; pointer-events: none;
     }
     .bracket-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
@@ -248,54 +264,35 @@
 
     .frame-tag-top {
       width: 100%; display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.16em;
+      font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 0.16em;
       margin-bottom: 26px; padding-bottom: 10px; border-bottom: 1px dashed rgba(23, 54, 79, 0.9);
     }
 
     .brand-hero-row {
-      display: flex; align-items: center; justify-content: center; gap: 38px;
+      display: flex; align-items: center; justify-content: center; gap: 42px;
       width: 100%; margin: 6px 0 24px;
     }
     .logo-trigger-zone {
-      position: relative; width: 168px; height: 168px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      cursor: crosshair;
+      position: relative; width: 180px; height: 180px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; cursor: crosshair;
     }
     .gate-logo {
-      position: relative; z-index: 2;
-      width: 164px; height: 164px; object-fit: contain;
-      filter: drop-shadow(0 0 18px rgba(9, 216, 199, 0.35));
-      transition: transform 0.2s ease, filter 0.2s ease;
+      position: relative; z-index: 2; width: 176px; height: 176px; object-fit: contain;
+      filter: drop-shadow(0 0 20px rgba(9, 216, 199, 0.35));
     }
     .logo-ghost {
-      position: absolute; inset: 2px; width: 164px; height: 164px; object-fit: contain;
+      position: absolute; inset: 2px; width: 176px; height: 176px; object-fit: contain;
       pointer-events: none; opacity: 0;
     }
-    .logo-ghost.g-red {
-      filter: hue-rotate(155deg) saturate(4) brightness(1.1);
-      animation: logoGhostRed 4.6s infinite;
-    }
-    .logo-ghost.g-mint {
-      filter: brightness(1.4) drop-shadow(0 0 12px var(--mint));
-      animation: logoGhostMint 4.6s infinite;
-    }
-
-    .logo-trigger-zone:hover .gate-logo {
-      animation: heavyLogoGlitch 0.28s steps(2, end) infinite;
-    }
-    .logo-trigger-zone:hover .logo-ghost.g-red {
-      opacity: 0.72; transform: translate(6px, -3px);
-      clip-path: inset(12% 0 42% 0);
-    }
-    .logo-trigger-zone:hover .logo-ghost.g-mint {
-      opacity: 0.72; transform: translate(-6px, 3px);
-      clip-path: inset(52% 0 10% 0);
-    }
+    .logo-ghost.g-red { filter: hue-rotate(155deg) saturate(4.2) brightness(1.1); animation: logoGhostRed 4.4s infinite; }
+    .logo-ghost.g-mint { filter: brightness(1.4) drop-shadow(0 0 12px var(--mint)); animation: logoGhostMint 4.4s infinite; }
+    .logo-trigger-zone:hover .gate-logo { animation: heavyLogoGlitch 0.25s steps(2, end) infinite; }
+    .logo-trigger-zone:hover .logo-ghost.g-red { opacity: 0.78; transform: translate(7px, -3px); clip-path: inset(12% 0 42% 0); }
+    .logo-trigger-zone:hover .logo-ghost.g-mint { opacity: 0.78; transform: translate(-7px, 3px); clip-path: inset(52% 0 10% 0); }
     .logo-hover-alert {
       position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
       white-space: nowrap; font-family: var(--mono); font-size: 9.5px; font-weight: 800;
-      letter-spacing: 0.14em; color: #ff6c80; opacity: 0; transition: opacity 0.15s;
-      pointer-events: none;
+      letter-spacing: 0.14em; color: #ff6278; opacity: 0; transition: opacity 0.15s; pointer-events: none;
     }
     .logo-trigger-zone:hover .logo-hover-alert { opacity: 1; }
 
@@ -322,25 +319,19 @@
 
     .wordmark-block { text-align: left; }
     .gate-title {
-      position: relative; margin: 0;
-      font-family: var(--brand); font-weight: 400;
-      font-size: clamp(44px, 7.2vw, 76px);
-      letter-spacing: 0.16em; line-height: 1.05; color: #F2F7F7;
-      display: inline-block;
-      transition: filter 0.1s ease;
+      position: relative; margin: 0; font-family: var(--brand); font-weight: 400;
+      font-size: clamp(46px, 7.4vw, 78px); letter-spacing: 0.16em; line-height: 1.05; color: #F4F9F9;
+      display: inline-block; transition: filter 0.08s ease;
     }
     .gate-title.corrupt-blur {
-      filter: blur(2.6px) contrast(1.8);
-      transform: skewX(-8deg) scaleX(1.04);
-      color: var(--mint);
-      text-shadow: 5px 0 0 var(--crimson), -5px 0 0 var(--mint);
+      filter: blur(2.8px) contrast(1.9); transform: skewX(-9deg) scaleX(1.05); color: var(--mint);
+      text-shadow: 6px 0 0 var(--crimson), -6px 0 0 var(--mint);
     }
     .gate-title::before, .gate-title::after {
       content: attr(data-text); position: absolute; inset: 0; pointer-events: none; opacity: 0;
     }
-    .gate-title::before { color: var(--mint); animation: hardGlitchA 3.6s infinite linear; }
-    .gate-title::after { color: var(--crimson); animation: hardGlitchB 3.6s infinite linear; }
-
+    .gate-title::before { color: var(--mint); animation: hardGlitchA 3.4s infinite linear; }
+    .gate-title::after { color: var(--crimson); animation: hardGlitchB 3.4s infinite linear; }
     @keyframes hardGlitchA {
       0%, 79%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0); }
       80% { opacity: 0.95; transform: translate(-6px, 0) skewX(6deg); clip-path: inset(8% 0 64% 0); }
@@ -358,242 +349,209 @@
 
     .gate-full {
       margin-top: 12px; font-family: var(--sans); font-weight: 300;
-      font-size: clamp(13px, 1.8vw, 17px); letter-spacing: 0.06em;
-      color: var(--text-sub); line-height: 1.45;
+      font-size: clamp(13px, 1.8vw, 17px); letter-spacing: 0.06em; color: var(--sub); line-height: 1.45;
     }
     .gate-cipher-strip {
-      margin-top: 10px; font-family: var(--mono); font-size: 11px;
-      color: var(--mint); letter-spacing: 0.14em; min-height: 18px;
+      margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--mint); letter-spacing: 0.14em; min-height: 18px;
     }
-
     .gate-desc-bar {
       width: 100%; display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; flex-wrap: wrap;
-      padding-top: 18px; border-top: 1px dashed rgba(23, 54, 79, 0.9);
+      gap: 14px; flex-wrap: wrap; padding-top: 18px; border-top: 1px dashed rgba(23, 54, 79, 0.9);
     }
-    .gate-line {
-      margin: 0; font-size: 13px; color: var(--text-sub);
-    }
+    .gate-line { margin: 0; font-size: 13px; color: var(--sub); }
 
-    .gate-actions {
-      display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%;
-    }
+    .gate-actions { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
     .enter-btn {
       position: relative; overflow: hidden;
-      background: rgba(9, 216, 199, 0.08);
-      border: 1px solid var(--mint);
-      color: var(--mint);
-      font-family: var(--brand); font-size: 14px; letter-spacing: 0.2em;
-      padding: 16px 46px; cursor: pointer;
+      background: rgba(189, 9, 39, 0.14); border: 1px solid var(--crimson); color: #fff;
+      font-family: var(--brand); font-size: 13.5px; letter-spacing: 0.22em; padding: 17px 48px; cursor: pointer;
       clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-      box-shadow: 0 0 28px rgba(9, 216, 199, 0.15);
+      box-shadow: 0 0 32px rgba(189, 9, 39, 0.28), inset 0 0 18px rgba(189, 9, 39, 0.16);
       transition: all 0.2s ease;
     }
     .enter-btn:hover {
-      background: var(--mint); color: var(--void-deep);
-      box-shadow: 0 0 38px rgba(9, 216, 199, 0.5), 4px 0 0 var(--crimson);
+      background: var(--mint); border-color: var(--mint); color: var(--black);
+      box-shadow: 0 0 42px rgba(9, 216, 199, 0.5), 5px 0 0 var(--crimson);
       transform: translateY(-1px);
     }
-    .gate-quick-links {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-    }
+    .gate-quick-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .quick-chip {
-      background: rgba(13, 26, 47, 0.78); border: 1px solid var(--slate);
-      color: var(--text-sub); font-family: var(--mono); font-size: 11px;
-      padding: 7px 13px; cursor: pointer; transition: 0.15s;
+      background: rgba(13, 26, 47, 0.78); border: 1px solid var(--slate); color: var(--sub);
+      font-family: var(--mono); font-size: 11px; padding: 7px 13px; cursor: pointer; transition: 0.15s;
     }
     .quick-chip span { color: var(--mint); margin-right: 6px; font-weight: 700; }
-    .quick-chip:hover {
-      border-color: var(--crimson); background: var(--maroon); color: #fff;
-    }
+    .quick-chip:hover { border-color: var(--crimson); background: var(--maroon); color: #fff; }
 
     /* =========================================================================
-       메인 OS 쉘 (좌측 고정 레일 + 우측 독립 페이지)
+       COMPLETELY NEW HACKED SERVER CONSOLE (NO OLD SIDEBAR TEMPLATE)
        ========================================================================= */
     #app-shell {
-      display: grid; grid-template-columns: 274px 1fr; min-height: 100vh;
-      opacity: 0; transition: opacity 0.35s ease;
+      display: flex; flex-direction: column; min-height: 100vh;
+      opacity: 0; transition: opacity 0.45s ease;
     }
     #app-shell.visible { opacity: 1; }
 
-    .sidebar {
-      position: sticky; top: 0; height: 100vh;
-      background: rgba(6, 12, 21, 0.95);
-      border-right: 1px solid var(--slate);
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 22px 18px; z-index: 50; overflow-y: auto;
-    }
-    .side-brand {
-      display: flex; align-items: center; gap: 14px;
-      padding-bottom: 18px; margin-bottom: 18px;
-      border-bottom: 1px solid var(--slate); cursor: pointer;
-    }
-    .side-brand img {
-      width: 48px; height: 48px; object-fit: contain;
-      filter: drop-shadow(0 0 10px rgba(9, 216, 199, 0.4));
-      transition: transform 0.2s;
-    }
-    .side-brand:hover img { animation: heavyLogoGlitch 0.35s steps(2, end) infinite; }
-    .side-brand-name {
-      font-family: var(--brand); font-size: 19px; letter-spacing: 0.16em;
-      color: #fff; line-height: 1.1;
-    }
-    .side-brand-sub {
-      font-family: var(--mono); font-size: 9.5px; color: var(--mint); margin-top: 4px;
-    }
-
-    .side-nav-label {
-      font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
-      color: var(--text-dim); margin: 0 0 10px 4px;
-    }
-    .side-nav { display: flex; flex-direction: column; gap: 6px; }
-    .side-btn {
-      width: 100%; text-align: left;
-      background: transparent; border: 1px solid transparent;
-      color: var(--text-sub); padding: 11px 12px; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between;
-      transition: all 0.16s ease;
-    }
-    .side-btn-left { display: flex; align-items: center; gap: 10px; }
-    .side-num { font-family: var(--mono); font-size: 11px; color: var(--text-dim); font-weight: 700; }
-    .side-text { font-size: 13.5px; font-weight: 700; }
-    .side-arrow { font-family: var(--mono); font-size: 11px; opacity: 0; transform: translateX(-4px); transition: 0.16s; color: var(--mint); }
-    .side-btn:hover { background: rgba(13, 26, 47, 0.85); border-color: var(--slate); color: #fff; }
-    .side-btn:hover .side-arrow { opacity: 1; transform: translateX(0); }
-    .side-btn.active {
-      background: linear-gradient(90deg, rgba(9, 216, 199, 0.15) 0%, rgba(13, 26, 47, 0.88) 100%);
-      border-color: var(--mint-line); border-left: 3px solid var(--mint); color: #fff;
-    }
-    .side-btn.active .side-num { color: var(--mint); }
-    .side-btn.active .side-arrow { opacity: 1; transform: translateX(0); }
-
-    .side-foot {
-      margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--slate);
-      font-family: var(--mono); font-size: 10px; color: var(--text-dim);
-    }
-    .side-stat-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
-    .side-stat-row strong { color: var(--mint); }
-    .side-stat-row strong.red { color: #ff7386; }
-    .mini-barcode {
-      height: 16px; margin: 10px 0 6px; opacity: 0.65;
-      background: repeating-linear-gradient(
-        90deg, var(--mint) 0 2px, transparent 2px 5px, var(--mint) 5px 6px, transparent 6px 9px,
-        var(--mint) 9px 12px, transparent 12px 16px
-      );
-    }
-    .return-gate-btn {
-      width: 100%; margin-top: 10px; padding: 8px;
-      background: rgba(13, 26, 47, 0.85); border: 1px solid var(--slate);
-      color: var(--text-sub); font-family: var(--mono); font-size: 10.5px; cursor: pointer; transition: 0.15s;
-    }
-    .return-gate-btn:hover { border-color: var(--crimson); color: #ff8a9b; background: var(--maroon); }
-
-    .mobile-bar {
-      display: none; position: sticky; top: 0; z-index: 65;
-      background: rgba(6, 12, 21, 0.96); backdrop-filter: blur(10px);
+    /* 상단 침투 감시 바 (붉은 경계선 + 실시간 역추적 위험도 + SFX 토글) */
+    .intrusion-strip {
+      position: sticky; top: 0; z-index: 70;
+      background: rgba(3, 6, 11, 0.96); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--slate);
-      padding: 11px 16px; align-items: center; justify-content: space-between;
     }
-    .mobile-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .mobile-brand img { width: 32px; height: 32px; }
-    .mobile-brand span { font-family: var(--brand); letter-spacing: 0.16em; font-size: 16px; }
-    .mobile-menu-btn {
-      background: var(--mint-soft); border: 1px solid var(--mint-line); color: var(--mint);
-      font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 6px 12px; cursor: pointer;
+    .intrusion-alert-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 6px 24px;
+      background: linear-gradient(90deg, rgba(80, 10, 31, 0.72) 0%, rgba(13, 26, 47, 0.85) 55%, rgba(65, 30, 58, 0.65) 100%);
+      border-bottom: 1px solid rgba(189, 9, 39, 0.45);
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
     }
-    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(3,7,14,0.8); z-index: 68; }
-    .drawer-backdrop.open { display: block; }
+    .ia-left, .ia-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .trace-meter {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 2px 9px; background: rgba(3, 6, 11, 0.8); border: 1px solid var(--crimson-line);
+      color: #ff8c9b; font-weight: 700;
+    }
+    .trace-bar {
+      width: 56px; height: 6px; background: #1d0910; overflow: hidden; display: inline-block;
+    }
+    .trace-bar-fill {
+      height: 100%; width: 14%; background: var(--crimson); transition: width 0.4s ease;
+    }
 
-    .workspace { display: flex; flex-direction: column; min-width: 0; }
+    .util-btn {
+      background: rgba(13, 26, 47, 0.9); border: 1px solid var(--slate); color: var(--sub);
+      font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 3px 9px; cursor: pointer;
+      letter-spacing: 0.1em; transition: 0.15s;
+    }
+    .util-btn:hover { border-color: var(--mint); color: var(--mint); }
+    .util-btn.sfx-on { border-color: var(--mint-line); color: var(--mint); background: var(--mint-dim); }
+    .util-btn.danger:hover { border-color: var(--crimson); background: var(--maroon); color: #fff; }
+
+    /* 상단 하드웨어 스위치형 네비게이션 독 */
+    .command-dock {
+      max-width: 1220px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .dock-brand {
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+    }
+    .dock-brand img {
+      width: 38px; height: 38px; object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(9, 216, 199, 0.45));
+    }
+    .dock-brand:hover img { animation: heavyLogoGlitch 0.3s steps(2, end) infinite; }
+    .dock-brand-text { font-family: var(--brand); font-size: 18px; letter-spacing: 0.18em; color: #fff; line-height: 1; }
+    .dock-brand-sub { font-family: var(--mono); font-size: 9px; color: var(--mint); margin-top: 3px; letter-spacing: 0.14em; }
+
+    .dock-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dock-btn {
+      position: relative;
+      background: rgba(13, 26, 47, 0.72); border: 1px solid var(--slate);
+      color: var(--sub); padding: 9px 15px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 700; transition: all 0.15s ease;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+    .dock-num { font-family: var(--mono); font-size: 10.5px; color: var(--dim); font-weight: 800; }
+    .dock-btn:hover { border-color: var(--mint-line); color: #fff; background: rgba(13, 26, 47, 0.95); }
+    .dock-btn.active {
+      background: var(--mint); border-color: var(--mint); color: var(--black);
+      box-shadow: 0 0 22px rgba(9, 216, 199, 0.32);
+    }
+    .dock-btn.active .dock-num { color: var(--navy); }
+    .dock-btn.vault-tab { border-color: rgba(189, 9, 39, 0.55); color: #ff9ba9; }
+    .dock-btn.vault-tab .dock-num { color: var(--crimson); }
+    .dock-btn.vault-tab.active {
+      background: var(--crimson); border-color: var(--crimson); color: #fff;
+      box-shadow: 0 0 22px rgba(189, 9, 39, 0.45);
+    }
+    .dock-btn.vault-tab.active .dock-num { color: #ffd4dc; }
+
+    /* 티커 */
     .ws-ticker {
-      overflow: hidden; border-bottom: 1px solid var(--slate);
-      background: rgba(13, 26, 47, 0.65); padding: 7px 0;
+      overflow: hidden; border-bottom: 1px solid rgba(23, 54, 79, 0.75);
+      background: rgba(7, 14, 25, 0.9); padding: 5px 0;
     }
     .ticker-track {
       display: flex; gap: 40px; width: max-content;
-      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--text-sub);
-      animation: tickerSlide 30s linear infinite;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--dim);
+      animation: tickerSlide 32s linear infinite;
     }
-    .ticker-item::before { content: "▪"; color: var(--mint); margin-right: 9px; }
-    .ticker-item.alert { color: #ff8294; }
+    .ticker-item::before { content: "▪"; color: var(--mint); margin-right: 8px; }
+    .ticker-item.alert { color: #ff7e90; }
     .ticker-item.alert::before { color: var(--crimson); }
     @keyframes tickerSlide { to { transform: translateX(-50%); } }
 
-    .page-stage { flex: 1; max-width: 1020px; width: 100%; margin: 0 auto; padding: 36px 32px 72px; }
+    /* 메인 뷰포트 스테이지 */
+    .page-stage {
+      flex: 1; max-width: 1180px; width: 100%; margin: 0 auto;
+      padding: 34px 24px 76px;
+    }
     .page-view { display: none; }
-    .page-view.active { display: block; animation: viewIn 0.25s ease; }
-    @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .page-view.active { display: block; animation: viewCutIn 0.24s ease; }
+    @keyframes viewCutIn {
+      from { opacity: 0; transform: translateY(8px); filter: blur(2px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
 
     .page-head {
       display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      padding-bottom: 18px; margin-bottom: 26px; border-bottom: 1px solid var(--slate); position: relative;
+      padding-bottom: 16px; margin-bottom: 24px;
+      border-bottom: 1px solid var(--slate); position: relative;
     }
     .page-head::after {
-      content: ""; position: absolute; bottom: -1px; left: 0; width: 115px; height: 2px; background: var(--mint);
+      content: ""; position: absolute; bottom: -1px; left: 0; width: 130px; height: 2px;
+      background: linear-gradient(90deg, var(--mint), var(--crimson));
     }
     .page-eyebrow {
-      font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: var(--mint); font-weight: 700; margin-bottom: 6px;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--mint); font-weight: 700; margin-bottom: 6px;
     }
     .page-title {
-      margin: 0; font-family: var(--sans); font-size: clamp(24px, 3.6vw, 32px);
-      font-weight: 800; letter-spacing: -0.01em; color: #fff; line-height: 1.2;
+      margin: 0; font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; color: #fff; line-height: 1.15;
+    }
+    .page-sub-hint {
+      font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 6px;
     }
     .page-index-badge {
-      font-family: var(--brand); font-size: 32px; line-height: 1; color: rgba(9, 216, 199, 0.25);
+      font-family: var(--brand); font-size: 36px; line-height: 1; color: rgba(9, 216, 199, 0.2);
     }
-
-    .sec-head {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
-      margin: 34px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--slate);
-    }
-    .sec-title {
-      margin: 0; font-size: 16.5px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 9px;
-    }
-    .sec-title::before { content: "/"; font-family: var(--mono); color: var(--mint); }
-    .sec-tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--mint); }
 
     /* =========================================================================
-       PAGE 01: 개요 & 인터랙티브 시설 단면도
+       PAGE 01: 시설 구획 (프리앰블 + 지하 단면 스캐너)
        ========================================================================= */
-    .lead-box {
-      padding: 22px 24px; margin-bottom: 20px;
-      background: linear-gradient(135deg, rgba(13, 26, 47, 0.92) 0%, rgba(13, 26, 47, 0.72) 68%, rgba(65, 30, 58, 0.34) 100%);
-      border: 1px solid var(--slate); border-left: 3px solid var(--mint);
-      font-size: 14.5px; color: #dceef0;
+    .preamble-strip {
+      padding: 15px 18px; margin-bottom: 22px;
+      background: rgba(13, 26, 47, 0.65); border: 1px solid var(--slate);
+      border-left: 3px solid var(--mint);
+      font-size: 13.5px; color: #cfe4e7;
     }
-    .lead-box p { margin: 0 0 12px; }
-    .lead-box p:last-child { margin-bottom: 0; }
 
-    .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .pillar-card {
-      background: rgba(13, 26, 47, 0.84); border: 1px solid var(--slate);
-      padding: 18px; transition: border-color 0.16s, transform 0.16s;
+    .facility-explorer {
+      display: grid; grid-template-columns: 310px 1fr; gap: 18px; align-items: stretch;
     }
-    .pillar-card:hover { border-color: var(--mint-line); transform: translateY(-2px); }
-    .pillar-code { font-family: var(--mono); font-size: 10px; color: var(--mint); letter-spacing: 0.14em; margin-bottom: 6px; }
-    .pillar-title { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #fff; }
-    .pillar-desc { margin: 0; font-size: 13px; color: var(--text-sub); line-height: 1.66; }
-
-    .facility-explorer { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: stretch; }
     .floor-stack { display: flex; flex-direction: column; gap: 6px; }
     .floor-btn {
-      display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 10px;
-      padding: 11px 13px; text-align: left;
-      background: rgba(13, 26, 47, 0.8); border: 1px solid var(--slate);
-      color: var(--text-sub); cursor: pointer; transition: 0.15s;
+      display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 10px;
+      padding: 12px 14px; text-align: left;
+      background: rgba(7, 14, 25, 0.9); border: 1px solid var(--slate);
+      color: var(--sub); cursor: pointer; transition: 0.14s;
     }
-    .floor-btn:hover { border-color: var(--mint-line); color: #fff; }
-    .floor-btn.active { background: var(--mint-soft); border-color: var(--mint); color: #fff; box-shadow: inset 3px 0 0 var(--mint); }
-    .floor-btn.locked-floor { border-color: rgba(189, 9, 39, 0.45); }
-    .floor-btn.locked-floor.active { background: var(--crimson-soft); border-color: var(--crimson); box-shadow: inset 3px 0 0 var(--crimson); }
-    .fl-id { font-family: var(--brand); font-size: 14px; color: var(--mint); }
-    .locked-floor .fl-id { color: #ff6e82; }
+    .floor-btn:hover { border-color: var(--mint-line); color: #fff; background: rgba(13, 26, 47, 0.95); }
+    .floor-btn.active {
+      background: linear-gradient(90deg, rgba(9, 216, 199, 0.18), rgba(13, 26, 47, 0.92));
+      border-color: var(--mint); color: #fff; box-shadow: inset 3px 0 0 var(--mint);
+    }
+    .floor-btn.locked-floor { border-color: rgba(189, 9, 39, 0.45); background: rgba(80, 10, 31, 0.22); }
+    .floor-btn.locked-floor.active {
+      background: rgba(189, 9, 39, 0.25); border-color: var(--crimson); box-shadow: inset 3px 0 0 var(--crimson);
+    }
+    .fl-id { font-family: var(--brand); font-size: 13.5px; color: var(--mint); }
+    .locked-floor .fl-id { color: #ff6278; }
     .fl-zone { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; }
-    .fl-depth { font-family: var(--mono); font-size: 10px; color: var(--text-dim); }
+    .fl-depth { font-family: var(--mono); font-size: 10px; color: var(--dim); }
 
     .floor-detail-panel {
-      background: linear-gradient(155deg, rgba(13, 26, 47, 0.94) 0%, rgba(6, 12, 21, 0.96) 72%, rgba(65, 30, 58, 0.34) 100%);
-      border: 1px solid var(--slate); padding: 24px;
+      background: linear-gradient(155deg, rgba(13, 26, 47, 0.92) 0%, rgba(3, 6, 11, 0.98) 70%, rgba(65, 30, 58, 0.36) 100%);
+      border: 1px solid var(--slate); padding: 26px;
       display: flex; flex-direction: column; justify-content: space-between; position: relative;
     }
     .floor-detail-panel::before {
@@ -603,95 +561,108 @@
     .floor-detail-panel.is-locked::before { background: linear-gradient(90deg, var(--crimson), transparent); }
     .fd-top {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px dashed var(--slate);
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px dashed var(--slate);
     }
-    .fd-big-floor { font-family: var(--brand); font-size: 36px; line-height: 1; color: var(--mint); }
+    .fd-big-floor { font-family: var(--brand); font-size: 40px; line-height: 1; color: var(--mint); }
     .is-locked .fd-big-floor { color: var(--crimson); }
-    .fd-meta-right { text-align: right; font-family: var(--mono); font-size: 11px; color: var(--text-sub); }
+    .fd-meta-right { text-align: right; font-family: var(--mono); font-size: 11px; color: var(--sub); }
     .fd-cl-pill {
-      display: inline-block; padding: 3px 8px; margin-bottom: 5px;
-      border: 1px solid var(--mint-line); background: var(--mint-soft); color: var(--mint); font-weight: 700; font-size: 10px;
+      display: inline-block; padding: 3px 9px; margin-bottom: 6px;
+      border: 1px solid var(--mint-line); background: var(--mint-dim); color: var(--mint); font-weight: 700; font-size: 10px;
     }
     .is-locked .fd-cl-pill { border-color: var(--crimson); background: var(--maroon); color: #ff8e9e; }
-    .fd-name { margin: 0 0 8px; font-size: 18.5px; font-weight: 800; color: #fff; }
-    .fd-summary { margin: 0 0 18px; font-size: 13.8px; color: #d6eaec; }
-    .fd-list { margin: 0; padding-left: 18px; font-size: 13.3px; color: var(--text-sub); }
-    .fd-list li { margin-bottom: 8px; }
+    .fd-name { margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #fff; }
+    .fd-summary { margin: 0 0 18px; font-size: 14px; color: #d6eaec; }
+    .fd-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--sub); }
+    .fd-list li { margin-bottom: 9px; }
     .fd-locked-alert {
-      margin-top: 10px; padding: 18px; border: 1px dashed var(--crimson);
+      margin-top: 12px; padding: 18px; border: 1px dashed var(--crimson);
       background: rgba(80, 10, 31, 0.36); font-family: var(--mono); font-size: 12px; color: #ff8b9c;
     }
 
     /* =========================================================================
-       PAGE 02: 존재 분류 & 조율 프로토콜
+       PAGE 02: 분류 · 규약 (클릭해서 열어보는 초슬림 파일 캐비닛 — 피로도 0)
        ========================================================================= */
-    .tax-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .tax-card {
-      background: rgba(13, 26, 47, 0.86); border: 1px solid var(--slate);
-      padding: 20px; transition: 0.16s;
+    .dir-columns {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start;
     }
-    .tax-card:hover { border-color: var(--mint-line); transform: translateY(-2px); }
-    .tax-top {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px; font-family: var(--mono); font-size: 10.5px;
+    .dir-column {
+      background: rgba(7, 14, 25, 0.86); border: 1px solid var(--slate);
+      padding: 18px; position: relative;
     }
-    .tax-code { color: var(--mint); font-weight: 700; letter-spacing: 0.12em; }
-    .tax-tag { padding: 2px 8px; background: var(--void); border: 1px solid var(--slate); color: var(--text-sub); }
-    .tax-name { margin: 0 0 3px; font-size: 17px; font-weight: 800; color: #fff; }
-    .tax-sub { font-family: var(--mono); font-size: 11px; color: #7cdbd2; margin-bottom: 11px; }
-    .tax-desc { font-size: 13.3px; color: var(--text-sub); }
-    .tax-desc p { margin: 0 0 8px; }
-    .tax-desc p:last-child { margin-bottom: 0; }
+    .dir-column::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--mint);
+    }
+    .dir-column:nth-child(2)::before { background: #7f8cd4; }
+    .dir-column:nth-child(3)::before { background: var(--crimson); }
 
-    .stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .stage-card {
-      background: linear-gradient(170deg, rgba(13, 26, 47, 0.92) 0%, rgba(6, 12, 21, 0.96) 100%);
-      border: 1px solid var(--slate); border-top: 2px solid var(--mint); padding: 18px;
+    .dir-col-head {
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px dashed var(--slate);
     }
-    .stage-card:nth-child(2) { border-top-color: #7c89c9; }
-    .stage-card:nth-child(3) { border-top-color: var(--crimson); }
-    .st-code { font-family: var(--brand); font-size: 11px; color: var(--mint); letter-spacing: 0.14em; }
-    .stage-card:nth-child(3) .st-code { color: #ff6e82; }
-    .st-name { margin: 6px 0 4px; font-size: 16px; font-weight: 800; color: #fff; }
-    .st-method { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-bottom: 10px; }
-    .st-desc { margin: 0; font-size: 13px; color: var(--text-sub); }
+    .dir-col-code { font-family: var(--mono); font-size: 10px; color: var(--mint); letter-spacing: 0.16em; }
+    .dir-column:nth-child(3) .dir-col-code { color: #ff7c8f; }
+    .dir-col-title { margin: 4px 0 2px; font-size: 17px; font-weight: 800; color: #fff; }
+    .dir-col-sub { font-family: var(--mono); font-size: 9.5px; color: var(--dim); letter-spacing: 0.1em; }
+
+    .file-list { display: flex; flex-direction: column; gap: 8px; }
+    .file-row-btn {
+      width: 100%; text-align: left; padding: 13px 14px;
+      background: rgba(13, 26, 47, 0.72); border: 1px solid var(--slate);
+      color: var(--text); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .file-row-btn:hover {
+      border-color: var(--mint); background: rgba(9, 216, 199, 0.1);
+      transform: translateX(3px);
+    }
+    .file-row-left { min-width: 0; }
+    .file-row-code { font-family: var(--mono); font-size: 10px; color: var(--mint); letter-spacing: 0.12em; display: block; margin-bottom: 2px; }
+    .file-row-name { font-size: 14.5px; font-weight: 700; color: #fff; display: block; }
+    .file-row-tag { font-family: var(--mono); font-size: 10px; color: var(--dim); display: block; margin-top: 2px; }
+    .file-row-open {
+      flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 800;
+      color: var(--mint); padding: 4px 8px; border: 1px solid rgba(9, 216, 199, 0.3);
+      background: rgba(3, 6, 11, 0.6);
+    }
+    .file-row-btn:hover .file-row-open { background: var(--mint); color: var(--black); }
 
     /* =========================================================================
-       PAGE 03: 개체 아카이브
+       PAGE 03: 개체 기록
        ========================================================================= */
     .archive-toolbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px;
     }
     .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .cat-btn {
-      background: rgba(13, 26, 47, 0.85); border: 1px solid var(--slate); color: var(--text-sub);
-      font-family: var(--mono); font-size: 11.5px; padding: 7px 12px; cursor: pointer;
+      background: rgba(7, 14, 25, 0.9); border: 1px solid var(--slate); color: var(--sub);
+      font-family: var(--mono); font-size: 11px; padding: 7px 12px; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
     }
-    .cat-count { font-size: 10px; padding: 1px 5px; background: var(--void); color: var(--text-dim); }
+    .cat-count { font-size: 10px; padding: 1px 5px; background: var(--black); color: var(--dim); }
     .cat-btn:hover { border-color: var(--mint-line); color: #fff; }
-    .cat-btn.active { background: var(--mint); border-color: var(--mint); color: var(--void-deep); font-weight: 800; }
+    .cat-btn.active { background: var(--mint); border-color: var(--mint); color: var(--black); font-weight: 800; }
     .cat-btn.active .cat-count { background: var(--navy); color: var(--mint); }
 
     .search-box {
-      background: rgba(6, 12, 21, 0.94); border: 1px solid var(--slate); color: #fff;
+      background: rgba(3, 6, 11, 0.94); border: 1px solid var(--slate); color: #fff;
       font-family: var(--mono); font-size: 12px; padding: 8px 13px; min-width: 230px; outline: none;
     }
     .search-box:focus { border-color: var(--mint); }
 
     .entity-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .entity-card {
-      background: linear-gradient(160deg, rgba(13, 26, 47, 0.95) 0%, rgba(9, 17, 30, 0.96) 72%, rgba(65, 30, 58, 0.34) 100%);
+      background: linear-gradient(160deg, rgba(13, 26, 47, 0.94) 0%, rgba(7, 14, 25, 0.96) 72%, rgba(65, 30, 58, 0.36) 100%);
       border: 1px solid var(--slate); cursor: pointer; overflow: hidden;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .entity-card.has-image { grid-column: span 2; }
-    .entity-card:hover { transform: translateY(-2px); border-color: var(--mint); box-shadow: 0 14px 34px rgba(0,0,0,0.55); }
+    .entity-card:hover { transform: translateY(-2px); border-color: var(--mint); box-shadow: 0 14px 36px rgba(0,0,0,0.6); }
     .ec-inner { display: grid; grid-template-columns: 1fr; height: 100%; }
-    .entity-card.has-image .ec-inner { grid-template-columns: 270px 1fr; }
+    .entity-card.has-image .ec-inner { grid-template-columns: 280px 1fr; }
 
     .ec-feed {
-      position: relative; background: #02060c; border-right: 1px solid var(--slate); min-height: 250px; overflow: hidden;
+      position: relative; background: #02050a; border-right: 1px solid var(--slate); min-height: 250px; overflow: hidden;
     }
     .ec-feed img {
       width: 100%; height: 100%; object-fit: cover; object-position: center 16%; display: block; transition: transform 0.45s ease;
@@ -699,22 +670,22 @@
     .entity-card:hover .ec-feed img { transform: scale(1.04); }
     .feed-grad {
       position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(3,7,14,0.75) 0%, transparent 28%, transparent 72%, rgba(3,7,14,0.9) 100%);
+      background: linear-gradient(180deg, rgba(3,6,11,0.78) 0%, transparent 28%, transparent 72%, rgba(3,6,11,0.92) 100%);
     }
     .feed-scan {
       position: absolute; left: 0; right: 0; height: 2px;
-      background: var(--mint); box-shadow: 0 0 12px var(--mint); opacity: 0.7;
-      animation: scanDown 3.6s linear infinite;
+      background: var(--mint); box-shadow: 0 0 12px var(--mint); opacity: 0.72;
+      animation: scanDown 3.5s linear infinite;
     }
-    @keyframes scanDown { 0% { top: -5%; opacity: 0; } 12% { opacity: 0.8; } 88% { opacity: 0.8; } 100% { top: 105%; opacity: 0; } }
+    @keyframes scanDown { 0% { top: -5%; opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.85; } 100% { top: 105%; opacity: 0; } }
     .feed-hud-top {
       position: absolute; top: 10px; left: 10px; right: 10px;
       display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; color: var(--mint);
     }
-    .rec-pill { background: var(--crimson); color: #fff; padding: 1px 6px; font-weight: 800; animation: blink 1.3s infinite; }
+    .rec-pill { background: var(--crimson); color: #fff; padding: 1px 6px; font-weight: 800; animation: blink 1.2s infinite; }
     .feed-hud-bot {
       position: absolute; bottom: 10px; left: 10px; right: 10px;
-      font-family: var(--mono); font-size: 9.5px; color: rgba(232, 244, 245, 0.78);
+      font-family: var(--mono); font-size: 9.5px; color: rgba(233, 243, 244, 0.78);
     }
 
     .ec-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -728,145 +699,205 @@
       font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: 0.1em; padding: 3px 8px; border: 1px solid transparent;
     }
     .risk-CRITICAL { color: #ff8c9b; background: var(--maroon); border-color: var(--crimson); }
-    .risk-RESTRICTED { color: var(--mint); background: var(--mint-soft); border-color: var(--mint-line); }
-    .risk-ARCHIVED { color: #d6b2d0; background: var(--plum-soft); border-color: #7c4271; }
+    .risk-RESTRICTED { color: var(--mint); background: var(--mint-dim); border-color: var(--mint-line); }
+    .risk-ARCHIVED { color: #d6b2d0; background: var(--plum-dim); border-color: #7c4271; }
 
-    .ec-title { margin: 0 0 4px; font-size: 17.5px; font-weight: 800; color: #fff; }
-    .ec-meta { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-bottom: 10px; }
-    .ec-summary { margin: 0 0 14px; font-size: 13.3px; color: var(--text-sub); line-height: 1.65; }
+    .ec-title { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #fff; }
+    .ec-meta { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-bottom: 10px; }
+    .ec-summary { margin: 0 0 14px; font-size: 13.3px; color: var(--sub); line-height: 1.65; }
     .ec-foot {
       display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px dashed var(--slate);
-      font-family: var(--mono); font-size: 11px; color: var(--text-dim);
+      font-family: var(--mono); font-size: 11px; color: var(--dim);
     }
     .ec-open { color: var(--mint); font-weight: 700; }
 
     .empty-vault {
       grid-column: 1 / -1; border: 1px dashed var(--crimson-line);
-      background: linear-gradient(135deg, rgba(80, 10, 31, 0.3) 0%, rgba(6, 12, 21, 0.94) 68%);
-      padding: 46px 24px; text-align: center;
+      background: linear-gradient(135deg, rgba(80, 10, 31, 0.34) 0%, rgba(3, 6, 11, 0.96) 68%);
+      padding: 48px 24px; text-align: center;
     }
-    .empty-vault-code { font-family: var(--brand); font-size: 18px; color: #ff778b; letter-spacing: 0.12em; margin-bottom: 12px; }
-    .empty-vault-msg { max-width: 480px; margin: 0 auto 14px; font-size: 13.5px; color: var(--text-sub); }
-    .empty-vault-sub { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.14em; }
+    .empty-vault-code { font-family: var(--brand); font-size: 18px; color: #ff7085; letter-spacing: 0.14em; margin-bottom: 10px; }
+    .empty-vault-msg { max-width: 480px; margin: 0 auto 12px; font-size: 13.5px; color: var(--sub); }
+    .empty-vault-sub { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: 0.14em; }
 
     /* =========================================================================
-       PAGE 04: 기밀 등급
+       PAGE 04: 기밀 문서 (05~00 전부 닫힌 금고 랙 → 훔쳐보는 자극적 연출)
        ========================================================================= */
-    .cl-list { display: flex; flex-direction: column; gap: 14px; }
-    .cl-card {
-      background: rgba(13, 26, 47, 0.88); border: 1px solid var(--slate);
-      border-left: 3px solid var(--mint); padding: 20px 22px;
+    .vault-warning-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; margin-bottom: 20px;
+      background: repeating-linear-gradient(
+        -45deg, rgba(80, 10, 31, 0.48) 0 14px, rgba(3, 6, 11, 0.9) 14px 28px
+      );
+      border: 1px solid var(--crimson-line);
+      font-family: var(--mono); font-size: 11px; color: #ff98a7;
     }
-    .cl-card.manual {
+
+    .vault-rack { display: flex; flex-direction: column; gap: 12px; }
+    .vault-folder {
+      border: 1px solid var(--slate); background: rgba(7, 14, 25, 0.92);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .vault-folder.type-manual {
+      border-color: rgba(189, 9, 39, 0.55);
+      background: linear-gradient(135deg, rgba(13, 26, 47, 0.92) 0%, rgba(65, 30, 58, 0.36) 100%);
+    }
+    .vault-folder.type-secret {
+      border-color: rgba(189, 9, 39, 0.45);
+      background: linear-gradient(135deg, rgba(80, 10, 31, 0.42) 0%, rgba(3, 6, 11, 0.98) 72%);
+    }
+    .vault-folder.is-open {
+      border-color: var(--mint); box-shadow: 0 0 28px rgba(9, 216, 199, 0.1);
+    }
+    .vault-folder.type-manual.is-open {
+      border-color: var(--crimson); box-shadow: 0 0 36px rgba(189, 9, 39, 0.24);
+    }
+
+    .vf-header {
+      width: 100%; background: transparent; border: 0; color: inherit;
+      padding: 18px 20px; cursor: pointer; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .vf-header:hover { background: rgba(255, 255, 255, 0.025); }
+    .vf-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .vf-badge {
+      font-family: var(--brand); font-size: 12px; letter-spacing: 0.14em;
+      padding: 6px 12px; background: var(--navy); border: 1px solid var(--mint-line); color: var(--mint);
+      min-width: 104px; text-align: center;
+    }
+    .type-manual .vf-badge, .type-secret .vf-badge {
+      background: var(--maroon); border-color: var(--crimson); color: #ff8e9e;
+    }
+    .vf-title-group { display: flex; flex-direction: column; gap: 3px; }
+    .vf-meta { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 0.12em; }
+    .vf-title { font-size: 16px; font-weight: 800; color: #fff; }
+    .type-secret .vf-title { font-family: var(--mono); color: #ff6c80; letter-spacing: 0.08em; }
+
+    .vf-action-pill {
+      font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.1em;
+      padding: 7px 14px; border: 1px solid var(--mint-line); color: var(--mint);
+      background: var(--mint-dim); white-space: nowrap; transition: 0.15s;
+    }
+    .type-manual .vf-action-pill {
+      border-color: var(--crimson); color: #ff98a7; background: rgba(189, 9, 39, 0.16);
+    }
+    .type-secret .vf-action-pill {
+      border-color: rgba(189, 9, 39, 0.55); color: #ff6278; background: rgba(80, 10, 31, 0.55);
+    }
+    .vf-header:hover .vf-action-pill { background: var(--mint); color: var(--black); }
+    .type-manual .vf-header:hover .vf-action-pill,
+    .type-secret .vf-header:hover .vf-action-pill { background: var(--crimson); color: #fff; }
+
+    /* 문서 내부 펼쳐짐 영역 (복호화 바 + 탈취 문서 시트) */
+    .vf-drawer {
+      display: none; border-top: 1px dashed var(--slate);
+      padding: 20px 22px 22px; background: rgba(3, 6, 11, 0.82);
+    }
+    .vf-drawer.open { display: block; animation: viewCutIn 0.22s ease; }
+
+    .vf-decrypt-stage {
+      padding: 16px; border: 1px solid var(--crimson-line); background: rgba(80, 10, 31, 0.28);
+    }
+    .vf-warn-text { font-family: var(--mono); font-size: 11.5px; color: #ff96a5; margin-bottom: 12px; }
+    .vf-prog-track { height: 6px; background: var(--black); border: 1px solid var(--crimson); margin-bottom: 12px; overflow: hidden; }
+    .vf-prog-fill { height: 100%; width: 0%; background: var(--crimson); box-shadow: 0 0 12px var(--crimson); transition: width 0.08s linear; }
+    .vf-force-btn {
+      background: var(--crimson); border: 1px solid #ff7d90; color: #fff;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 800; padding: 9px 18px;
+      cursor: pointer; letter-spacing: 0.1em;
+    }
+    .vf-force-btn:hover { background: var(--mint); border-color: var(--mint); color: var(--black); }
+
+    /* 개봉된 기밀 문서 시트 (기밀 스탬프 워터마크) */
+    .stolen-doc-sheet {
+      position: relative; padding: 20px 22px;
+      background: linear-gradient(160deg, rgba(13, 26, 47, 0.65) 0%, rgba(3, 6, 11, 0.94) 100%);
+      border-left: 3px solid var(--mint); overflow: hidden;
+    }
+    .type-manual .stolen-doc-sheet {
       border-left-color: var(--crimson);
-      background: linear-gradient(135deg, rgba(13, 26, 47, 0.94) 0%, rgba(65, 30, 58, 0.34) 100%);
+      background: linear-gradient(160deg, rgba(80, 10, 31, 0.34) 0%, rgba(3, 6, 11, 0.96) 100%);
     }
-    .cl-card.secret {
-      border-color: rgba(189, 9, 39, 0.45); border-left: 3px solid var(--crimson);
-      background: linear-gradient(135deg, rgba(80, 10, 31, 0.42) 0%, rgba(6, 12, 21, 0.96) 72%);
+    .stolen-doc-sheet::after {
+      content: "CLASSIFIED"; position: absolute; top: 14px; right: 18px;
+      font-family: var(--brand); font-size: 11px; letter-spacing: 0.22em;
+      color: rgba(189, 9, 39, 0.55); border: 1px solid rgba(189, 9, 39, 0.45);
+      padding: 2px 8px; pointer-events: none;
     }
-    .cl-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .cl-lvl {
-      font-family: var(--brand); font-size: 11px; letter-spacing: 0.12em;
-      padding: 3px 9px; background: var(--slate); color: var(--mint); margin-right: 8px;
+    .doc-stamp-head {
+      font-family: var(--mono); font-size: 10.5px; color: var(--mint);
+      margin-bottom: 12px; letter-spacing: 0.12em;
     }
-    .manual .cl-lvl, .secret .cl-lvl { background: var(--maroon); color: #ff8e9e; }
-    .cl-code { font-family: var(--mono); font-size: 11px; color: var(--text-sub); }
-    .cl-target { font-family: var(--mono); font-size: 11px; color: var(--text-dim); }
-    .cl-title { margin: 0 0 12px; font-size: 17px; font-weight: 800; color: #fff; }
-    .secret .cl-title { font-family: var(--mono); color: #ff6e82; }
-    .cl-body { font-size: 14px; color: #daedef; }
-    .cl-body p { margin: 0 0 10px; }
-    .cl-body p:last-child { margin-bottom: 0; }
+    .type-manual .doc-stamp-head { color: #ff7c8f; }
+    .doc-body-text { font-size: 14.2px; color: #dfeff1; }
+    .doc-body-text p { margin: 0 0 11px; }
+    .doc-body-text p:last-child { margin-bottom: 0; }
 
-    .seal-win { border: 1px solid var(--crimson-line); background: rgba(4, 7, 13, 0.92); }
-    .seal-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 5px 11px; background: var(--crimson); color: #fff;
-      font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: 0.12em;
+    .deny-banner {
+      display: none; padding: 11px 20px; border-top: 1px dashed var(--crimson);
+      background: rgba(189, 9, 39, 0.16); font-family: var(--mono); font-size: 11.5px; color: #ff647a;
     }
-    .seal-inner {
-      padding: 15px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .seal-msg { font-family: var(--mono); font-size: 12px; color: #ff98a7; }
-    .decrypt-btn {
-      background: transparent; border: 1px solid var(--mint); color: var(--mint);
-      font-family: var(--mono); font-size: 11.5px; font-weight: 800; padding: 8px 15px; cursor: pointer; transition: 0.16s;
-    }
-    .decrypt-btn:hover { background: var(--mint); color: var(--void-deep); }
-    .decrypt-prog { height: 3px; width: 0%; background: var(--mint); transition: width 0.55s linear; }
+    .deny-banner.show { display: block; }
 
-    .hardlock-box {
-      border: 1px dashed var(--crimson); background: rgba(80, 10, 31, 0.34);
-      padding: 15px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .hl-code { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--crimson); font-weight: 800; margin-bottom: 3px; }
-    .hl-hint { font-family: var(--mono); font-size: 11.5px; color: #e2a2ac; }
-    .deny-btn {
-      background: var(--maroon); border: 1px solid var(--crimson); color: #ff9aa8;
-      font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 7px 14px; cursor: pointer;
-    }
-    .deny-btn:hover { background: var(--crimson); color: #fff; }
-    .deny-msg {
-      width: 100%; display: none; padding-top: 9px; border-top: 1px dashed rgba(189, 9, 39, 0.45);
-      font-family: var(--mono); font-size: 11px; color: #ff5e76;
-    }
-    .deny-msg.show { display: block; }
     .shake { animation: shakeAnim 0.32s ease; }
     @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); }
-      50% { transform: translateX(6px); } 75% { transform: translateX(-4px); }
+      0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); }
     }
 
     /* =========================================================================
-       PAGE 05: 연동 시나리오 & 검열 바 & 모달
+       PAGE 05: 작전 로그 (링크 연결)
        ========================================================================= */
-    .sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
     .sc-card {
-      background: linear-gradient(155deg, rgba(13, 26, 47, 0.95) 0%, rgba(9, 17, 30, 0.96) 65%, rgba(65, 30, 58, 0.36) 100%);
+      background: linear-gradient(155deg, rgba(13, 26, 47, 0.94) 0%, rgba(7, 14, 25, 0.96) 66%, rgba(65, 30, 58, 0.36) 100%);
       border: 1px solid var(--mint-line); padding: 22px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .sc-card.standby { border: 1px dashed var(--slate); background: rgba(6, 12, 21, 0.65); opacity: 0.7; }
+    .sc-card.standby { border: 1px dashed var(--slate); background: rgba(7, 14, 25, 0.65); opacity: 0.68; }
     .sc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-family: var(--mono); font-size: 11px; }
     .sc-code { color: var(--mint); font-weight: 800; }
-    .sc-pill { padding: 2px 8px; border: 1px solid var(--mint-line); color: var(--mint); background: var(--mint-soft); font-size: 10px; }
-    .sc-pill.off { border-color: var(--slate); color: var(--text-dim); background: transparent; }
+    .sc-pill { padding: 2px 8px; border: 1px solid var(--mint-line); color: var(--mint); background: var(--mint-dim); font-size: 10px; }
+    .sc-pill.off { border-color: var(--slate); color: var(--dim); background: transparent; }
     .sc-tag { font-family: var(--mono); font-size: 11px; color: #ff8c9b; margin-bottom: 8px; }
     .sc-title { margin: 0 0 10px; font-size: 18px; font-weight: 800; color: #fff; }
-    .sc-desc { margin: 0 0 18px; font-size: 13.5px; color: var(--text-sub); }
+    .sc-desc { margin: 0 0 18px; font-size: 13.5px; color: var(--sub); }
     .sc-btn {
       display: flex; justify-content: space-between; align-items: center;
       padding: 11px 14px; font-family: var(--mono); font-size: 12px; font-weight: 800;
-      background: var(--mint); color: var(--void-deep); transition: 0.16s;
+      background: var(--mint); color: var(--black); transition: 0.16s;
     }
     .sc-btn:hover { background: #fff; }
-    .sc-btn.pending { background: rgba(13, 26, 47, 0.9); border: 1px solid var(--slate); color: var(--text-dim); pointer-events: none; }
+    .sc-btn.pending { background: rgba(13, 26, 47, 0.9); border: 1px solid var(--slate); color: var(--dim); pointer-events: none; }
 
+    /* =========================================================================
+       검열 바 & 공통 문서 열람 모달 (분류·규약 + 개체 기록 공용)
+       ========================================================================= */
     .redacted {
-      display: inline; background: #02050a; color: transparent;
-      padding: 1px 6px; border: 1px solid rgba(9, 216, 199, 0.25);
+      display: inline; background: #010306; color: transparent;
+      padding: 1px 6px; border: 1px solid rgba(9, 216, 199, 0.28);
       cursor: pointer; user-select: none; transition: all 0.2s ease;
     }
     .redacted:hover { border-color: var(--crimson); background: var(--maroon); }
     .redacted.revealed {
-      background: rgba(189, 9, 39, 0.22); color: #ffd4dc; border-color: var(--crimson-line); user-select: text;
+      background: rgba(189, 9, 39, 0.24); color: #ffd4dc; border-color: var(--crimson-line); user-select: text;
     }
-    .struck { color: var(--text-dim); text-decoration: line-through; }
+    .struck { color: var(--dim); text-decoration: line-through; }
 
     .modal-bg {
-      position: fixed; inset: 0; z-index: 120;
-      background: rgba(3, 7, 14, 0.88); backdrop-filter: blur(8px);
+      position: fixed; inset: 0; z-index: 140;
+      background: rgba(2, 4, 9, 0.88); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 18px;
     }
     .modal-bg.open { display: flex; }
     .modal-sheet {
-      width: 100%; max-width: 820px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
       background: var(--navy); border: 1px solid var(--mint-line); border-top: 3px solid var(--mint);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+      animation: viewCutIn 0.2s ease;
     }
     .modal-head {
-      position: sticky; top: 0; z-index: 10; background: rgba(6, 12, 21, 0.96);
+      position: sticky; top: 0; z-index: 10; background: rgba(3, 6, 11, 0.97);
       padding: 14px 20px; border-bottom: 1px solid var(--slate);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
@@ -875,52 +906,45 @@
       font-family: var(--mono); font-size: 11.5px; font-weight: 700; padding: 6px 12px; cursor: pointer;
     }
     .modal-close:hover { background: var(--crimson); color: #fff; }
-    .modal-body { padding: 22px; }
+    .modal-body { padding: 24px; }
+
     .modal-visual {
       display: grid; grid-template-columns: 230px 1fr; gap: 18px;
-      margin-bottom: 22px; padding: 14px; background: rgba(6, 12, 21, 0.84); border: 1px solid var(--slate);
+      margin-bottom: 22px; padding: 14px; background: rgba(3, 6, 11, 0.84); border: 1px solid var(--slate);
     }
-    .mv-frame {
-      position: relative; overflow: hidden; border: 1px solid var(--mint-line); aspect-ratio: 3 / 4; background: #02050a;
-    }
+    .mv-frame { position: relative; overflow: hidden; border: 1px solid var(--mint-line); aspect-ratio: 3 / 4; background: #010306; }
     .mv-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
     .mv-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-content: start; }
-    .mv-cell { padding: 10px 12px; background: rgba(13, 26, 47, 0.88); border: 1px solid var(--slate); }
+    .mv-cell { padding: 10px 12px; background: rgba(13, 26, 47, 0.9); border: 1px solid var(--slate); }
     .meta-k { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--mint); margin-bottom: 3px; letter-spacing: 0.12em; }
     .meta-v { font-size: 13px; font-weight: 700; color: #fff; }
     .meta-grid-4 {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
-      padding: 14px; background: rgba(6, 12, 21, 0.78); border: 1px solid var(--slate); margin-bottom: 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px;
+      padding: 14px; background: rgba(3, 6, 11, 0.8); border: 1px solid var(--slate); margin-bottom: 22px;
     }
     .dossier-sec { margin-bottom: 22px; }
     .dossier-sec h4 {
-      margin: 0 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
+      margin: 0 0 10px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em;
       color: var(--mint); border-bottom: 1px solid var(--slate); padding-bottom: 6px;
     }
-    .dossier-txt { font-size: 14px; color: #dbecee; }
-    .dossier-txt p { margin: 0 0 10px; }
+    .dossier-txt { font-size: 14.3px; color: #dbecee; }
+    .dossier-txt p { margin: 0 0 11px; }
     .dossier-txt p:last-child { margin-bottom: 0; }
     .addendum-box {
       padding: 15px 18px; border: 1px solid var(--crimson-line);
-      background: linear-gradient(135deg, rgba(80, 10, 31, 0.42) 0%, rgba(65, 30, 58, 0.34) 100%);
+      background: linear-gradient(135deg, rgba(80, 10, 31, 0.44) 0%, rgba(65, 30, 58, 0.34) 100%);
     }
 
     .ws-footer {
-      border-top: 1px solid var(--slate); padding: 18px 32px;
-      font-size: 11.5px; color: var(--text-dim);
+      border-top: 1px solid var(--slate); padding: 18px 24px;
+      font-size: 11.5px; color: var(--dim); background: rgba(3, 6, 11, 0.85);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
 
-    @media (max-width: 900px) {
-      #app-shell { grid-template-columns: 1fr; }
-      .mobile-bar { display: flex; }
-      .sidebar {
-        position: fixed; top: 0; left: 0; bottom: 0; width: 274px;
-        transform: translateX(-100%); transition: transform 0.26s ease; z-index: 70;
-      }
-      .sidebar.open { transform: translateX(0); }
-      .page-stage { padding: 24px 18px 60px; }
-      .pillar-grid, .stage-grid, .tax-grid, .facility-explorer, .entity-grid { grid-template-columns: 1fr; }
+    /* 반응형 */
+    @media (max-width: 960px) {
+      .dir-columns { grid-template-columns: 1fr; }
+      .facility-explorer, .entity-grid { grid-template-columns: 1fr; }
       .entity-card.has-image { grid-column: span 1; }
       .entity-card.has-image .ec-inner { grid-template-columns: 1fr; }
       .ec-feed { border-right: 0; border-bottom: 1px solid var(--slate); max-height: 290px; }
@@ -932,20 +956,28 @@
       .lockup-frame { padding: 26px 20px; }
       .brand-hero-row { flex-direction: column; gap: 20px; text-align: center; }
       .wordmark-block { text-align: center; }
-      .logo-trigger-zone { width: 132px; height: 132px; }
-      .gate-logo, .logo-ghost { width: 128px; height: 128px; }
+      .logo-trigger-zone { width: 136px; height: 136px; }
+      .gate-logo, .logo-ghost { width: 132px; height: 132px; }
       .gate-desc-bar { justify-content: center; text-align: center; }
+      .command-dock { padding: 10px 16px; }
+      .intrusion-alert-bar { padding: 6px 16px; }
+      .page-stage { padding: 24px 16px 60px; }
+      .vf-header { padding: 14px 16px; }
     }
   </style>
 </head>
 <body>
+  <!-- 100% 돌파 시 위아래로 갈라지는 셔터 레이어 -->
+  <div id="shutter-top"></div>
+  <div id="shutter-bot"></div>
+
   <!-- =======================================================================
-       BREACH LOADER OVERLAY (72.4% 방화벽 차단 경고/돌파 + 100% 개방)
+       BREACH LOADER (느린 침투 + 72.4% 방화벽 경고/돌파 + 100% 스탬프 클라이맥스)
        ======================================================================= -->
   <div id="breach-loader">
-    <div class="loader-window">
+    <div class="loader-window" id="loader-window">
       <div class="loader-top-bar">
-        <span>BREACH PROTOCOL // DECRYPTING ARCHIVE</span>
+        <span id="loader-bar-title">BREACH PROTOCOL // DECRYPTING SERVER</span>
         <span>[ _ ] [ □ ] [ × ]</span>
       </div>
       <div class="loader-body">
@@ -964,12 +996,18 @@
           <div class="loader-bar-fill" id="loader-bar"></div>
         </div>
         <div class="loader-logs" id="loader-logs"></div>
+
+        <!-- 100% 도달 시 터지는 클라이맥스 스탬프 -->
+        <div class="loader-granted-stamp">
+          <div class="granted-box">ACCESS GRANTED</div>
+          <div class="granted-sub">LIMES INTERNAL SERVER // SESSION BREACHED</div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- =======================================================================
-       VIEW 0: 비밀 아카이브 첫 화면 (대형 로고 + 얇은 LIMES + 하드 글리치)
+       VIEW 0: 첫 화면 게이트 (대형 로고 + 얇은 LIMES + 과감한 글리치)
        ======================================================================= -->
   <section id="gate-screen">
     <canvas id="matrix-canvas"></canvas>
@@ -978,12 +1016,12 @@
     <div class="gate-bar">
       <div class="gate-bar-group">
         <span class="dot-pulse"></span>
-        <span id="g-term-id" style="color:var(--mint);font-weight:700;"></span>
-        <span id="g-coords" style="color:var(--text-dim);">XY: 0000 / 0000</span>
+        <span id="g-node-id" style="color:var(--mint);font-weight:700;"></span>
+        <span id="g-coords" style="color:var(--dim);">XY: 0000 / 0000</span>
       </div>
       <div class="gate-bar-group">
         <span class="hazard-line"></span>
-        <span class="danger-stamp">CLASSIFIED // ACCESS LOGGED</span>
+        <span class="danger-stamp">INTERNAL SERVER // UNVERIFIED</span>
       </div>
     </div>
 
@@ -993,8 +1031,8 @@
         <span class="bracket-bl"></span>
 
         <div class="frame-tag-top">
-          <span>[SYS.MIRROR // UNVERIFIED_ENTRY]</span>
-          <span id="g-hex-tag" style="color:var(--crimson);">0x00403 // SEALED</span>
+          <span>[LIMES.INTRANET // MIRROR_GATE]</span>
+          <span id="g-hex-tag" style="color:var(--crimson);">0x00403 // LOCKED</span>
         </div>
 
         <div class="brand-hero-row">
@@ -1002,24 +1040,24 @@
             <img id="gate-logo-r" class="logo-ghost g-red" alt="" aria-hidden="true" />
             <img id="gate-logo-m" class="logo-ghost g-mint" alt="" aria-hidden="true" />
             <img id="gate-logo" class="gate-logo" alt="LIMES Symbol" />
-            <span class="logo-hover-alert">⚠ COGNITIVE INTERFERENCE</span>
+            <span class="logo-hover-alert">⚠ SIGNAL INTERFERENCE</span>
           </div>
 
           <div class="wordmark-block">
             <h1 class="gate-title" id="gate-title" data-text="LIMES">LIMES</h1>
             <div class="gate-full" id="gate-full"></div>
-            <div class="gate-cipher-strip" id="gate-cipher-strip">STATUS // FILTER_BYPASS_READY</div>
+            <div class="gate-cipher-strip" id="gate-cipher-strip">STATUS // FILTER_BYPASS_STANDBY</div>
           </div>
         </div>
 
         <div class="gate-desc-bar">
           <p class="gate-line" id="gate-line"></p>
-          <span style="font-family:var(--mono);font-size:10px;color:#ff7b8d;">LV.01–00 HARDLOCKED</span>
+          <span style="font-family:var(--mono);font-size:10px;color:#ff7286;">AUDIO ENABLED ON BREACH</span>
         </div>
       </div>
 
       <div class="gate-actions">
-        <button class="enter-btn" id="enter-archive-btn">ACCESS ARCHIVE →</button>
+        <button class="enter-btn" id="enter-archive-btn">BREACH SERVER →</button>
         <div class="gate-quick-links" id="gate-quick-links"></div>
       </div>
     </div>
@@ -1031,64 +1069,57 @@
   </section>
 
   <!-- =======================================================================
-       MAIN OS SHELL (로딩 완료 후 개방)
+       HACKED LIMES SERVER CONSOLE (전면 재설계 블랙사이트 HUD)
        ======================================================================= -->
   <div id="app-shell">
-    <header class="mobile-bar">
-      <div class="mobile-brand" id="mobile-home-btn">
-        <img id="mob-logo" alt="LIMES" />
-        <span>LIMES</span>
+    <header class="intrusion-strip">
+      <div class="intrusion-alert-bar">
+        <div class="ia-left">
+          <span><span class="dot-pulse red"></span> <strong style="color:#ff8093;">UNSANCTIONED MIRROR</strong></span>
+          <span id="hud-clock" style="color:var(--sub);">00:00:00</span>
+          <span class="trace-meter" title="기밀 복호화 및 검열 해제 시 상승">
+            TRACE RISK <span id="trace-val">14%</span>
+            <span class="trace-bar"><span class="trace-bar-fill" id="trace-fill"></span></span>
+          </span>
+        </div>
+        <div class="ia-right">
+          <button class="util-btn sfx-on" id="sfx-toggle-btn">SFX: ON</button>
+          <button class="util-btn danger" id="disconnect-btn">DISCONNECT ×</button>
+        </div>
       </div>
-      <button class="mobile-menu-btn" id="mobile-menu-btn">[ MENU ]</button>
-    </header>
-    <div class="drawer-backdrop" id="drawer-backdrop"></div>
 
-    <aside class="sidebar" id="sidebar">
-      <div>
-        <div class="side-brand" id="side-home-btn" title="첫 화면으로 돌아가기">
-          <img id="side-logo" alt="LIMES" />
+      <div class="command-dock">
+        <div class="dock-brand" id="dock-home-btn" title="게이트 화면으로 복귀">
+          <img id="dock-logo" alt="LIMES" />
           <div>
-            <div class="side-brand-name">LIMES</div>
-            <div class="side-brand-sub">INTERNAL ARCHIVE</div>
+            <div class="dock-brand-text">LIMES</div>
+            <div class="dock-brand-sub">INTERNAL SERVER // KR-04</div>
           </div>
         </div>
-
-        <div class="side-nav-label">DIRECTORY // INDEX</div>
-        <nav class="side-nav" id="side-nav"></nav>
+        <nav class="dock-nav" id="dock-nav"></nav>
       </div>
+    </header>
 
-      <div class="side-foot">
-        <div class="side-stat-row"><span>SESSION</span><strong>MIRROR</strong></div>
-        <div class="side-stat-row"><span>CLEARANCE</span><strong class="red">LV.04 / PARTIAL</strong></div>
-        <div class="side-stat-row"><span>TIME</span><strong id="side-clock">00:00:00</strong></div>
-        <div class="mini-barcode"></div>
-        <div>TIP: 검은 검열 바 클릭 시 해제</div>
-        <button class="return-gate-btn" id="return-gate-btn">← RETURN TO GATE</button>
-      </div>
-    </aside>
-
-    <div class="workspace">
-      <div class="ws-ticker" aria-hidden="true">
-        <div class="ticker-track" id="ticker-track"></div>
-      </div>
-
-      <main class="page-stage" id="page-stage"></main>
-
-      <footer class="ws-footer">
-        <span id="footer-notice"></span>
-        <span style="font-family:var(--mono);">LIMES FOUNDATION // RESTRICTED ARCHIVE</span>
-      </footer>
+    <div class="ws-ticker" aria-hidden="true">
+      <div class="ticker-track" id="ticker-track"></div>
     </div>
+
+    <main class="page-stage" id="page-stage"></main>
+
+    <footer class="ws-footer">
+      <span id="footer-notice"></span>
+      <span style="font-family:var(--mono);">LIMES INTRANET // MIRROR SESSION</span>
+    </footer>
   </div>
 
-  <!-- 개체 상세 보고서 모달 -->
-  <div class="modal-bg" id="entity-modal" role="dialog" aria-modal="true">
+  <!-- 공용 상세 문서 열람 모달 (분류·규약 항목 + 개체 기록 모두 사용) -->
+  <div class="modal-bg" id="doc-modal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <img id="modal-logo" style="width:24px;height:24px;" alt="LIMES" />
           <span class="ec-code" id="m-code" style="margin:0;"></span>
-          <span class="risk-badge" id="m-risk"></span>
+          <span class="risk-badge" id="m-badge"></span>
         </div>
         <button class="modal-close" id="modal-close-btn">CLOSE [ESC]</button>
       </div>
@@ -1101,12 +1132,116 @@
     (function () {
       const data = window.LIMES_DATA;
       if (!data) {
-        document.body.innerHTML = '<div style="padding:40px;color:#BD0927;font-family:monospace;">ERROR: archive.js 파일을 불러올 수 없습니다.</div>';
+        document.body.innerHTML = '<div style="padding:40px;color:#BD0927;font-family:monospace;">CRITICAL ERROR: archive.js 파일을 불러올 수 없습니다.</div>';
         return;
       }
 
+      /* =====================================================================
+         WEB AUDIO SYNTHESIZER (외부 음원 없이 동작하는 절제된 터미널 사운드 엔진)
+         ===================================================================== */
+      const SFX = (() => {
+        let ctx = null;
+        let enabled = true;
+
+        function ensure() {
+          if (!enabled) return null;
+          try {
+            if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+            if (ctx.state === 'suspended') ctx.resume();
+            return ctx;
+          } catch (e) { return null; }
+        }
+
+        function tone(freq, dur, type = 'sine', vol = 0.08, slideTo = null, delay = 0) {
+          const c = ensure();
+          if (!c) return;
+          const now = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        }
+
+        function noiseBurst(dur = 0.09, vol = 0.06, delay = 0) {
+          const c = ensure();
+          if (!c) return;
+          const now = c.currentTime + delay;
+          const bufSize = Math.floor(c.sampleRate * dur);
+          const buf = c.createBuffer(1, bufSize, c.sampleRate);
+          const out = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) out[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          const filter = c.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1400;
+          const gain = c.createGain();
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          src.connect(filter); filter.connect(gain); gain.connect(c.destination);
+          src.start(now);
+        }
+
+        return {
+          toggle() { enabled = !enabled; if (enabled) this.click(); return enabled; },
+          isEnabled() { return enabled; },
+          // 가벼운 기계식 터미널 클릭
+          click() { tone(860, 0.045, 'triangle', 0.055, 420); },
+          // 파일 개봉
+          openFile() { tone(520, 0.06, 'sine', 0.05, 780); tone(980, 0.07, 'triangle', 0.04, 1180, 0.04); },
+          // 로딩 데이터 틱
+          tick(high) { tone(high ? 1120 : 620, 0.025, 'square', 0.022); },
+          // 검열 바 해제 치직 소리
+          peel() { noiseBurst(0.06, 0.05); tone(920, 0.05, 'sine', 0.04, 620); },
+          // 방화벽 차단 경고 알람
+          firewallAlert() {
+            tone(190, 0.24, 'sawtooth', 0.11, 145, 0);
+            tone(160, 0.28, 'sawtooth', 0.11, 120, 0.26);
+            noiseBurst(0.18, 0.08, 0.02);
+          },
+          // 방화벽 돌파 충격음
+          shatter() {
+            noiseBurst(0.22, 0.11, 0);
+            tone(110, 0.32, 'triangle', 0.13, 38, 0);
+            tone(640, 0.12, 'sine', 0.07, 1320, 0.06);
+          },
+          // 100% 진입 허가 클라이맥스 화음 + 셔터
+          granted() {
+            tone(220, 0.45, 'triangle', 0.1, 110, 0);
+            tone(523.25, 0.22, 'sine', 0.065, null, 0.04);
+            tone(659.25, 0.26, 'sine', 0.065, null, 0.12);
+            tone(1046.5, 0.45, 'sine', 0.075, null, 0.2);
+          },
+          // 접근 거부 불협화음 부저
+          deny() {
+            tone(155, 0.14, 'sawtooth', 0.09, 130, 0);
+            tone(128, 0.19, 'sawtooth', 0.09, 105, 0.12);
+          }
+        };
+      })();
+
       /* ---------------------------------------------------------------------
-         유틸리티: 텍스트 포매터 & 하드 글리치/숫자 변형 엔진
+         역추적 위험도(TRACE RISK) 컨트롤러
+         --------------------------------------------------------------------- */
+      let traceRisk = 14;
+      const traceValEl = document.getElementById('trace-val');
+      const traceFillEl = document.getElementById('trace-fill');
+      function bumpTrace(amount) {
+        traceRisk = Math.min(94, traceRisk + amount);
+        traceValEl.textContent = traceRisk + '%';
+        traceFillEl.style.width = traceRisk + '%';
+      }
+
+      /* ---------------------------------------------------------------------
+         유틸리티: 텍스트 포매터 & 글리치 스크램블
          --------------------------------------------------------------------- */
       function esc(str) {
         return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1138,11 +1273,11 @@
       /* ---------------------------------------------------------------------
          기본 정보 & 로고 바인딩
          --------------------------------------------------------------------- */
-      ['gate-logo', 'gate-logo-r', 'gate-logo-m', 'loader-logo', 'side-logo', 'mob-logo', 'modal-logo'].forEach(id => {
+      ['gate-logo', 'gate-logo-r', 'gate-logo-m', 'loader-logo', 'dock-logo', 'modal-logo'].forEach(id => {
         const img = document.getElementById(id);
         if (img) img.src = data.site.logoUrl;
       });
-      document.getElementById('g-term-id').textContent = data.site.terminalId;
+      document.getElementById('g-node-id').textContent = data.site.nodeId;
       document.getElementById('g-ver').textContent = data.site.version;
       document.getElementById('gate-full').innerHTML = data.site.fullName.replace(' & ', '<br>&amp; ');
       document.getElementById('gate-line').textContent = data.site.gateLine;
@@ -1152,28 +1287,26 @@
         const d = new Date(), p = n => String(n).padStart(2, '0');
         const t = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
         document.getElementById('g-clock').textContent = `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} // ${t} KST`;
-        document.getElementById('side-clock').textContent = t;
+        document.getElementById('hud-clock').textContent = `${t} KST`;
       }
       tickClock();
       setInterval(tickClock, 1000);
 
-      const coordsEl = document.getElementById('g-coords');
       let gateActive = true;
+      const coordsEl = document.getElementById('g-coords');
       window.addEventListener('mousemove', e => {
         if (!gateActive) return;
-        const x = String(e.clientX).padStart(4, '0');
-        const y = String(e.clientY).padStart(4, '0');
-        coordsEl.textContent = `XY: ${x} / ${y}`;
+        coordsEl.textContent = `XY: ${String(e.clientX).padStart(4, '0')} / ${String(e.clientY).padStart(4, '0')}`;
       });
 
       const tHtml = data.site.ticker.map(t => {
-        const alert = /HARDLOCKED|UNAUTHORIZED|MANUAL|AMNESTIC/i.test(t);
+        const alert = /RESTRICTED|MANUAL|UNSANCTIONED|AMNESTIC/i.test(t);
         return `<span class="ticker-item ${alert ? 'alert' : ''}">${esc(t)}</span>`;
       }).join('');
       document.getElementById('ticker-track').innerHTML = tHtml + tHtml;
 
       /* ---------------------------------------------------------------------
-         강도 높은 문자↔숫자 변형 & 뭉개짐 모션 (첫 화면 LIMES 타이틀 & 암호 바)
+         첫 화면 하드 글리치 (문자 ↔ 숫자 변형 + 뭉개짐)
          --------------------------------------------------------------------- */
       const titleEl = document.getElementById('gate-title');
       const cipherStrip = document.getElementById('gate-cipher-strip');
@@ -1185,7 +1318,6 @@
         const digits = '0123456789';
         const corrupt = '0123456789▓▒░#%X';
         let step = 0;
-
         const interval = setInterval(() => {
           step++;
           if (step <= 4) {
@@ -1206,29 +1338,24 @@
             titleEl.textContent = brandWord;
             titleEl.setAttribute('data-text', brandWord);
           }
-        }, 58);
+        }, 56);
       }
 
       const cipherMessages = [
-        'STATUS // FILTER_BYPASS_READY',
+        'STATUS // FILTER_BYPASS_STANDBY',
         'WARN // SIGNAL_DRIFT_0.42%',
-        'NODE // 0x411E3A_SYNC_OK',
-        'CLEARANCE // LV.03-02_LOCKED',
-        'AUTH // MIRROR_PROTOCOL_LIVE'
+        'NODE // 0x411E3A_MIRROR_OPEN',
+        'VAULT // DOC-03_02_ENCRYPTED',
+        'AUTH // INTRUSION_SESSION_READY'
       ];
       let cipherIdx = 0;
-
-      setInterval(() => {
-        if (!gateActive) return;
-        triggerWordmarkMorph();
-      }, 3600);
-
+      setInterval(() => { if (gateActive) triggerWordmarkMorph(); }, 3400);
       setInterval(() => {
         if (!gateActive) return;
         cipherIdx = (cipherIdx + 1) % cipherMessages.length;
         scrambleText(cipherStrip, cipherMessages[cipherIdx], '0123456789ABCDEF/#');
-        hexTag.textContent = `0x${Math.floor(Math.random()*0xFFFFF).toString(16).toUpperCase().padStart(5,'0')} // SEALED`;
-      }, 2800);
+        hexTag.textContent = `0x${Math.floor(Math.random()*0xFFFFF).toString(16).toUpperCase().padStart(5,'0')} // LOCKED`;
+      }, 2700);
 
       document.getElementById('logo-trigger').addEventListener('mouseenter', () => {
         triggerWordmarkMorph();
@@ -1236,7 +1363,7 @@
       });
 
       /* ---------------------------------------------------------------------
-         배경 캔버스: 기밀 메인프레임 16진수 데이터/노이즈 스트림
+         게이트 배경: 기밀 서버 16진수 스트림 + 노이즈 슬라이스
          --------------------------------------------------------------------- */
       const canvas = document.getElementById('matrix-canvas');
       const ctx = canvas.getContext('2d');
@@ -1247,12 +1374,11 @@
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
         const stepX = 32;
-        const count = Math.ceil(canvas.width / stepX);
-        cols = Array.from({ length: count }, (_, i) => ({
+        cols = Array.from({ length: Math.ceil(canvas.width / stepX) }, (_, i) => ({
           x: i * stepX + 10,
           y: Math.random() * canvas.height,
           speed: 0.4 + Math.random() * 1.1,
-          isRed: Math.random() < 0.14
+          isRed: Math.random() < 0.16
         }));
       }
       initMatrix();
@@ -1262,32 +1388,21 @@
       function drawMatrix() {
         if (!gateActive) return;
         frameTick++;
-        ctx.fillStyle = 'rgba(4, 7, 13, 0.22)';
+        ctx.fillStyle = 'rgba(3, 6, 11, 0.24)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         if (frameTick % 2 === 0) {
           ctx.font = '11px "JetBrains Mono", monospace';
           for (let i = 0; i < cols.length; i++) {
             const c = cols[i];
-            const ch = hexPool[Math.floor(Math.random() * hexPool.length)];
-            ctx.fillStyle = c.isRed
-              ? 'rgba(189, 9, 39, 0.34)'
-              : 'rgba(9, 216, 199, 0.17)';
-            ctx.fillText(ch, c.x, c.y);
+            ctx.fillStyle = c.isRed ? 'rgba(189, 9, 39, 0.36)' : 'rgba(9, 216, 199, 0.16)';
+            ctx.fillText(hexPool[Math.floor(Math.random() * hexPool.length)], c.x, c.y);
             c.y += c.speed * 14;
-            if (c.y > canvas.height + 20) {
-              c.y = -20;
-              c.isRed = Math.random() < 0.14;
-            }
+            if (c.y > canvas.height + 20) { c.y = -20; c.isRed = Math.random() < 0.16; }
           }
-
-          if (Math.random() < 0.12) {
-            const rx = Math.random() * canvas.width;
-            const ry = Math.random() * canvas.height;
-            const rw = 30 + Math.random() * 140;
-            const rh = 2 + Math.random() * 5;
-            ctx.fillStyle = Math.random() < 0.5 ? 'rgba(9, 216, 199, 0.12)' : 'rgba(189, 9, 39, 0.18)';
-            ctx.fillRect(rx, ry, rw, rh);
+          if (Math.random() < 0.14) {
+            ctx.fillStyle = Math.random() < 0.5 ? 'rgba(9, 216, 199, 0.13)' : 'rgba(189, 9, 39, 0.2)';
+            ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 30 + Math.random() * 150, 2 + Math.random() * 5);
           }
         }
         requestAnimationFrame(drawMatrix);
@@ -1295,14 +1410,14 @@
       drawMatrix();
 
       /* ---------------------------------------------------------------------
-         페이지 라우팅 정의
+         메뉴 및 페이지 정의 (재단 내부 서버 용어로 통일)
          --------------------------------------------------------------------- */
       const corePages = [
-        { id: 'overview', num: '01', label: '개요 · 시설 구조' },
-        { id: 'taxonomy', num: '02', label: '존재 분류 · 프로토콜' },
-        { id: 'entities', num: '03', label: '개체 아카이브' },
-        { id: 'clearances', num: '04', label: '기밀 등급' },
-        { id: 'scenarios', num: '05', label: '연동 시나리오' }
+        { id: 'facility',   num: '01', label: '시설 구획' },
+        { id: 'protocols',  num: '02', label: '분류 · 규약' },
+        { id: 'entities',   num: '03', label: '개체 기록' },
+        { id: 'classified', num: '04', label: '기밀 문서', isVault: true },
+        { id: 'dispatches', num: '05', label: '작전 로그' }
       ];
       const extraPages = (data.customPages || []).map((p, i) => ({
         id: p.id, num: p.navNum || String(6 + i).padStart(2, '0'), label: p.navLabel, custom: p
@@ -1313,48 +1428,32 @@
         <button class="quick-chip" data-jump="${esc(p.id)}"><span>${esc(p.num)}</span>${esc(p.label)}</button>
       `).join('');
 
-      const sideNav = document.getElementById('side-nav');
-      sideNav.innerHTML = allPages.map(p => `
-        <button class="side-btn" data-page="${esc(p.id)}">
-          <span class="side-btn-left">
-            <span class="side-num">${esc(p.num)}</span>
-            <span class="side-text">${esc(p.label)}</span>
-          </span>
-          <span class="side-arrow">→</span>
+      const dockNav = document.getElementById('dock-nav');
+      dockNav.innerHTML = allPages.map(p => `
+        <button class="dock-btn ${p.isVault ? 'vault-tab' : ''}" data-page="${esc(p.id)}">
+          <span class="dock-num">${esc(p.num)}</span>
+          <span>${esc(p.label)}</span>
         </button>
       `).join('');
 
       /* ---------------------------------------------------------------------
-         각 페이지 HTML 빌드
+         페이지 뷰 빌드
          --------------------------------------------------------------------- */
       const stage = document.getElementById('page-stage');
 
+      // PAGE 01: 시설 구획
       const p1 = `
-        <section class="page-view" id="view-overview">
+        <section class="page-view" id="view-facility">
           <div class="page-head">
             <div>
-              <div class="page-eyebrow">FILE 01 // WORLD &amp; INFRASTRUCTURE</div>
-              <h2 class="page-title" data-scramble="LIMES 개요 및 시설 구조">LIMES 개요 및 시설 구조</h2>
+              <div class="page-eyebrow">SECTOR 01 // INFRASTRUCTURE SCHEMATIC</div>
+              <h2 class="page-title" data-scramble="시설 구획 단면도">시설 구획 단면도</h2>
+              <div class="page-sub-hint">좌측 층별 구획을 클릭하여 보안 구조 및 운용 내역을 조회하십시오.</div>
             </div>
             <span class="page-index-badge">01</span>
           </div>
 
-          <div class="lead-box">${fmtParas(data.overview.lead)}</div>
-
-          <div class="pillar-grid">
-            ${data.overview.pillars.map(p => `
-              <article class="pillar-card">
-                <div class="pillar-code">${esc(p.code)}</div>
-                <h3 class="pillar-title">${esc(p.title)}</h3>
-                <p class="pillar-desc">${fmtInline(p.desc)}</p>
-              </article>
-            `).join('')}
-          </div>
-
-          <div class="sec-head">
-            <h3 class="sec-title">시설 수직 단면도 (층 클릭하여 조회)</h3>
-            <span class="sec-tag">SCHEMATIC // 1F+ TO B7</span>
-          </div>
+          <div class="preamble-strip">${fmtInline(data.site.serverPreamble)}</div>
 
           <div class="facility-explorer">
             <div class="floor-stack" id="floor-stack">
@@ -1371,73 +1470,54 @@
         </section>
       `;
 
+      // PAGE 02: 분류 · 규약 (초슬림 클릭형 색인)
       const p2 = `
-        <section class="page-view" id="view-taxonomy">
+        <section class="page-view" id="view-protocols">
           <div class="page-head">
             <div>
-              <div class="page-eyebrow">FILE 02 // TAXONOMY &amp; CALIBRATION</div>
-              <h2 class="page-title" data-scramble="존재 분류 및 조율 프로토콜">존재 분류 및 조율 프로토콜</h2>
+              <div class="page-eyebrow">SECTOR 02 // TAXONOMY &amp; DIRECTIVES</div>
+              <h2 class="page-title" data-scramble="분류 · 규약 색인">분류 · 규약 색인</h2>
+              <div class="page-sub-hint">열람할 항목을 클릭하면 상세 규약 문서가 개별 창으로 열립니다.</div>
             </div>
             <span class="page-index-badge">02</span>
           </div>
 
-          <div class="sec-head" style="margin-top:0;">
-            <h3 class="sec-title">존재 분류 도감</h3>
-            <span class="sec-tag">ALL CLASSIFICATIONS</span>
-          </div>
-          <div class="tax-grid">
-            ${data.taxonomy.entities.map(t => `
-              <article class="tax-card">
-                <div class="tax-top">
-                  <span class="tax-code">${esc(t.code)}</span>
-                  <span class="tax-tag">${esc(t.tag)}</span>
+          <div class="dir-columns" id="protocol-dir">
+            ${data.protocols.map((grp, gIdx) => `
+              <div class="dir-column">
+                <div class="dir-col-head">
+                  <div class="dir-col-code">${esc(grp.groupCode)}</div>
+                  <h3 class="dir-col-title">${esc(grp.groupTitle)}</h3>
+                  <div class="dir-col-sub">${esc(grp.groupSub)}</div>
                 </div>
-                <h4 class="tax-name">${esc(t.name)}</h4>
-                <div class="tax-sub">${esc(t.sub)}</div>
-                <div class="tax-desc">${fmtParas(t.desc)}</div>
-              </article>
-            `).join('')}
-          </div>
-
-          <div class="sec-head">
-            <h3 class="sec-title">조율 가이딩 3단계</h3>
-            <span class="sec-tag">MEDICAL PROTOCOL</span>
-          </div>
-          <div class="stage-grid">
-            ${data.taxonomy.guidingStages.map(s => `
-              <article class="stage-card">
-                <div class="st-code">${esc(s.stage)}</div>
-                <h4 class="st-name">${esc(s.name)}</h4>
-                <div class="st-method">${esc(s.method)} // ${esc(s.target)}</div>
-                <p class="st-desc">${fmtInline(s.desc)}</p>
-              </article>
-            `).join('')}
-          </div>
-
-          <div class="sec-head">
-            <h3 class="sec-title">각인 및 특이 생리 현상</h3>
-            <span class="sec-tag">CLINICAL PHENOMENA</span>
-          </div>
-          <div class="pillar-grid">
-            ${data.taxonomy.phenomena.map(ph => `
-              <article class="pillar-card">
-                <div class="pillar-code">${esc(ph.code)}</div>
-                <h4 class="pillar-title">${esc(ph.name)}</h4>
-                <p class="pillar-desc">${fmtInline(ph.desc)}</p>
-              </article>
+                <div class="file-list">
+                  ${grp.items.map((item, iIdx) => `
+                    <button class="file-row-btn" data-proto-g="${gIdx}" data-proto-i="${iIdx}">
+                      <span class="file-row-left">
+                        <span class="file-row-code">${esc(item.code)}</span>
+                        <span class="file-row-name">${esc(item.name)}</span>
+                        <span class="file-row-tag">${esc(item.tag)}</span>
+                      </span>
+                      <span class="file-row-open">열람 →</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
             `).join('')}
           </div>
         </section>
       `;
 
+      // PAGE 03: 개체 기록
       const catCounts = {};
       data.entities.forEach(e => { catCounts[e.category] = (catCounts[e.category] || 0) + 1; });
       const p3 = `
         <section class="page-view" id="view-entities">
           <div class="page-head">
             <div>
-              <div class="page-eyebrow">FILE 03 // ANOMALY &amp; ENTITY DATABASE</div>
-              <h2 class="page-title" data-scramble="개체 아카이브">개체 아카이브</h2>
+              <div class="page-eyebrow">SECTOR 03 // ENTITY &amp; ANOMALY DATABASE</div>
+              <h2 class="page-title" data-scramble="개체 기록 아카이브">개체 기록 아카이브</h2>
+              <div class="page-sub-hint">분류 코드별로 필터링하거나 개체 카드를 클릭해 상세 보고서를 열람하십시오.</div>
             </div>
             <span class="page-index-badge">03</span>
           </div>
@@ -1456,25 +1536,35 @@
         </section>
       `;
 
+      // PAGE 04: 기밀 문서 (05~00 전부 닫힌 금고 랙)
       const p4 = `
-        <section class="page-view" id="view-clearances">
+        <section class="page-view" id="view-classified">
           <div class="page-head">
             <div>
-              <div class="page-eyebrow">FILE 04 // SECURITY CLEARANCE TIERS</div>
-              <h2 class="page-title" data-scramble="기밀 등급 체계">기밀 등급 체계</h2>
+              <div class="page-eyebrow" style="color:#ff6b80;">SECTOR 04 // RESTRICTED VAULT</div>
+              <h2 class="page-title" data-scramble="기밀 문서 보관고">기밀 문서 보관고</h2>
+              <div class="page-sub-hint">모든 문서는 기본 봉인 상태입니다. 등급별 파일을 직접 선택해 개봉하거나 복호화를 시도하십시오.</div>
             </div>
-            <span class="page-index-badge">04</span>
+            <span class="page-index-badge" style="color:rgba(189,9,39,0.3);">04</span>
           </div>
-          <div class="cl-list" id="cl-list"></div>
+
+          <div class="vault-warning-banner">
+            <span>⚠ UNAUTHORIZED ACCESS ALERT // 기밀 문서 무단 열람 시 감찰 역추적 수치가 상승합니다.</span>
+            <span>VAULT: 06 FILES INDEXED</span>
+          </div>
+
+          <div class="vault-rack" id="vault-rack"></div>
         </section>
       `;
 
+      // PAGE 05: 작전 로그
       const p5 = `
-        <section class="page-view" id="view-scenarios">
+        <section class="page-view" id="view-dispatches">
           <div class="page-head">
             <div>
-              <div class="page-eyebrow">FILE 05 // CONNECTED TRANSMISSIONS</div>
-              <h2 class="page-title" data-scramble="연동 시나리오">연동 시나리오</h2>
+              <div class="page-eyebrow">SECTOR 05 // EXTERNAL OPERATION CHANNELS</div>
+              <h2 class="page-title" data-scramble="작전 로그 채널">작전 로그 채널</h2>
+              <div class="page-sub-hint">활성화된 현장·격리 작전 채널로 연결할 수 있습니다.</div>
             </div>
             <span class="page-index-badge">05</span>
           </div>
@@ -1482,26 +1572,29 @@
         </section>
       `;
 
-      const pCustom = extraPages.map(ep => {
+      // 커스텀 확장 페이지
+      const pCustom = extraPages.map((ep, epIdx) => {
         const c = ep.custom;
         return `
           <section class="page-view" id="view-${esc(ep.id)}">
             <div class="page-head">
               <div>
-                <div class="page-eyebrow">${esc(c.eyebrow || 'ARCHIVE EXTENSION')}</div>
+                <div class="page-eyebrow">${esc(c.eyebrow || 'SERVER EXTENSION')}</div>
                 <h2 class="page-title" data-scramble="${esc(c.title)}">${esc(c.title)}</h2>
               </div>
               <span class="page-index-badge">${esc(ep.num)}</span>
             </div>
-            ${c.lead ? `<div class="lead-box">${fmtParas(c.lead)}</div>` : ''}
-            <div class="tax-grid">
-              ${(c.blocks || []).map(b => `
-                <article class="tax-card">
-                  <div class="tax-top"><span class="tax-code">${esc(b.code || 'RECORD')}</span></div>
-                  <h4 class="tax-name">${esc(b.title)}</h4>
-                  ${b.sub ? `<div class="tax-sub">${esc(b.sub)}</div>` : ''}
-                  <div class="tax-desc">${fmtParas(b.body)}</div>
-                </article>
+            ${c.lead ? `<div class="preamble-strip">${fmtInline(c.lead)}</div>` : ''}
+            <div class="file-list">
+              ${(c.blocks || []).map((b, bIdx) => `
+                <button class="file-row-btn" data-custom-p="${epIdx}" data-custom-b="${bIdx}">
+                  <span class="file-row-left">
+                    <span class="file-row-code">${esc(b.code || 'LOG')}</span>
+                    <span class="file-row-name">${esc(b.name || b.title)}</span>
+                    ${b.tag ? `<span class="file-row-tag">${esc(b.tag)}</span>` : ''}
+                  </span>
+                  <span class="file-row-open">열람 →</span>
+                </button>
               `).join('')}
             </div>
           </section>
@@ -1511,7 +1604,7 @@
       stage.innerHTML = p1 + p2 + p3 + p4 + p5 + pCustom;
 
       /* ---------------------------------------------------------------------
-         시설 단면도 인터랙션
+         PAGE 01: 시설 구획 인터랙션
          --------------------------------------------------------------------- */
       const floorPanel = document.getElementById('floor-detail-panel');
       function renderFloor(idx) {
@@ -1530,16 +1623,14 @@
             <p class="fd-summary">${fmtInline(f.summary)}</p>
             ${f.locked ? `
               <div class="fd-locked-alert">
-                &gt; ERROR 0x07_ABYSS_SEALED<br>
-                &gt; 본 층의 내부 구조도 및 출입 기록은 1등급 이상 기밀로 영구 봉인되어 있습니다.
+                &gt; ACCESS DENIED // ERR_B7_RESTRICTED<br>
+                &gt; 현재 단말 권한으로는 해당 구역의 세부 정보를 열람할 수 없습니다.
               </div>
             ` : `
-              <ul class="fd-list">
-                ${f.details.map(d => `<li>${fmtInline(d)}</li>`).join('')}
-              </ul>
+              <ul class="fd-list">${f.details.map(d => `<li>${fmtInline(d)}</li>`).join('')}</ul>
             `}
           </div>
-          <div style="margin-top:20px;padding-top:12px;border-top:1px dashed var(--slate);font-family:var(--mono);font-size:10.5px;color:var(--text-dim);display:flex;justify-content:space-between;">
+          <div style="margin-top:20px;padding-top:12px;border-top:1px dashed var(--slate);font-family:var(--mono);font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between;">
             <span>LIMES FACILITY SCHEMATIC</span>
             <span>LAYER ${esc(f.floor)}</span>
           </div>
@@ -1550,13 +1641,130 @@
       document.getElementById('floor-stack').addEventListener('click', e => {
         const btn = e.target.closest('.floor-btn');
         if (!btn) return;
+        const idx = Number(btn.dataset.floorIdx);
         document.querySelectorAll('.floor-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        renderFloor(Number(btn.dataset.floorIdx));
+        if (data.facilities[idx].locked) {
+          SFX.deny();
+          floorPanel.classList.remove('shake'); void floorPanel.offsetWidth; floorPanel.classList.add('shake');
+        } else {
+          SFX.click();
+        }
+        renderFloor(idx);
       });
 
       /* ---------------------------------------------------------------------
-         개체 아카이브 렌더링
+         공용 상세 문서 모달 컨트롤러 (분류·규약 + 개체 기록 + 커스텀 페이지)
+         --------------------------------------------------------------------- */
+      const modal = document.getElementById('doc-modal');
+      const mCode = document.getElementById('m-code');
+      const mBadge = document.getElementById('m-badge');
+      const mBody = document.getElementById('m-body');
+
+      function openProtocolModal(item, groupTitle) {
+        SFX.openFile();
+        mCode.textContent = `${item.code} // ${item.name}`;
+        mBadge.textContent = item.tag || 'PROTOCOL';
+        mBadge.className = 'risk-badge risk-RESTRICTED';
+        mBody.innerHTML = `
+          <div class="meta-grid-4">
+            <div><span class="meta-k">FILE CODE</span><span class="meta-v">${esc(item.code)}</span></div>
+            <div><span class="meta-k">DIRECTORY</span><span class="meta-v">${esc(groupTitle)}</span></div>
+            <div><span class="meta-k">CLASSIFICATION</span><span class="meta-v">${esc(item.tag || 'STANDARD')}</span></div>
+            <div><span class="meta-k">SUB-INDEX</span><span class="meta-v">${esc(item.sub || '-')}</span></div>
+          </div>
+          <div class="dossier-sec">
+            <h4>DOCUMENT CONTENT (상세 기록)</h4>
+            <div class="dossier-txt">${fmtParas(item.body)}</div>
+          </div>
+        `;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function openEntityModal(code) {
+        const item = data.entities.find(x => x.code === code);
+        if (!item) return;
+        SFX.openFile();
+        mCode.textContent = `${item.code} // ${item.title}`;
+        mBadge.textContent = item.risk;
+        mBadge.className = `risk-badge risk-${item.risk}`;
+
+        const topBlock = item.image ? `
+          <div class="modal-visual">
+            <div class="mv-frame">
+              <img src="${esc(item.image)}" alt="${esc(item.code)}" />
+              <div class="feed-scan"></div>
+              <div class="feed-hud-top"><span>B5-CAM</span><span class="rec-pill">REC</span></div>
+            </div>
+            <div>
+              <div class="mv-specs">
+                ${(item.metrics || []).map(m => `<div class="mv-cell"><span class="meta-k">${esc(m.label)}</span><span class="meta-v">${esc(m.value)}</span></div>`).join('')}
+              </div>
+              <div style="margin-top:12px;padding:10px 12px;border:1px dashed var(--slate);font-family:var(--mono);font-size:11px;color:var(--sub);">
+                ALIAS // ${fmtInline(item.alias)}<br>DEPT // ${esc(item.department)}
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="meta-grid-4">
+            <div><span class="meta-k">CLASSIFICATION</span><span class="meta-v">${esc(item.categoryLabel)}</span></div>
+            <div><span class="meta-k">ALIAS</span><span class="meta-v">${fmtInline(item.alias)}</span></div>
+            <div><span class="meta-k">CLEARANCE</span><span class="meta-v">${esc(item.clearanceLabel)}</span></div>
+            <div><span class="meta-k">DEPARTMENT</span><span class="meta-v">${esc(item.department)}</span></div>
+          </div>
+        `;
+
+        mBody.innerHTML = `
+          ${topBlock}
+          <div class="dossier-sec">
+            <h4>01 / CONTAINMENT PROTOCOLS (격리 및 조율 절차)</h4>
+            <div class="dossier-txt">${fmtParas(item.protocols)}</div>
+          </div>
+          <div class="dossier-sec">
+            <h4>02 / DESCRIPTION (상세 기록)</h4>
+            <div class="dossier-txt">${fmtParas(item.description)}</div>
+          </div>
+          ${item.addendum ? `
+            <div class="dossier-sec">
+              <h4>03 / ARCHIVE ADDENDUM (부록 메모)</h4>
+              <div class="addendum-box dossier-txt">${fmtParas(item.addendum)}</div>
+            </div>
+          ` : ''}
+        `;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        if (!modal.classList.contains('open')) return;
+        SFX.click();
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('protocol-dir').addEventListener('click', e => {
+        const btn = e.target.closest('.file-row-btn');
+        if (!btn) return;
+        const g = data.protocols[Number(btn.dataset.protoG)];
+        const item = g.items[Number(btn.dataset.protoI)];
+        openProtocolModal(item, g.groupTitle);
+      });
+
+      stage.addEventListener('click', e => {
+        const btn = e.target.closest('[data-custom-p]');
+        if (!btn) return;
+        const p = extraPages[Number(btn.dataset.customP)].custom;
+        const b = p.blocks[Number(btn.dataset.customB)];
+        openProtocolModal({ code: b.code || 'LOG', name: b.name || b.title, tag: b.tag || 'EXTENSION', sub: b.sub || '', body: b.body }, p.title);
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+      /* ---------------------------------------------------------------------
+         PAGE 03: 개체 기록 필터 및 렌더링
          --------------------------------------------------------------------- */
       let activeCat = 'ALL';
       let query = '';
@@ -1572,13 +1780,13 @@
 
         if (!list.length) {
           const meta = data.entityCategories.find(c => c.id === activeCat);
-          const title = (!q && meta) ? meta.emptyTitle : 'NO MATCHING ARCHIVE RECORD';
-          const msg = (!q && meta) ? meta.emptyMsg : '검색어와 일치하는 공개 개체 기록이 없습니다.';
+          const title = (!q && meta) ? meta.emptyTitle : 'NO MATCHING RECORD';
+          const msg = (!q && meta) ? meta.emptyMsg : '검색어와 일치하는 개체 기록이 없습니다.';
           entityGrid.innerHTML = `
             <div class="empty-vault">
               <div class="empty-vault-code">${esc(title)}</div>
               <p class="empty-vault-msg">${esc(msg)}</p>
-              <div class="empty-vault-sub">STATUS: 00 DECLASSIFIED ENTRIES // AWAITING ARCHIVE UPDATE</div>
+              <div class="empty-vault-sub">00 ENTRIES ACCESSIBLE AT CURRENT CLEARANCE</div>
             </div>
           `;
           return;
@@ -1620,6 +1828,7 @@
       document.getElementById('cat-pills').addEventListener('click', e => {
         const btn = e.target.closest('.cat-btn');
         if (!btn) return;
+        SFX.click();
         document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         activeCat = btn.dataset.cat;
@@ -1629,101 +1838,156 @@
         query = e.target.value;
         renderEntities();
       });
+      entityGrid.addEventListener('click', e => {
+        const card = e.target.closest('.entity-card');
+        if (card) openEntityModal(card.dataset.code);
+      });
 
       /* ---------------------------------------------------------------------
-         기밀 등급 렌더링
+         PAGE 04: 기밀 문서 (05~00 전부 기본 닫힘 → 클릭 개봉 / 강제 복호화 / 거부)
          --------------------------------------------------------------------- */
-      const clList = document.getElementById('cl-list');
-      clList.innerHTML = data.clearances.map((cl, idx) => {
-        const cls = cl.access === 'MANUAL' ? 'manual' : (cl.access === 'SECRET' ? 'secret' : '');
-        let inner = '';
-        if (cl.access === 'OPEN') {
-          inner = `<div class="cl-body">${fmtParas(cl.summary)}</div>`;
-        } else if (cl.access === 'MANUAL') {
-          inner = `
-            <div class="seal-win" id="seal-${idx}">
-              <div class="seal-bar"><span>ENCRYPTED FILE // ${esc(cl.level)}</span><span>[ _ ] [ □ ] [ × ]</span></div>
-              <div class="decrypt-prog" id="prog-${idx}"></div>
-              <div class="seal-inner">
-                <span class="seal-msg">⚠ ${esc(cl.warning)}</span>
-                <button class="decrypt-btn" data-unlock="${idx}">[ 수동 복호화 실행 ]</button>
+      const vaultRack = document.getElementById('vault-rack');
+      const unlockedManual = new Set();
+
+      vaultRack.innerHTML = data.classifiedDocs.map((doc, idx) => {
+        const typeCls = doc.access === 'MANUAL' ? 'type-manual' : (doc.access === 'SECRET' ? 'type-secret' : 'type-open');
+        const pillText = doc.access === 'CLICK_OPEN'
+          ? '[ 클릭하여 개봉 ]'
+          : (doc.access === 'MANUAL' ? '[ 암호화됨 · 복호화 ]' : '[ 열람 불가 ]');
+
+        let drawerHtml = '';
+        if (doc.access === 'CLICK_OPEN') {
+          drawerHtml = `
+            <div class="vf-drawer" id="vf-drawer-${idx}">
+              <div class="stolen-doc-sheet">
+                <div class="doc-stamp-head">${esc(doc.docId)} // ACCESS TARGET: ${esc(doc.target)}</div>
+                <div class="doc-body-text">${fmtParas(doc.body)}</div>
               </div>
             </div>
-            <div class="cl-body" id="cl-body-${idx}" style="display:none;margin-top:14px;">${fmtParas(cl.summary)}</div>
+          `;
+        } else if (doc.access === 'MANUAL') {
+          drawerHtml = `
+            <div class="vf-drawer" id="vf-drawer-${idx}">
+              <div class="vf-decrypt-stage" id="vf-stage-${idx}">
+                <div class="vf-warn-text">⚠ ${esc(doc.warning)}</div>
+                <div class="vf-prog-track"><div class="vf-prog-fill" id="vf-prog-${idx}"></div></div>
+                <button class="vf-force-btn" data-force-idx="${idx}">[ 강제 복호화 실행 ]</button>
+              </div>
+              <div class="stolen-doc-sheet" id="vf-secret-body-${idx}" style="display:none;">
+                <div class="doc-stamp-head">${esc(doc.docId)} // DECRYPTED VIA OVERRIDE // TARGET: ${esc(doc.target)}</div>
+                <div class="doc-body-text">${fmtParas(doc.body)}</div>
+              </div>
+            </div>
           `;
         } else {
-          inner = `
-            <div class="hardlock-box" id="hl-${idx}">
-              <div>
-                <span class="hl-code">ACCESS DENIED // ${esc(cl.secretCode)}</span>
-                <span class="hl-hint">${esc(cl.secretHint)}</span>
-              </div>
-              <button class="deny-btn" data-deny="${idx}">[ 인가 요청 ]</button>
-              <div class="deny-msg" id="hl-msg-${idx}">
-                &gt; CRITICAL ERROR 0x00403: 권한 부족 — 해당 등급은 열람이 영구 차단되어 있습니다.
-              </div>
+          drawerHtml = `
+            <div class="deny-banner" id="vf-deny-${idx}">
+              &gt; ACCESS DENIED [${esc(doc.errorCode)}] — 현재 단말 권한으로 열람할 수 없는 문서입니다.
             </div>
           `;
         }
+
         return `
-          <article class="cl-card ${cls}">
-            <div class="cl-top">
-              <div><span class="cl-lvl">${esc(cl.level)}</span><span class="cl-code">${esc(cl.code)}</span></div>
-              <span class="cl-target">ACCESS: ${esc(cl.target)}</span>
-            </div>
-            <h3 class="cl-title" id="cl-title-${idx}">${esc(cl.title)}</h3>
-            ${inner}
+          <article class="vault-folder ${typeCls}" id="vf-card-${idx}">
+            <button class="vf-header" data-vf-idx="${idx}">
+              <div class="vf-left">
+                <span class="vf-badge">${esc(doc.docId)}</span>
+                <div class="vf-title-group">
+                  <span class="vf-meta">${esc(doc.level)} // ${esc(doc.tag)}</span>
+                  <span class="vf-title" id="vf-title-${idx}">${esc(doc.sealedTitle)}</span>
+                </div>
+              </div>
+              <span class="vf-action-pill" id="vf-pill-${idx}">${pillText}</span>
+            </button>
+            ${drawerHtml}
           </article>
         `;
       }).join('');
 
-      clList.addEventListener('click', e => {
-        const uBtn = e.target.closest('.decrypt-btn');
-        if (uBtn) {
-          const idx = Number(uBtn.dataset.unlock);
-          const cl = data.clearances[idx];
-          uBtn.disabled = true;
-          uBtn.textContent = '[ DECRYPTING... ]';
-          document.getElementById(`prog-${idx}`).style.width = '100%';
-          setTimeout(() => {
-            document.getElementById(`seal-${idx}`).style.display = 'none';
-            document.getElementById(`cl-body-${idx}`).style.display = 'block';
-            if (cl.revealedTitle) {
-              scrambleText(document.getElementById(`cl-title-${idx}`), cl.revealedTitle);
+      vaultRack.addEventListener('click', e => {
+        // 1) 수동 복호화 실행 버튼 (03, 02)
+        const forceBtn = e.target.closest('.vf-force-btn');
+        if (forceBtn) {
+          const idx = Number(forceBtn.dataset.forceIdx);
+          const doc = data.classifiedDocs[idx];
+          forceBtn.disabled = true;
+          forceBtn.textContent = '[ BYPASSING ENCRYPTION... ]';
+          SFX.firewallAlert();
+          bumpTrace(18);
+
+          const prog = document.getElementById(`vf-prog-${idx}`);
+          let p = 0;
+          const t = setInterval(() => {
+            p += 5 + Math.random() * 9;
+            if (p >= 100) p = 100;
+            prog.style.width = p + '%';
+            SFX.tick(p > 60);
+            if (p >= 100) {
+              clearInterval(t);
+              SFX.shatter();
+              unlockedManual.add(idx);
+              document.getElementById(`vf-stage-${idx}`).style.display = 'none';
+              document.getElementById(`vf-secret-body-${idx}`).style.display = 'block';
+              document.getElementById(`vf-pill-${idx}`).textContent = '[ 복호화 완료 · 접기 ]';
+              if (doc.revealedTitle) {
+                scrambleText(document.getElementById(`vf-title-${idx}`), doc.revealedTitle);
+              }
             }
-          }, 580);
+          }, 70);
           return;
         }
-        const dBtn = e.target.closest('.deny-btn');
-        if (dBtn) {
-          const idx = dBtn.dataset.deny;
-          const box = document.getElementById(`hl-${idx}`);
-          document.getElementById(`hl-msg-${idx}`).classList.add('show');
-          box.classList.remove('shake');
-          void box.offsetWidth;
-          box.classList.add('shake');
+
+        // 2) 문서 헤더 클릭 (전 등급 공통)
+        const headBtn = e.target.closest('.vf-header');
+        if (!headBtn) return;
+        const idx = Number(headBtn.dataset.vfIdx);
+        const doc = data.classifiedDocs[idx];
+        const card = document.getElementById(`vf-card-${idx}`);
+
+        // 01, 00 열람 불가 차단
+        if (doc.access === 'SECRET') {
+          SFX.deny();
+          bumpTrace(9);
+          document.getElementById(`vf-deny-${idx}`).classList.add('show');
+          card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+          return;
+        }
+
+        const drawer = document.getElementById(`vf-drawer-${idx}`);
+        const pill = document.getElementById(`vf-pill-${idx}`);
+        const isOpen = drawer.classList.toggle('open');
+        card.classList.toggle('is-open', isOpen);
+
+        if (isOpen) {
+          SFX.openFile();
+          if (doc.access === 'CLICK_OPEN') pill.textContent = '[ 문서 접기 ▲ ]';
+          else pill.textContent = unlockedManual.has(idx) ? '[ 복호화 완료 · 접기 ]' : '[ 복호화 대기 중 ]';
+        } else {
+          SFX.click();
+          if (doc.access === 'CLICK_OPEN') pill.textContent = '[ 클릭하여 개봉 ]';
+          else pill.textContent = unlockedManual.has(idx) ? '[ 복호화됨 · 다시 보기 ]' : '[ 암호화됨 · 복호화 ]';
         }
       });
 
       /* ---------------------------------------------------------------------
-         연동 시나리오 렌더링
+         PAGE 05: 작전 로그 렌더링
          --------------------------------------------------------------------- */
       const scGrid = document.getElementById('sc-grid');
-      const liveSc = data.scenarios.map(sc => {
+      const liveSc = data.dispatches.map(sc => {
         const hasUrl = sc.url && sc.url.trim() !== '' && sc.url !== '#';
         return `
           <article class="sc-card">
             <div>
               <div class="sc-top">
-                <span class="sc-code">${esc(sc.code)} // ${esc(sc.cast)}</span>
-                <span class="sc-pill">${hasUrl ? 'LIVE' : 'STANDBY'}</span>
+                <span class="sc-code">${esc(sc.code)} // ${esc(sc.meta)}</span>
+                <span class="sc-pill">${hasUrl ? 'ONLINE' : 'STANDBY'}</span>
               </div>
               <div class="sc-tag">${esc(sc.tag)}</div>
               <h3 class="sc-title">${esc(sc.title)}</h3>
               <p class="sc-desc">${fmtInline(sc.desc)}</p>
             </div>
             <a class="sc-btn ${hasUrl ? '' : 'pending'}" href="${hasUrl ? esc(sc.url) : '#'}" ${hasUrl ? 'target="_blank" rel="noopener"' : ''}>
-              <span>${hasUrl ? '시나리오 단말 접속' : '링크 연결 대기 중'}</span>
+              <span>${hasUrl ? '작전 채널 접속' : '링크 연결 대기 중'}</span>
               <span>${hasUrl ? '→' : 'LOCKED'}</span>
             </a>
           </article>
@@ -1733,37 +1997,34 @@
       scGrid.innerHTML = liveSc + `
         <article class="sc-card standby">
           <div>
-            <div class="sc-top"><span class="sc-code">CASE 02 // [SEALED]</span><span class="sc-pill off">ENCRYPTED</span></div>
-            <div class="sc-tag">NEXT TRANSMISSION SLOT</div>
-            <h3 class="sc-title">미공개 아카이브 케이스</h3>
-            <p class="sc-desc">추가 시나리오가 등록되면 본 슬롯이 활성화됩니다.</p>
+            <div class="sc-top"><span class="sc-code">OP-004 // [SEALED]</span><span class="sc-pill off">OFFLINE</span></div>
+            <div class="sc-tag">RESERVED TRANSMISSION SLOT</div>
+            <h3 class="sc-title">미배정 작전 채널</h3>
+            <p class="sc-desc">신규 작전 기록이 등록되면 본 채널이 개방됩니다.</p>
           </div>
-          <div class="sc-btn pending"><span>PENDING</span><span>---</span></div>
+          <div class="sc-btn pending"><span>STANDBY</span><span>---</span></div>
         </article>
       `;
 
       /* ---------------------------------------------------------------------
-         진입 로딩 모션 (느린 복호화 + 72.4% 방화벽 차단 경고/돌파)
+         느린 침투 로딩 + 72.4% 방화벽 경고/돌파 + 100% 셔터 분할 클라이맥스
          --------------------------------------------------------------------- */
       const gateEl = document.getElementById('gate-screen');
       const appEl = document.getElementById('app-shell');
       const loaderEl = document.getElementById('breach-loader');
+      const loaderWin = document.getElementById('loader-window');
       const loaderBar = document.getElementById('loader-bar');
       const loaderPct = document.getElementById('loader-pct');
       const loaderLogs = document.getElementById('loader-logs');
       const loaderStatus = document.getElementById('loader-status');
       const loaderBrand = document.getElementById('loader-brand');
-      const sidebar = document.getElementById('sidebar');
-      const backdrop = document.getElementById('drawer-backdrop');
+      const loaderBarTitle = document.getElementById('loader-bar-title');
+      const shutterTop = document.getElementById('shutter-top');
+      const shutterBot = document.getElementById('shutter-bot');
       let isLoading = false;
 
-      function closeDrawer() {
-        sidebar.classList.remove('open');
-        backdrop.classList.remove('open');
-      }
-
       function switchPage(pageId) {
-        document.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+        document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
         document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.id === `view-${pageId}`));
         const activeView = document.getElementById(`view-${pageId}`);
         if (activeView) {
@@ -1771,39 +2032,42 @@
           if (tEl) scrambleText(tEl, tEl.dataset.scramble, '0123456789#/%▓');
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        closeDrawer();
       }
 
       function runBreachLoader(targetPage) {
         if (isLoading) return;
         isLoading = true;
+        SFX.click();
 
-        const loaderWin = loaderEl.querySelector('.loader-window');
-        loaderWin.classList.remove('breach-warn', 'shake');
+        loaderWin.classList.remove('breach-warn', 'breach-granted', 'shake');
+        shutterTop.className = '';
+        shutterBot.className = '';
         loaderEl.classList.add('active');
         loaderBar.style.width = '0%';
         loaderPct.textContent = '00.0%';
         loaderLogs.innerHTML = '';
+        loaderBarTitle.textContent = 'BREACH PROTOCOL // DECRYPTING SERVER';
         loaderStatus.textContent = 'BYPASSING COGNITIVE FILTER...';
 
         const logSteps = [
-          { at: 8,  html: '&gt; CONNECTING TO LIMES MIRROR NODE KR-04...' },
-          { at: 26, html: '&gt; SPOOFING CLEARANCE HEADER [LV.04]... <span class="ok">[OK]</span>' },
-          { at: 48, html: '&gt; STRIPPING COGNITIVE FILTER LAYER... <span class="ok">[BYPASSED]</span>' },
-          { at: 86, html: '&gt; CHECKING LV.01-00 SEAL... <span class="err">[DENIED / SKIPPED]</span>' },
-          { at: 95, html: '&gt; MOUNTING LIMES_ARCHIVE.DB... <span class="ok">[COMPLETE]</span>' }
+          { at: 6,  html: '&gt; CONNECTING TO LIMES MIRROR NODE KR-04...' },
+          { at: 24, html: '&gt; SPOOFING IDENTIFICATION TOKEN [LV.04]... <span class="ok">[OK]</span>' },
+          { at: 46, html: '&gt; STRIPPING COGNITIVE FILTER LAYER... <span class="ok">[BYPASSED]</span>' },
+          { at: 83, html: '&gt; READING VAULT INDEX [DOC-05..00]... <span class="ok">[SYNCED]</span>' },
+          { at: 94, html: '&gt; VERIFYING MIRROR SESSION HASH... <span class="ok">[READY]</span>' }
         ];
 
         let printed = 0;
         let pct = 0;
-        let stalled = false;
+        let stalled72 = false;
+        let stalled98 = false;
         let isPaused = false;
+        let tickCount = 0;
 
         function appendLog(html) {
           loaderLogs.innerHTML += html + '<br>';
           loaderLogs.scrollTop = loaderLogs.scrollHeight;
         }
-
         function triggerShake() {
           loaderWin.classList.remove('shake');
           void loaderWin.offsetWidth;
@@ -1811,43 +2075,63 @@
         }
 
         const timer = setInterval(() => {
-          // 72.4% 방화벽 차단 정지 구간
+          tickCount++;
           if (isPaused) {
-            loaderBrand.textContent = Math.random() < 0.5 ? 'ERR0R' : '403##';
+            if (stalled72 && !stalled98) {
+              loaderBrand.textContent = Math.random() < 0.5 ? 'ERR0R' : '403##';
+            }
             return;
           }
 
-          // 돌파 전엔 묵직하게, 돌파 후엔 가속하며 100% 도달
-          pct += stalled
-            ? (2.2 + Math.random() * 4.0)
-            : (1.2 + Math.random() * 2.4);
+          // 전체적으로 묵직하고 느린 침투 속도 (72% 이후에도 서두르지 않고 묵직하게 진입)
+          pct += stalled72
+            ? (0.9 + Math.random() * 1.8)
+            : (1.0 + Math.random() * 2.0);
 
-          // 72.4%에서 강제 정지 + 보안 경고 연출 발동
-          if (!stalled && pct >= 72) {
+          // 1차 클라이맥스: 72.4% 방화벽 차단 + 경고음 + 강제 돌파
+          if (!stalled72 && pct >= 72) {
             pct = 72.4;
-            stalled = true;
+            stalled72 = true;
             isPaused = true;
 
             loaderBar.style.width = '72.4%';
             loaderPct.textContent = '72.4%';
             loaderWin.classList.add('breach-warn');
+            loaderBarTitle.textContent = 'ALERT // SECURITY BARRIER DETECTED';
             triggerShake();
+            SFX.firewallAlert();
             loaderStatus.textContent = '⚠ SECURITY FIREWALL DETECTED // ACCESS BLOCKED';
             appendLog('&gt; <span class="err">[ALERT] INTERNAL BARRIER DETECTED AT 72.4%</span>');
 
             setTimeout(() => {
               triggerShake();
+              SFX.deny();
               loaderStatus.textContent = 'INJECTING FORCE OVERRIDE [0xBD0927]...';
               appendLog('&gt; <span class="err">FORCING ROOT OVERRIDE PAYLOAD...</span>');
-            }, 550);
+            }, 850);
 
             setTimeout(() => {
               loaderWin.classList.remove('breach-warn');
+              loaderBarTitle.textContent = 'BREACH PROTOCOL // BARRIER SHATTERED';
               triggerShake();
+              SFX.shatter();
               loaderStatus.textContent = 'BARRIER BREACHED // RESUMING DECRYPTION...';
               appendLog('&gt; FIREWALL SHATTERED... <span class="ok">[BREACHED]</span>');
               isPaused = false;
-            }, 1250);
+            }, 1850);
+            return;
+          }
+
+          // 2차 미세 긴장감: 98.7% 최종 서명 검증 멈칫
+          if (!stalled98 && pct >= 98.5) {
+            pct = 98.7;
+            stalled98 = true;
+            isPaused = true;
+            loaderBar.style.width = '98.7%';
+            loaderPct.textContent = '98.7%';
+            loaderStatus.textContent = 'FINALIZING SESSION HANDSHAKE...';
+            SFX.tick(true);
+            setTimeout(() => { isPaused = false; }, 480);
             return;
           }
 
@@ -1855,8 +2139,9 @@
 
           loaderBar.style.width = pct.toFixed(1) + '%';
           loaderPct.textContent = pct.toFixed(1).padStart(4, '0') + '%';
+          if (tickCount % 2 === 0) SFX.tick(stalled72);
 
-          if (pct < 96 && Math.random() < 0.45) {
+          if (pct < 97 && Math.random() < 0.45) {
             loaderBrand.textContent = Array.from({ length: 5 }, () => Math.floor(Math.random() * 10)).join('');
           } else {
             loaderBrand.textContent = 'LIMES';
@@ -1867,118 +2152,87 @@
             printed++;
           }
 
+          // 100.0% 도달 클라이맥스: ACCESS GRANTED 스탬프 → 셔터 닫힘 → 위아래 분할 개방
           if (pct >= 100) {
             clearInterval(timer);
             loaderBrand.textContent = 'LIMES';
-            loaderStatus.textContent = 'ACCESS GRANTED // OPENING ARCHIVE';
+            loaderStatus.textContent = 'DECRYPTION COMPLETE // UNLOCKING SERVER';
+            appendLog('&gt; <span class="ok">ACCESS GRANTED. ENTERING LIMES INTERNAL SERVER.</span>');
+
             setTimeout(() => {
+              SFX.granted();
+              loaderWin.classList.add('breach-granted');
+              shutterTop.classList.add('closed');
+              shutterBot.classList.add('closed');
+
+              // 백그라운드에서 앱 쉘 미리 준비
               gateEl.classList.add('exited');
               gateActive = false;
               appEl.classList.add('visible');
-              switchPage(targetPage || 'overview');
-              loaderEl.classList.remove('active');
-              isLoading = false;
-            }, 650);
+              switchPage(targetPage || 'facility');
+
+              // 스탬프 충분히 보여준 뒤 셔터가 위아래로 갈라지며 본 서버 공개
+              setTimeout(() => {
+                loaderEl.classList.remove('active');
+                shutterTop.classList.remove('closed');
+                shutterBot.classList.remove('closed');
+                shutterTop.classList.add('split');
+                shutterBot.classList.add('split');
+                setTimeout(() => {
+                  shutterTop.className = '';
+                  shutterBot.className = '';
+                  isLoading = false;
+                }, 680);
+              }, 950);
+            }, 260);
           }
-        }, 75);
+        }, 85);
       }
 
       function returnGate() {
+        SFX.click();
         gateEl.classList.remove('exited');
         appEl.classList.remove('visible');
-        closeDrawer();
         if (!gateActive) { gateActive = true; drawMatrix(); }
       }
 
-      document.getElementById('enter-archive-btn').addEventListener('click', () => runBreachLoader('overview'));
+      /* ---------------------------------------------------------------------
+         전역 버튼 이벤트 연결
+         --------------------------------------------------------------------- */
+      document.getElementById('enter-archive-btn').addEventListener('click', () => runBreachLoader('facility'));
       document.getElementById('gate-quick-links').addEventListener('click', e => {
         const chip = e.target.closest('.quick-chip');
         if (chip) runBreachLoader(chip.dataset.jump);
       });
-      sideNav.addEventListener('click', e => {
-        const btn = e.target.closest('.side-btn');
-        if (btn) switchPage(btn.dataset.page);
+      dockNav.addEventListener('click', e => {
+        const btn = e.target.closest('.dock-btn');
+        if (!btn) return;
+        SFX.click();
+        switchPage(btn.dataset.page);
       });
-      document.getElementById('return-gate-btn').addEventListener('click', returnGate);
-      document.getElementById('side-home-btn').addEventListener('click', returnGate);
-      document.getElementById('mobile-home-btn').addEventListener('click', returnGate);
-      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-        sidebar.classList.toggle('open');
-        backdrop.classList.toggle('open');
-      });
-      backdrop.addEventListener('click', closeDrawer);
+      document.getElementById('disconnect-btn').addEventListener('click', returnGate);
+      document.getElementById('dock-home-btn').addEventListener('click', returnGate);
 
-      /* ---------------------------------------------------------------------
-         검열 바 클릭 토글 & 개체 상세 모달
-         --------------------------------------------------------------------- */
+      const sfxBtn = document.getElementById('sfx-toggle-btn');
+      sfxBtn.addEventListener('click', () => {
+        const on = SFX.toggle();
+        sfxBtn.textContent = on ? 'SFX: ON' : 'SFX: OFF';
+        sfxBtn.classList.toggle('sfx-on', on);
+      });
+
+      // 검열 바 클릭 토글 + 치직 사운드 + 역추적 수치 소폭 상승
       document.addEventListener('click', e => {
         const red = e.target.closest('.redacted');
-        if (red) { e.stopPropagation(); red.classList.toggle('revealed'); }
+        if (red) {
+          e.stopPropagation();
+          const revealed = red.classList.toggle('revealed');
+          SFX.peel();
+          if (revealed && !red.dataset.counted) {
+            red.dataset.counted = '1';
+            bumpTrace(4);
+          }
+        }
       });
-
-      const modal = document.getElementById('entity-modal');
-      function openModal(code) {
-        const item = data.entities.find(x => x.code === code);
-        if (!item) return;
-        document.getElementById('m-code').textContent = `${item.code} // ${item.title}`;
-        const r = document.getElementById('m-risk');
-        r.textContent = item.risk;
-        r.className = `risk-badge risk-${item.risk}`;
-
-        const topBlock = item.image ? `
-          <div class="modal-visual">
-            <div class="mv-frame">
-              <img src="${esc(item.image)}" alt="${esc(item.code)}" />
-              <div class="feed-scan"></div>
-              <div class="feed-hud-top"><span>B5-CAM</span><span class="rec-pill">REC</span></div>
-            </div>
-            <div>
-              <div class="mv-specs">
-                ${(item.metrics || []).map(m => `<div class="mv-cell"><span class="meta-k">${esc(m.label)}</span><span class="meta-v">${esc(m.value)}</span></div>`).join('')}
-              </div>
-              <div style="margin-top:12px;padding:10px 12px;border:1px dashed var(--slate);font-family:var(--mono);font-size:11px;color:var(--text-sub);">
-                ALIAS // ${fmtInline(item.alias)}<br>DEPT // ${esc(item.department)}
-              </div>
-            </div>
-          </div>
-        ` : `
-          <div class="meta-grid-4">
-            <div><span class="meta-k">CLASSIFICATION</span><span class="meta-v">${esc(item.categoryLabel)}</span></div>
-            <div><span class="meta-k">ALIAS</span><span class="meta-v">${fmtInline(item.alias)}</span></div>
-            <div><span class="meta-k">CLEARANCE</span><span class="meta-v">${esc(item.clearanceLabel)}</span></div>
-            <div><span class="meta-k">DEPARTMENT</span><span class="meta-v">${esc(item.department)}</span></div>
-          </div>
-        `;
-
-        document.getElementById('m-body').innerHTML = `
-          ${topBlock}
-          <div class="dossier-sec">
-            <h4>01 / CONTAINMENT PROTOCOLS (격리 및 조율 절차)</h4>
-            <div class="dossier-txt">${fmtParas(item.protocols)}</div>
-          </div>
-          <div class="dossier-sec">
-            <h4>02 / DESCRIPTION (상세 기록)</h4>
-            <div class="dossier-txt">${fmtParas(item.description)}</div>
-          </div>
-          ${item.addendum ? `
-            <div class="dossier-sec">
-              <h4>03 / ARCHIVE ADDENDUM (부록 메모)</h4>
-              <div class="addendum-box dossier-txt">${fmtParas(item.addendum)}</div>
-            </div>
-          ` : ''}
-        `;
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
-      entityGrid.addEventListener('click', e => {
-        const card = e.target.closest('.entity-card');
-        if (card) openModal(card.dataset.code);
-      });
-      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
-      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
     })();
   </script>
 </body>

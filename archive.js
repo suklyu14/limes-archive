@@ -1,69 +1,47 @@
 /* ==========================================================================
-   LIMES FOUNDATION // ARCHIVE DATABASE (archive.js)
+   LIMES INTERNAL SERVER // DATABASE (archive.js)
    --------------------------------------------------------------------------
    [본문 서식 문법]
-   - [[가릴 글씨]]   → 검은색 검열 바 (클릭 시 해제)
-   - **강조 글씨**   → 민트 컬러 강조
-   - ~~취소 글씨~~   → 취소선 (말소 처리)
-   - 엔터 두 번      → 새 문단 분리
+   - [[가릴 글씨]]   → 검정 검열 바 (클릭 시 해제 + 역추적 수치 상승)
+   - **강조 글씨**   → 민트 강조
+   - ~~취소 글씨~~   → 말소 취소선
+   - 엔터 두 번      → 문단 나누기
    ========================================================================== */
 
 window.LIMES_DATA = {
-  // 1. 단말 및 재단 기본 정보 (특정 개체 언급 배제)
+  // 1. 서버 기본 정보
   site: {
     code: "LIMES",
     fullName: "Liminal Incident Management & Entity Security",
-    koreanName: "비밀 재단 리메스",
+    koreanName: "리메스",
     logoUrl: "https://i.ibb.co/Jjps5HCy/LIMES-2.png",
-    terminalId: "MIRROR-NODE // KR-04",
-    version: "BUILD 4.08-BREACH",
-    gateLine: "인지 필터 우회 접속 감지. 본 단말은 리메스 내부 아카이브 미러 서버입니다.",
+    nodeId: "MIRROR-KR04 // SUBNET-09",
+    version: "KERNEL 5.14-BREACH",
+    gateLine: "비인가 미러 노드로 접속됨. 모든 열람 및 복호화 이력은 감찰 서버에 기록될 수 있습니다.",
+    serverPreamble: "일상 세계의 고유 물리 법칙이 찢어져 이질 법칙이 지배하는 단층 공간 「공백(Hollow)」을 봉쇄하고, 관련 개체와 인력을 통제하는 초국가적 기관 LIMES의 내부 기록 서버입니다. 대외적으로는 바이오·에너지 복합 기업으로 위장 운영됩니다.",
     ticker: [
-      "LIMES INTERNAL ARCHIVE // MIRROR SESSION",
-      "COGNITIVE FILTER: ACTIVE",
-      "SIGNAL ENCRYPTION: PARTIAL",
-      "CLEARANCE 03-02: MANUAL DECRYPTION ONLY",
-      "CLEARANCE 01-00: HARDLOCKED",
-      "AMNESTIC REVIEW PROTOCOL STANDBY",
-      "UNAUTHORIZED ACCESS LOGGED"
+      "LIMES INTERNAL NETWORK // UNSANCTIONED MIRROR",
+      "COGNITIVE FILTER STATUS: NOMINAL",
+      "FILE ACCESS LOGGING: ENABLED",
+      "DOC-03 / DOC-02: MANUAL DECRYPTION REQUIRED",
+      "DOC-01 / DOC-00: ACCESS RESTRICTED",
+      "AMNESTIC REVIEW PROTOCOL: STANDBY"
     ],
-    notice: "본 단말의 모든 기록은 대외 비공개입니다. 3등급 이상 기밀에 비인가 접근하거나 감정 유착으로 임무 불능 판정을 받을 경우, 행정 심의를 거쳐 기억 소거 처분이 집행될 수 있습니다."
+    notice: "LIMES INTERNAL TERMINAL // 본 단말의 기록은 대외 유출이 금지되어 있으며, 3등급 이상 기밀에 대한 비인가 접근 시 행정 심의 대상이 됩니다."
   },
 
-  // 2. 페이지 01: 개요 · 세계관 기본 정보
-  overview: {
-    lead: `일상 세계의 고유 물리 법칙이 찢어져 이질 법칙이 지배하는 실제 단층 공간 **「공백(Hollow)」**이 발생하는 현대.\n\n국가 위에 군림하는 초국가적 비밀 재단 **LIMES**는 대외적으로 거대 바이오·에너지 기업으로 위장한 채 공백을 봉쇄하고, 그로 인해 파생된 변칙 개체와 능력자를 격리·관리한다.`,
-    pillars: [
-      {
-        code: "SYS-01",
-        title: "대외 은폐 및 인지 필터",
-        desc: "공백 파장이 일반인의 인지와 촬영 매체를 자연스럽게 흐리는 **인지 필터**와 재단의 **기억 소거제**를 병행해 대외 은폐를 유지한다. 도심 공백 사고는 지반 침하·설비 결함 등으로 공식 처리된다."
-      },
-      {
-        code: "SYS-02",
-        title: "기억 소거 행정 심의",
-        desc: "기억 소거 처분은 민간인 은폐 외에 내부 요원이 **3등급 이상 핵심 기밀에 비인가 접근**하거나, **감정 유착으로 임무 불능 판정**을 받을 때 행정 심의를 거쳐 집행되는 최후 수단이다."
-      },
-      {
-        code: "SYS-03",
-        title: "공식 각인 관리 체계",
-        desc: "에스퍼가 가이드의 신경에 이능 파장을 새기는 각인은 타인 가이딩 거부 반응을 유발한다. 리메스는 모든 각인 파트너를 **공식 등록·정기 감찰 대상**으로 지정해 관리한다."
-      }
-    ]
-  },
-
-  // 3. 페이지 01 하단: 시설 수직 단면도 (객관적 시설 기능만 서술)
+  // 2. 페이지 01: 시설 구획 (지상~B7 인터랙티브 단면)
   facilities: [
     {
       floor: "1F+",
       depth: "+00M",
-      zone: "COVER HQ",
-      clearance: "LEVEL 05 // PUBLIC",
+      zone: "COVER CORP",
+      clearance: "DOC-05",
       name: "지상 위장 본부 (리메스 바이오·에너지)",
-      summary: "대외적으로 공개된 초거대 바이오·에너지 기업 사옥. 일반 사무직 및 대외 홍보·행정 부서가 상주한다.",
+      summary: "대외적으로 공개된 다국적 바이오·에너지 기업 사옥. 일반 사무직 및 대외 행정·홍보 부서가 상주한다.",
       details: [
-        "지하 시설 전용 보안 승강기는 생체 인식 및 4등급 이상 식별 카드 소지자만 호출할 수 있다.",
-        "민간인 방문객과 지상 직원은 지하 구역의 존재 자체를 인지하지 못하도록 동선이 완전 분리되어 있다."
+        "지하 직통 보안 승강기는 생체 인식 및 4등급 이상 식별 카드 보유자만 호출할 수 있다.",
+        "민간인 방문객 및 일반 직원은 지하 구역의 존재를 인지하지 못하도록 출입 동선이 완전 분리되어 있다."
       ],
       locked: false
     },
@@ -71,11 +49,11 @@ window.LIMES_DATA = {
       floor: "B1",
       depth: "-35M",
       zone: "OPS / GATE",
-      clearance: "LEVEL 04 // FIELD",
+      clearance: "DOC-04",
       name: "중앙 보안 검문소 · 작전 지휘부",
-      summary: "지하 복합 시설의 주 관문. 공백 발생 관제실과 현장 작전 지휘·브리핑 구역이 위치한다.",
+      summary: "지하 시설 주 관문. 공백 발생 관제실과 현장 작전 지휘·브리핑 구역이 위치한다.",
       details: [
-        "출입 인원 전원은 검문소 통과 시 파장 스캔 및 침식 부하 자동 계측을 거쳐야 한다.",
+        "출입 인원 전원은 검문소 통과 시 파장 스캔 및 침식 부하 자동 계측을 거친다.",
         "신규 공백(LM-H) 봉쇄 지휘, 현장 에스퍼·가이드 페어 배치 및 작전 귀환 보고를 총괄한다."
       ],
       locked: false
@@ -84,9 +62,9 @@ window.LIMES_DATA = {
       floor: "B2",
       depth: "-70M",
       zone: "AUDIT / MED",
-      clearance: "LEVEL 04 // FIELD",
+      clearance: "DOC-04",
       name: "감찰동 · 특수 의무실 · 정화 치료동",
-      summary: "내부 감찰 본부, 각인 파트너 정기 감찰 구역 및 가이드 역침식 전담 의무 시설.",
+      summary: "내부 감찰 본부, 공식 각인 파트너 정기 감찰 구역 및 가이드 역침식 전담 의무 시설.",
       details: [
         "감찰동: 공식 각인 파트너의 정기 감찰, 심층 격리동 실시간 모니터링 및 행정 심의 접수를 담당한다.",
         "특수 의무실: 조율 가이딩 중 발생한 **역침식 낙인**의 확산을 멈추는 정화 치료 및 신경 안정 처치를 집행한다.",
@@ -98,11 +76,11 @@ window.LIMES_DATA = {
       floor: "B3",
       depth: "-115M",
       zone: "ANALYZE",
-      clearance: "LEVEL 04 // LAB",
+      clearance: "DOC-04",
       name: "공백 파장 분석실 · 변칙 시료 보관고",
-      summary: "공백 구역에서 회수한 변칙 부산물과 이질 파장 데이터를 분석·보관하는 기초 연구 구역.",
+      summary: "공백 구역에서 회수한 변칙 부산물과 이질 파장 데이터를 분석·보관하는 연구 구역.",
       details: [
-        "기준 현실에 맞게 안정화된 일부 부산물은 지상 위장 기업의 차세대 에너지·바이오 라인으로 이관된다.",
+        "기준 현실 규격으로 안정화된 일부 부산물은 지상 위장 기업의 차세대 에너지·바이오 라인으로 이관된다.",
         "고농도 시료 보관고는 납·합금 이중 차폐벽과 인지 필터 차단막으로 밀봉 관리된다."
       ],
       locked: false
@@ -111,12 +89,12 @@ window.LIMES_DATA = {
       floor: "B4",
       depth: "-160M",
       zone: "BIO-LAB",
-      clearance: "LEVEL 03 // RESTRICTED",
+      clearance: "DOC-03",
       name: "생체·조율 연구동",
       summary: "에스퍼 코어, 가이드 조율 인자, 변이 개체 생체 반응을 정밀 연구하는 고보안 연구층.",
       details: [
         "4등급 이하 일반 현장 인원의 무단 출입이 엄격히 통제된다.",
-        "고밀도 코어 측정 설비와 비공개 연구 구획이 배치되어 있으며, 세부 실험 로그는 [[3등급 이상 기밀 서버로 분리 보관]]된다."
+        "고밀도 코어 계측 설비와 비공개 연구 구획이 배치되어 있으며, 세부 실험 기록은 별도 기밀 서버로 분리 관리된다."
       ],
       locked: false
     },
@@ -124,7 +102,7 @@ window.LIMES_DATA = {
       floor: "B5",
       depth: "-210M",
       zone: "DEEP CELL I",
-      clearance: "LEVEL 04 / 03",
+      clearance: "DOC-04 / 03",
       name: "심층 격리동 제1구역 (활성 개체 수용)",
       summary: "고위험 변칙 개체 및 S급 변이체를 개별 차폐 셀에 수용하고 실시간 관찰·조율하는 구역.",
       details: [
@@ -137,7 +115,7 @@ window.LIMES_DATA = {
       floor: "B6",
       depth: "-255M",
       zone: "DEEP CELL II",
-      clearance: "LEVEL 03 // SEALED",
+      clearance: "DOC-03",
       name: "심층 격리동 제2구역 (장기 차폐 · 휴면층)",
       summary: "고밀도 차폐가 필요한 비활성·장기 격리 대상 및 특수 설비가 배치된 보안 구역.",
       details: [
@@ -149,114 +127,142 @@ window.LIMES_DATA = {
     {
       floor: "B7",
       depth: "-310M",
-      zone: "ABYSSAL",
-      clearance: "LEVEL 01+ // LOCKED",
-      name: "최심부 구역 [데이터 말소]",
-      summary: "접근 권한 부족으로 도면 및 용도 기록이 완전히 차단된 최하층 구역.",
+      zone: "RESTRICTED",
+      clearance: "LOCKED",
+      name: "[ 열람 불가 ]",
+      summary: "접근 권한이 부족하여 구역 정보를 조회할 수 없습니다.",
       details: [],
       locked: true
     }
   ],
 
-  // 4. 페이지 02: 존재 분류 & 조율 프로토콜
-  taxonomy: {
-    entities: [
-      {
-        code: "CLASS // H",
-        tag: "단층 공간",
-        name: "공백 (Hollow)",
-        sub: "물리 법칙 파손 구역",
-        desc: "일상 세계의 고유 물리 법칙이 찢어져 이질 법칙이 지배하는 실제 단층 공간. 내부에서는 재래식 장비와 상식이 통하지 않으며, 외부로 침식 파장과 인지 필터를 방출한다."
-      },
-      {
-        code: "CLASS // E",
-        tag: "인간 · 가역적",
-        name: "에스퍼 (Esper)",
-        sub: "이질 법칙 적응자",
-        desc: "공백의 이질 법칙에 적응해 이능력을 다루는 인간. 능력 사용 시 일시적인 **침식 부하**가 쌓이며, 가이드의 조율 가이딩을 받으면 정상 수치로 회복된다."
-      },
-      {
-        code: "CLASS // LM-E",
-        tag: "돌연변이 · 비가역적",
-        name: "변이체 (Mutant)",
-        sub: "영구 코어 변질 개체",
-        desc: "침식 한계에서 극소수 확률로 생존해 코어가 영구 변질된 개체. 비가역적 상태이므로 가이딩은 치료가 아닌 **코어 폭주도** 하강 및 **변이율** 상승 지연(안정화) 작용만 일으킨다.\n\n• **코어 폭주도:** 능력 개방·감정 급변·가이딩 부재 시 상승하며 0%에서 휴면 도달.\n• **변이율:** 높은 코어 출력 유지 또는 변이 능력 강행 시 비가역적으로 누적."
-      },
-      {
-        code: "CLASS // G",
-        tag: "인간 · 생체 필터",
-        name: "가이드 (Guide)",
-        sub: "조율 인자 보유자",
-        desc: "뒤틀린 이질 파장과 생체 항상성을 원래 규격으로 되돌리는 **조율 인자** 보유자. 고농도 침식을 일정 한계까지 완충하는 생체 필터 역할을 수행하나, 허용 용량을 넘어 공백에 오래 노출되거나 과도한 가이딩을 지속하면 **신경 과부하와 역침식**을 겪는다."
-      },
-      {
-        code: "CLASS // LM-P · B",
-        tag: "공백 고유체 · 제1~2군",
-        name: "환경형 · 생태형 고유체",
-        sub: "비인간 변칙 현상 및 포식자",
-        desc: "공백 내부의 이질 법칙 속에서 자생한 비인간 변칙체. 자아 없는 공간·규칙 현상(**LM-P 환경형**)과 공백 환경에 맞춰 진화한 비생물학적 포식자(**LM-B 생태형**)로 세분된다."
-      },
-      {
-        code: "CLASS // LM-S",
-        tag: "공백 고유체 · 최상위",
-        name: "고위 고유체 (Sovereign)",
-        sub: "미속박 지성 개체 · 기밀 분류",
-        desc: "인간 이상의 지성과 고유한 법칙 체계를 지닌 순수 인외 개체로 추정되는 최상위 분류. 일반 요원 단말에서는 분류 코드 외 세부 생태 기록이 전면 비공개 처리되어 있다."
-      }
-    ],
-    guidingStages: [
-      {
-        stage: "STAGE 01",
-        name: "표면 조율",
-        method: "가벼운 피부 접촉",
-        target: "일반 에스퍼 일상 부하 해소",
-        desc: "손이나 팔 등 일상적 접촉으로 조율 인자를 전달하는 기본 절차. 일반 에스퍼의 누적 침식 부하를 안정권으로 되돌린다."
-      },
-      {
-        stage: "STAGE 02",
-        name: "점막 동조",
-        method: "입맞춤 이상 밀착 접촉",
-        target: "고출력 에스퍼 · S급 변이체 제어",
-        desc: "점막과 체온을 직접 맞대어 조율 효율을 끌어올리는 중급 절차. S급 변이체의 불안정한 코어를 진정시키기 위한 최소 의학적 단계다."
-      },
-      {
-        stage: "STAGE 03",
-        name: "심층 결합",
-        method: "성적 결합 · 최대 완충",
-        target: "임계 상태 · S급 변이체 휴면 유도",
-        desc: "신경계와 체액을 전면 동조하는 최고 효율 절차. 고위험 변이체의 코어 폭주도를 안전하게 낮추기 위해 의학적으로 요구된다."
-      }
-    ],
-    phenomena: [
-      {
-        code: "IMPRINT",
-        name: "각인 (영구 신경 결속)",
-        desc: "에스퍼가 자신의 이능 파장을 가이드의 신경에 직접 새기는 영구 결속. 에스퍼의 의지에 따라 일방적 각인도 성립한다. 각인된 에스퍼는 타인의 가이딩에 강한 거부 반응을 일으키며, 리메스는 각인 파트너를 공식 등록·정기 감찰 대상으로 관리한다."
-      },
-      {
-        code: "FEEDBACK",
-        name: "공명 과부하",
-        desc: "심층 조율 중 두 사람의 신경 파장이 강하게 겹치며 **감각과 맥박이 서로에게 실시간으로 전이**되는 생리 현상."
-      },
-      {
-        code: "BACK-EROSION",
-        name: "역침식 낙인",
-        desc: "가이드의 생체 필터 한계를 넘기면 피부에 검붉은 문양이 번진다. 가이딩 중단 및 B2 의무실 정화 치료 시 확산이 멈추나 **옅은 흔적이 영구 잔류**하며, 누적 면적이 신경 중추에 닿으면 **비가역적 침식**으로 전환된다."
-      }
-    ]
-  },
-
-  // 5. 페이지 03: 개체 아카이브 카테고리 메타
-  entityCategories: [
-    { id: "ALL", label: "ALL", sub: "전체" },
-    { id: "LM-H", label: "LM-H", sub: "공백 구역", emptyTitle: "NO RECORD // LM-H", emptyMsg: "열람 가능한 공백 기록이 없습니다." },
-    { id: "LM-E", label: "LM-E", sub: "변이체", emptyTitle: "NO RECORD // LM-E", emptyMsg: "열람 가능한 변이체 기록이 없습니다." },
-    { id: "LM-P", label: "LM-P", sub: "환경형", emptyTitle: "ARCHIVE SEALED // LM-P", emptyMsg: "현재 단말 권한으로 복호화된 환경형(제1군) 개체 문서가 없습니다. 추가 동기화 대기 중입니다." },
-    { id: "LM-B", label: "LM-B", sub: "생태형", emptyTitle: "FIELD DATA PENDING // LM-B", emptyMsg: "현장 작전부에서 이관된 생태형(제2군) 표본 기록이 아직 공개 아카이브에 등재되지 않았습니다." },
-    { id: "LM-S", label: "LM-S", sub: "고위 고유체", emptyTitle: "ACCESS RESTRICTED // LM-S", emptyMsg: "최상위 고유체 분류는 상위 인가 없이 목록 및 존재 여부를 조회할 수 없습니다." }
+  // 3. 페이지 02: 분류 · 규약 (목록만 표시 → 클릭 시 상세 문서창 열림)
+  protocols: [
+    {
+      groupCode: "DIR-A",
+      groupTitle: "존재 분류 색인",
+      groupSub: "ENTITY & SUBJECT TAXONOMY",
+      items: [
+        {
+          code: "TAX-01",
+          name: "공백 (Hollow)",
+          tag: "단층 공간",
+          sub: "기준 물리 법칙 파손 구역",
+          body: `일상 세계의 고유 물리 법칙이 찢어져 이질 법칙이 지배하는 실제 단층 공간.\n\n내부에서는 재래식 장비와 물리 상식이 정상 작동하지 않으며, 외부로 침식 파장과 자연적 **인지 필터**를 방출한다.`
+        },
+        {
+          code: "TAX-02",
+          name: "에스퍼 (Esper)",
+          tag: "인간 · 가역적",
+          sub: "이질 법칙 적응 개체",
+          body: `공백의 이질 법칙에 적응해 이능력을 다루는 인간.\n\n능력 사용 시 체내에 일시적인 **침식 부하**가 누적되며, 가이드의 조율 가이딩을 받으면 정상 수치로 회복된다.`
+        },
+        {
+          code: "TAX-03",
+          name: "변이체 (Mutant · LM-E)",
+          tag: "비가역적 변질",
+          sub: "영구 코어 변이 생존자",
+          body: `침식 한계에서 극소수 확률로 생존해 코어가 영구 변질된 개체. 비가역적 상태이므로 가이딩은 치료가 아닌 **코어 폭주도** 하강과 **변이율** 상승 지연(안정화) 작용만 일으킨다.\n\n• **코어 폭주도:** 능력 개방, 감정 급변, 가이딩 부재 시 상승하며 **0%에서 휴면 상태**에 도달한다.\n• **변이율:** 코어 출력이 높게 유지되거나 변이 능력을 강하게 쓸 때마다 비가역적으로 누적된다.`
+        },
+        {
+          code: "TAX-04",
+          name: "가이드 (Guide)",
+          tag: "조율 인자 보유",
+          sub: "생체 필터 · 규격 조율자",
+          body: `뒤틀린 이질 파장과 생체 항상성을 원래 규격으로 되돌리는 **조율 인자** 보유자.\n\n고농도 침식을 일정 한계까지 완충하는 생체 필터 역할을 수행하며, 허용 용량을 넘어 공백에 오래 노출되거나 과도한 가이딩을 지속하면 **신경 과부하와 역침식**을 겪는다.`
+        },
+        {
+          code: "TAX-05",
+          name: "환경형 · 생태형 고유체",
+          tag: "LM-P · LM-B",
+          sub: "공백 내부 자생 변칙체",
+          body: `공백 내부의 이질 법칙 속에서 자생한 비인간 변칙체.\n\n자아 없는 공간·규칙 현상(**LM-P 환경형**)과 공백 환경에 맞춰 진화한 비생물학적 포식자(**LM-B 생태형**)로 세분된다.`
+        },
+        {
+          code: "TAX-06",
+          name: "고위 고유체 (LM-S)",
+          tag: "최상위 분류",
+          sub: "세부 생태 비공개",
+          body: `일반 환경형·생태형 규격을 벗어나는 최상위 변칙 지성체 분류.\n\n현재 단말 권한에서는 분류 코드 외 세부 관찰 기록 및 대응 수칙이 비공개 처리되어 있다.`
+        }
+      ]
+    },
+    {
+      groupCode: "DIR-B",
+      groupTitle: "조율 가이딩 규약",
+      groupSub: "CALIBRATION GUIDING PROTOCOL",
+      items: [
+        {
+          code: "CAL-01",
+          name: "1단계 · 표면 조율",
+          tag: "가벼운 접촉",
+          sub: "일반 에스퍼 침식 부하 해소",
+          body: `손이나 팔 등 가벼운 피부 접촉을 통해 조율 인자를 전달하는 기본 단계.\n\n일반 에스퍼의 일상적인 침식 부하를 정상 범위로 회복시키는 표준 절차다.`
+        },
+        {
+          code: "CAL-02",
+          name: "2단계 · 점막 동조",
+          tag: "입맞춤 이상",
+          sub: "고출력 개체 · S급 변이체 최소 기준",
+          body: `입맞춤 이상의 점막 및 체온 밀착 접촉을 통해 조율 효율을 끌어올리는 중급 단계.\n\n불안정한 S급 변이체의 코어 출력을 제어하기 위해 의학적으로 요구되는 최소 기준이다.`
+        },
+        {
+          code: "CAL-03",
+          name: "3단계 · 심층 결합",
+          tag: "성적 결합",
+          sub: "최대 완충 · 임계 코어 진정",
+          body: `신경계와 체액을 전면 동조하는 최고 효율 조율 단계.\n\n임계 상태에 근접한 S급 변이체의 **코어 폭주도**를 휴면 상태(0%)로 안정화하기 위해 의학적으로 적용된다.`
+        }
+      ]
+    },
+    {
+      groupCode: "DIR-C",
+      groupTitle: "특이 현상 및 행정 지침",
+      groupSub: "PHENOMENA & INTERNAL DIRECTIVES",
+      items: [
+        {
+          code: "PHN-01",
+          name: "각인 (영구 결속)",
+          tag: "공식 등록 대상",
+          sub: "일방 성립 가능 · 정기 감찰",
+          body: `에스퍼가 자신의 이능 파장을 가이드의 신경에 직접 새기는 영구 결속으로, 에스퍼의 의지에 따라 **일방적 각인**도 성립한다.\n\n각인된 에스퍼는 타인의 가이딩에 강한 거부 반응을 일으키며, 리메스는 각인 파트너를 **공식 등록·정기 감찰 대상**으로 지정해 관리한다.`
+        },
+        {
+          code: "PHN-02",
+          name: "공명 과부하",
+          tag: "감각 · 맥박 전이",
+          sub: "심층 조율 중 발생",
+          body: `2~3단계 심층 조율 중 두 사람의 신경 파장이 강하게 겹치며 **감각과 맥박이 서로에게 실시간으로 전해지는 생리 현상**.`
+        },
+        {
+          code: "PHN-03",
+          name: "역침식 낙인",
+          tag: "필터 한계 초과",
+          sub: "정화 치료 필수 · 영구 잔류",
+          body: `가이드의 생체 필터 한계를 넘기면 피부에 검붉은 **역침식 낙인**이 번진다.\n\n가이딩 중단 및 B2 의무실 정화 치료 시 확산은 멈추나 **옅은 흔적이 영구 잔류**하며, 누적 면적이 신경 중추에 닿으면 **비가역적 침식**으로 전환된다.`
+        },
+        {
+          code: "ADM-01",
+          name: "인지 필터 및 기억 소거 처분",
+          tag: "보안 행정 지침",
+          sub: "대외 은폐 및 내부 심의 규정",
+          body: `공백 파장의 자연적 **인지 필터**와 재단의 **기억 소거제**를 병행해 대외 은폐를 유지한다.\n\n기억 소거 처분은 민간인 은폐 외에, 내부 요원이 **3등급 이상 핵심 기밀에 비인가 접근**하거나 **감정 유착으로 임무 불능 판정**을 받을 때 행정 심의를 거쳐 집행되는 최후 수단이다.`
+        }
+      ]
+    }
   ],
 
-  // 6. 개체 아카이브 문서 (서강우 서술은 오직 LM-E-003에만 수록)
+  // 4. 페이지 03: 개체 기록 카테고리 메타
+  entityCategories: [
+    { id: "ALL", label: "ALL", sub: "전체" },
+    { id: "LM-H", label: "LM-H", sub: "공백", emptyTitle: "NO RECORD // LM-H", emptyMsg: "열람 가능한 공백 기록이 없습니다." },
+    { id: "LM-E", label: "LM-E", sub: "변이체", emptyTitle: "NO RECORD // LM-E", emptyMsg: "열람 가능한 변이체 기록이 없습니다." },
+    { id: "LM-P", label: "LM-P", sub: "환경형", emptyTitle: "SEALED // LM-P", emptyMsg: "현재 단말 권한으로 열람 가능한 환경형 개체 기록이 없습니다." },
+    { id: "LM-B", label: "LM-B", sub: "생태형", emptyTitle: "PENDING // LM-B", emptyMsg: "이관 완료된 생태형 표본 기록이 아직 조회되지 않습니다." },
+    { id: "LM-S", label: "LM-S", sub: "고위 고유체", emptyTitle: "RESTRICTED // LM-S", emptyMsg: "권한 부족으로 해당 분류의 기록을 조회할 수 없습니다." }
+  ],
+
+  // 5. 개체 기록 (서강우 서술은 오직 LM-E-003에만 존재)
   entities: [
     {
       code: "LM-E-003",
@@ -264,7 +270,7 @@ window.LIMES_DATA = {
       category: "LM-E",
       categoryLabel: "S급 변이체 · 자진 격리",
       risk: "CRITICAL",
-      clearanceLabel: "LEVEL 04",
+      clearanceLabel: "DOC-04",
       title: "서강우",
       alias: "구 S급 에스퍼 · 공식 각인 파트너 지정",
       department: "심층 격리동 B5 제1구역",
@@ -287,7 +293,7 @@ window.LIMES_DATA = {
       category: "LM-H",
       categoryLabel: "S급 공백 붕괴 사변",
       risk: "RESTRICTED",
-      clearanceLabel: "LEVEL 04",
+      clearanceLabel: "DOC-04",
       title: "S급 단층 급붕괴 구역",
       alias: "대외 발표명: 대형 지반 침하 사고",
       department: "작전 지휘부 · 봉쇄 종결 구역",
@@ -299,16 +305,16 @@ window.LIMES_DATA = {
       ],
       summary: "2년 전 도심 외곽에서 발생해 예기치 못한 급속 붕괴를 일으킨 고농도 S급 공백 기록. 작전 도중 탈출구가 조기 폐쇄되며 내부 고립 인원이 발생했다.",
       protocols: `1. 구역 외곽은 대외 위장 공사로 봉쇄되었으며, 인근 민간인 대상 인지 필터 증폭 및 기억 소거 조치가 완료되었다.\n2. 사변 당시 작전 교신 원본 및 세부 지휘 로그는 상위 기밀 서버로 이관되어 일반 접근이 제한된다.`,
-      description: `일상 세계의 물리 법칙이 광범위하게 붕괴하며 형성된 고위험 S급 단층 공간. 진압 작전 도중 예기치 못한 급속 붕괴로 탈출구가 조기 폐쇄되었으며, 파트너를 외부로 대피시킨 S급 에스퍼 1인이 내부에 단독 고립되었다.\n\n고농도 침식 환경에서 생존이 불가능하다는 기존 의학 소견에 따라 공식 사망·종결 처리되었으나, [[후속 변이 개체 관측이 보고됨에 따라 구역 내 침식 잔류 데이터 재검토 요청이 계류 중]]이다.`,
-      addendum: `[아카이브 시스템 주석]\n본 사변의 지휘 통신 로그 일부가 상위 기밀 서버로 분리 보관되어 있으며, 일반 미러 단말에서는 접근할 수 없습니다.`
+      description: `일상 세계의 물리 법칙이 광범위하게 붕괴하며 형성된 고위험 S급 단층 공간.\n\n진압 작전 도중 예기치 못한 급속 붕괴로 탈출구가 조기 폐쇄되면서 현장 투입 인원 중 S급 에스퍼 1인이 내부에 단독 고립되었다. 고농도 침식 환경에서 생존이 불가능하다는 표준 의학 소견에 따라 공식 사망·종결 처리되었다.`,
+      addendum: `[아카이브 색인 메모]\n당시 지휘 통신 로그 일부가 별도 기밀 서버로 분리 보관되어 있으며, 현재 단말에서는 원본 교신 파일을 조회할 수 없습니다.`
     },
     {
       code: "LM-E-001",
       num: "001",
       category: "LM-E",
-      categoryLabel: "변이체 선례 · 말소 기록",
+      categoryLabel: "변이체 선례 · 손상 기록",
       risk: "ARCHIVED",
-      clearanceLabel: "LEVEL 02",
+      clearanceLabel: "DOC-02",
       title: "1차 변이 개체 기록 [손상]",
       alias: "신원 말소 // [DATA CORRUPTED]",
       department: "생체·조율 연구동 B4 (이관)",
@@ -316,20 +322,20 @@ window.LIMES_DATA = {
         { label: "PRECEDENT", value: "SEQ #01" },
         { label: "STATUS", value: "ARCHIVED" },
         { label: "INTEGRITY", value: "26.4%" },
-        { label: "CLEARANCE", value: "LEVEL 02" }
+        { label: "CLEARANCE", value: "DOC-02" }
       ],
       summary: "LM-E 분류 체계에서 최초로 등재된 변이 개체 선례의 잔존 색인. 본문 대부분이 상위 기밀로 덮어쓰기 처리되어 단편 헤더만 조회된다.",
       protocols: `1. 본 문서의 원본 생체 기록과 최종 처분 내역은 2등급 이상 인가 단말에서만 조회 가능하다.`,
       description: `침식 한계를 넘긴 에스퍼가 사망하지 않고 비가역적 코어 변이를 일으킨 최초의 기록.\n\n현재 미러 노드에서는 개체 식별 번호와 이관 부서 외 모든 신원·관찰 일지가 [[데이터 말소 처리되어 확인 불가]] 상태다.`,
-      addendum: `[복구된 색인 단편]\n> FILE_ID: LM-E-001 // STATUS: ~~CLOSED~~\n> NOTE: 원본 파일은 LEVEL 02 격리 서버로 이관됨.`
+      addendum: `[복구된 색인 단편]\n> FILE_ID: LM-E-001 // STATUS: ~~CLOSED~~\n> NOTE: 원본 파일은 2등급 기밀 서버로 이관됨.`
     },
     {
       code: "LM-E-002",
       num: "002",
       category: "LM-E",
-      categoryLabel: "변이체 선례 · 말소 기록",
+      categoryLabel: "변이체 선례 · 손상 기록",
       risk: "ARCHIVED",
-      clearanceLabel: "LEVEL 02",
+      clearanceLabel: "DOC-02",
       title: "2차 변이 개체 기록 [손상]",
       alias: "신원 말소 // [DATA CORRUPTED]",
       department: "생체·조율 연구동 B4 (이관)",
@@ -337,101 +343,107 @@ window.LIMES_DATA = {
         { label: "PRECEDENT", value: "SEQ #02" },
         { label: "STATUS", value: "ARCHIVED" },
         { label: "INTEGRITY", value: "38.1%" },
-        { label: "CLEARANCE", value: "LEVEL 02" }
+        { label: "CLEARANCE", value: "DOC-02" }
       ],
       summary: "두 번째로 등재되었던 변이 개체 선례의 잔존 기록. 임상 본문과 최종 처분 내역이 봉인되어 있으며 색인 흔적만 남아 있다.",
       protocols: `1. 본 문서와 연관된 과거 담당 인원 및 조율 수치는 비공개 보관한다.`,
       description: `LM-E-001 이후 두 번째로 기록된 변이 개체 아카이브.\n\n임상 관측 본문과 최종 처분 결과는 [[상위 보안 프로토콜에 의해 은폐]]되어 있으며, 생체·조율 연구동으로 이관된 기록 코드만 잔존한다.`,
-      addendum: `[복구된 색인 단편]\n> FILE_ID: LM-E-002 // STATUS: ~~ARCHIVED~~\n> NOTE: 원본 파일은 LEVEL 02 격리 서버로 이관됨.`
+      addendum: `[복구된 색인 단편]\n> FILE_ID: LM-E-002 // STATUS: ~~ARCHIVED~~\n> NOTE: 원본 파일은 2등급 기밀 서버로 이관됨.`
     }
   ],
 
-  // 7. 페이지 04: 기밀 등급 체계 (순수 등급 정의 및 기관 기밀만 수록 — 특정 캐릭터 언급 0%)
-  clearances: [
+  // 6. 페이지 04: 기밀 문서 (05~00 전부 기본 닫힘 → 클릭해서 개봉/복호화/거부)
+  // access: "CLICK_OPEN" (클릭 시 즉시 개봉) | "MANUAL" (수동 복호화 과정 후 개봉) | "SECRET" (열람 불가)
+  classifiedDocs: [
     {
+      docId: "DOC-05",
       level: "LEVEL 05",
-      code: "PUBLIC // COVER",
-      title: "대외 위장 등급",
-      target: "민간인 · 지상 위장 기업 일반 직원",
-      access: "OPEN",
-      summary: "대외적으로 공개되는 최하위 정보 층위. 리메스(LIMES)는 친환경 에너지·첨단 바이오 분야를 선도하는 초거대 다국적 기업으로 공지되며, 도심에서 간헐적으로 발생하는 공백 관련 사고는 지반 침하·가스 누출·노후 설비 결함 등 일반 재해로 처리된다."
+      tag: "PUBLIC // COVER",
+      sealedTitle: "대외 위장 홍보 및 민간 은폐 지침서",
+      target: "민간 · 지상 사옥 인원",
+      access: "CLICK_OPEN",
+      body: `대외적으로 공개되는 최하위 정보 층위.\n\n리메스(LIMES)는 친환경 에너지·첨단 바이오 분야를 선도하는 초거대 다국적 기업으로 공지된다. 도심에서 간헐적으로 발생하는 공백 관련 이상 사고는 지반 침하·가스 누출·노후 설비 결함 등 일반 재해로 처리하며, 인지 필터와 경량 기억 소거제를 병행해 대중의 인지를 통제한다.`
     },
     {
+      docId: "DOC-04",
       level: "LEVEL 04",
-      code: "FIELD // STANDARD",
-      title: "현장 작전 · 표준 격리 등급",
+      tag: "FIELD // STANDARD",
+      sealedTitle: "현장 작전 및 표준 격리 운용 교범",
       target: "일반 에스퍼 · 가이드 · 현장/감찰/의무 요원",
-      access: "OPEN",
-      summary: "현장 작전과 일상 격리 업무 수행에 필요한 표준 기밀 층위. 공백의 실체, 에스퍼·변이체·가이드의 존재 분류, 1~3단계 조율 가이딩 프로토콜, 공식 각인 등록 및 정기 감찰 규정, 역침식 낙인의 정화 치료 지침, B1~B5 기본 시설 구조와 표준 '안전 폐기' 절차를 열람할 수 있다."
+      access: "CLICK_OPEN",
+      body: `현장 작전과 일상 격리 업무 수행에 필요한 표준 기밀 문서.\n\n공백의 실체, 에스퍼·변이체·가이드의 존재 분류, 1~3단계 조율 가이딩 프로토콜, 공식 각인 등록 및 정기 감찰 규정, 역침식 낙인의 정화 치료 지침, B1~B5 기본 시설 구조와 표준 **「안전 폐기」** 절차를 포함한다.`
     },
     {
+      docId: "DOC-03",
       level: "LEVEL 03",
-      code: "DIRECTORATE // CORE",
-      title: "[봉인됨 — 3등급 기밀]",
-      revealedTitle: "상부 운영 기밀 · 변이 코어 적출 및 전용 프로토콜",
+      tag: "ENCRYPTED // CORE",
+      sealedTitle: "[ 암호화됨 — 3등급 기밀 문서 ]",
+      revealedTitle: "상부 운영 지시서 : 변이 코어 적출 및 전용 계획",
       target: "핵심 부서장 · 생체연구동 책임 라인",
       access: "MANUAL",
-      warning: "주의: 3등급 기밀의 비인가 열람은 행정 심의 및 기억 소거 처분 사유입니다.",
-      summary: "현장 요원에게 공지되는 변이체 **「안전 폐기」** 절차의 실체는 안락사나 소멸이 아닌 **변이 코어 적출**이다.\n\n전담 가이드의 조율 가이딩으로 변이체의 코어를 **폭주도 0% 휴면 상태**까지 완전히 잠재운 뒤 온전히 적출하여, [[공백과 고위 고유체에 맞설 리메스 재단의 최상위 방어막이자 초고밀도 동력원으로 전용]]한다."
+      warning: "경고: 3등급 기밀의 비인가 열람은 행정 심의 및 기억 소거 처분 사유입니다.",
+      body: `현장 요원에게 공지되는 변이체 **「안전 폐기」** 절차의 실체는 안락사나 소멸이 아닌 **변이 코어 적출**이다.\n\n전담 가이드의 조율 가이딩으로 변이체의 코어를 **폭주도 0% 휴면 상태**까지 완전히 잠재운 뒤 온전히 적출하여, [[공백과 고위 고유체에 맞설 리메스 재단의 최상위 방어막이자 초고밀도 동력원으로 전용]]한다.`
     },
     {
+      docId: "DOC-02",
       level: "LEVEL 02",
-      code: "GENESIS // PROTOCOL",
-      title: "[봉인됨 — 2등급 기밀]",
-      revealedTitle: "전략 통제 기밀 · 의도적 변이 유도 및 선례 아카이브",
+      tag: "ENCRYPTED // GENESIS",
+      sealedTitle: "[ 암호화됨 — 2등급 기밀 문서 ]",
+      revealedTitle: "전략 통제 문건 : 의도적 변이 유도 및 선례 이관 기록",
       target: "최상위 보안 인가자 전용",
       access: "MANUAL",
-      warning: "경고: 최상위 내부 기밀이 포함되어 있습니다. 복호화 이력이 감찰국에 기록됩니다.",
-      summary: "자연 발생 확률이 극도로 낮은 S급 변이 코어를 확보하고 통제 불가능한 고위험 인력을 처리하기 위해, 상부는 재단 통제선을 넘어서거나 조직 이탈 징후를 보이는 S급 에스퍼를 대상으로 **고농도 공백 고립을 통한 의도적 변이 유도**를 집행할 수 있다.\n\n본 등급 서버에는 관련 선례 개체인 **LM-E-001** 및 **LM-E-002**의 원본 이관 기록과 설계 지침이 보관되어 있다."
+      warning: "최상위 보안 경고 — 강제 복호화 시 감찰 서버로 역추적 패킷이 전송됩니다.",
+      body: `자연 발생 확률이 극도로 낮은 S급 변이 코어를 확보하고 통제 불가능한 고위험 인력을 처리하기 위해, 상부는 재단 통제선을 넘어서거나 조직 이탈 징후를 보이는 S급 에스퍼를 대상으로 **고농도 공백 고립을 통한 의도적 변이 유도**를 집행할 수 있다.\n\n본 등급 서버에는 관련 선례 개체인 **LM-E-001** 및 **LM-E-002**의 원본 이관 기록과 설계 지침이 보관되어 있다.`
     },
     {
+      docId: "DOC-01",
       level: "LEVEL 01",
-      code: "SEALED // EYES ONLY",
-      title: "[데이터 말소 — 열람 불가]",
-      target: "접근 권한 없음",
+      tag: "LOCKED // DENIED",
+      sealedTitle: "[ 열람 불가 ]",
+      target: "권한 없음",
       access: "SECRET",
-      secretCode: "ERR_0x01_HARDLOCK",
-      secretHint: "물리 보안 키 미인식. 현재 아카이브 노드에서는 내용 조회가 영구 차단되어 있습니다."
+      errorCode: "ERR_0x01_DENIED"
     },
     {
+      docId: "DOC-00",
       level: "LEVEL 00",
-      code: "SEALED // ZERO",
-      title: "[데이터 말소 — 존재 확인 불가]",
-      target: "인가 불가",
+      tag: "LOCKED // DENIED",
+      sealedTitle: "[ 열람 불가 ]",
+      target: "권한 없음",
       access: "SECRET",
-      secretCode: "ERR_0x00_NULL",
-      secretHint: "최심부 암호화 계층. 비인가 접근 시도 시 단말 세션이 강제 거부됩니다."
+      errorCode: "ERR_0x00_DENIED"
     }
   ],
 
-  // 8. 페이지 05: 연동 시나리오
-  scenarios: [
+  // 7. 페이지 05: 작전 로그 (추후 봇 링크 연결 공간)
+  dispatches: [
     {
-      code: "CASE 01",
-      tag: "B5 심층 격리동 // 전담 조율 임무",
-      title: "LM-E-003 : 돌아온 변이체와 B5의 조율",
-      cast: "서강우 · 문현서 · 오지혁",
-      desc: "2년 전 S급 공백 붕괴 현장에서 사망 처리되었던 공식 각인 파트너가 S급 변이체가 되어 스스로 리메스에 걸어 들어왔다. 실시간 모니터링 아래, 그를 안전 폐기하기 위해 매일 B5 격리실로 들어가 닿아야 하는 잔혹한 조율이 시작된다.",
-      url: "" // 나중에 봇 링크를 "" 사이에 넣으면 클릭 버튼이 활성화됩니다.
+      code: "OP-003",
+      tag: "SECTOR B5 // ACTIVE ASSIGNMENT",
+      title: "LM-E-003 전담 조율 임무 기록",
+      meta: "ASSIGNED CELL: B5-04 // MONITORING: LIVE",
+      desc: "자진 격리를 요청한 S급 변이체 LM-E-003의 코어 안정화 및 안전 폐기 사전 절차를 기록한 실시간 작전 채널.",
+      url: "" // 나중에 봇 링크를 "" 안에 넣으세요.
     }
   ],
 
-  // 9. [확장용] 나만의 새 페이지 추가 슬롯
+  // 8. [확장용] 나만의 새 메뉴 페이지 추가 슬롯
   customPages: [
     /*
     {
       id: "extra-01",
       navNum: "06",
-      navLabel: "외전 기록",
-      eyebrow: "SUPPLEMENT // EXTRA LOGS",
-      title: "비공식 외전 기록",
-      lead: "여기에 새 페이지 상단 소개글을 작성합니다. [[검열 바]]도 그대로 작동합니다.",
+      navLabel: "추가 기록",
+      eyebrow: "SERVER EXTENSION // EXTRA LOGS",
+      title: "추가 문서 보관함",
+      lead: "상단 안내 문구",
       blocks: [
         {
-          code: "LOG-01",
-          title: "블록 제목 예시",
-          sub: "부제목 / 날짜",
-          body: "여기에 본문을 작성합니다.\n\n엔터를 두 번 치면 문단이 나뉩니다."
+          code: "EXT-01",
+          name: "항목 제목",
+          tag: "분류 태그",
+          sub: "부제목",
+          body: "클릭 시 열람되는 상세 내용. [[검열 바]] 사용 가능."
         }
       ]
     }
