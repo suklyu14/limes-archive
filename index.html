@@ -1948,7 +1948,103 @@
         `;
       }).join('');
 
-      stage.innerHTML = p1 + p2 + p3 + p4 + p5 + pCustom;
+const p6 = `
+        <section class="page-view" id="view-idcard">
+          <div class="page-head">
+            <div>
+              <div class="page-eyebrow">SECTOR 06 // PERSONNEL CREDENTIAL ISSUER</div>
+              <h2 class="page-title" data-scramble="재단 보안 출입증 발급">재단 보안 출입증 발급</h2>
+              <div class="page-sub-hint">인원 정보를 입력해 LIMES 전용 세로 목걸이 출입증을 실시간 발급·저장하십시오.</div>
+            </div>
+            <span class="page-index-badge">06</span>
+          </div>
+
+          <div class="id-studio">
+            <div class="id-form-panel">
+              <div class="id-secret-banner" id="id-secret-banner">
+                ⚠ ROOT SIGNATURE DETECTED // ARCHITECT EDITION UNLOCKED
+              </div>
+
+              <div class="id-row-2">
+                <div class="id-field">
+                  <label for="id-name">NAME // 성명</label>
+                  <input type="text" id="id-name" class="id-input" maxlength="16" placeholder="예: 김도윤" value="서연" />
+                </div>
+                <div class="id-field">
+                  <label for="id-en">CODENAME / EN // 영문 표기</label>
+                  <input type="text" id="id-en" class="id-input" maxlength="20" placeholder="예: DOYUN KIM" value="SEOYEON" />
+                </div>
+              </div>
+
+              <div class="id-row-2">
+                <div class="id-field">
+                  <label for="id-role">CLASSIFICATION // 직군</label>
+                  <select id="id-role" class="id-select">
+                    <option value="GUIDE">가이드 (GUIDE)</option>
+                    <option value="ESPER">에스퍼 (ESPER)</option>
+                    <option value="INSPECTOR">감찰관 (INSPECTOR)</option>
+                    <option value="RESEARCHER">생체연구원 (BIO-LAB)</option>
+                    <option value="FIELD">현장요원 (FIELD OPS)</option>
+                  </select>
+                </div>
+                <div class="id-field">
+                  <label for="id-sector">ASSIGNMENT // 배속 구역</label>
+                  <select id="id-sector" class="id-select">
+                    <option value="B5 // DEEP CELL I">B5 심층 격리동</option>
+                    <option value="B2 // AUDIT & MED">B2 감찰·의무동</option>
+                    <option value="B1 // OPS COMMAND">B1 작전 지휘부</option>
+                    <option value="B3 // ANALYZE LAB">B3 파장 분석실</option>
+                    <option value="B4 // BIO-RESEARCH">B4 생체연구동</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="id-row-2">
+                <div class="id-field">
+                  <label for="id-level">CLEARANCE // 인가 등급</label>
+                  <select id="id-level" class="id-select">
+                    <option value="LV.04">LEVEL 04 // FIELD</option>
+                    <option value="LV.03">LEVEL 03 // DIRECTORATE</option>
+                    <option value="LV.02">LEVEL 02 // GENESIS</option>
+                  </select>
+                </div>
+                <div class="id-field">
+                  <label>PHOTO FILTER // 사진 연출</label>
+                  <div class="id-toggle-group">
+                    <button type="button" class="id-mode-btn active" data-filter="security">보안 필터</button>
+                    <button type="button" class="id-mode-btn" data-filter="original">원본 색감</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="id-field">
+                <label>BIOMETRIC PHOTO // 프로필 사진 (선택)</label>
+                <div class="id-upload-row">
+                  <input type="file" id="id-photo-file" accept="image/*" style="display:none;" />
+                  <button type="button" class="id-file-btn" id="id-upload-btn">+ 이미지 업로드</button>
+                  <button type="button" class="id-clear-btn" id="id-clear-photo-btn">사진 제거</button>
+                  <span id="id-photo-name" style="font-family:var(--mono);font-size:10.5px;color:var(--dim);">미등록 (기본 실루엣)</span>
+                </div>
+              </div>
+
+              <div class="id-actions">
+                <button type="button" class="id-dl-btn" id="id-download-btn">ISSUE &amp; DOWNLOAD PNG →</button>
+                <button type="button" class="id-rand-btn" id="id-rand-btn" title="식별 번호 재발급">ID ↻</button>
+              </div>
+            </div>
+
+            <div class="id-preview-stage">
+              <div class="id-card-tilt" id="id-card-tilt">
+                <canvas id="id-card-canvas" width="720" height="1140"></canvas>
+                <div class="id-holo-glare" id="id-holo-glare"></div>
+              </div>
+              <div class="id-preview-note">HOVER TO INSPECT HOLOGRAM // 720×1140 HIGH-RES PNG</div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      stage.innerHTML = p1 + p2 + p3 + p4 + p5 + p6 + pCustom;
 
       /* ---------------------------------------------------------------------
          PAGE 01: 시설 구획 인터랙션
