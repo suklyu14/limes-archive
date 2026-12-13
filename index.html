@@ -2943,6 +2943,435 @@ const p6 = `
       /* ---------------------------------------------------------------------
          느린 침투 로딩 + 72.4% 방화벽 차단/돌파 + 100% 셔터 분할
          --------------------------------------------------------------------- */
+      /* =====================================================================
+         PAGE 06: 세로 목걸이 사원증 캔버스 발급기 + SUKLYU 히든 카드 해금
+         ===================================================================== */
+      (function initIdCardStudio() {
+        const cv = document.getElementById('id-card-canvas');
+        if (!cv) return;
+        const c = cv.getContext('2d');
+        const W = 720, H = 1140;
+
+        const nameIn = document.getElementById('id-name');
+        const enIn = document.getElementById('id-en');
+        const roleSel = document.getElementById('id-role');
+        const sectorSel = document.getElementById('id-sector');
+        const levelSel = document.getElementById('id-level');
+        const fileIn = document.getElementById('id-photo-file');
+        const photoNameEl = document.getElementById('id-photo-name');
+        const secretBanner = document.getElementById('id-secret-banner');
+        const tiltBox = document.getElementById('id-card-tilt');
+        const glareEl = document.getElementById('id-holo-glare');
+
+        let photoImg = null;
+        let photoFilter = 'security';
+        let serialNum = String(Math.floor(1000 + Math.random() * 8999));
+        let wasSecret = false;
+
+        const ROLES = {
+          GUIDE:      { ko: '가이드',     en: 'GUIDE // CALIBRATION',  prefix: 'G', accent: '#09D8C7', bgTint: 'rgba(9, 216, 199, 0.14)' },
+          ESPER:      { ko: '에스퍼',     en: 'ESPER // COMBAT UNIT',  prefix: 'E', accent: '#35C2FF', bgTint: 'rgba(53, 194, 255, 0.14)' },
+          INSPECTOR:  { ko: '감찰관',     en: 'INSPECTOR // AUDIT',    prefix: 'I', accent: '#BD0927', bgTint: 'rgba(189, 9, 39, 0.22)' },
+          RESEARCHER: { ko: '생체연구원', en: 'RESEARCHER // BIO-LAB', prefix: 'R', accent: '#D16BC2', bgTint: 'rgba(209, 107, 194, 0.18)' },
+          FIELD:      { ko: '현장요원',   en: 'FIELD OPS // RECOVERY', prefix: 'F', accent: '#8BE3DC', bgTint: 'rgba(139, 227, 220, 0.14)' }
+        };
+
+        // 리메스 공식 심볼을 벡터로 직접 드로잉 (CORS 다운로드 차단 방지)
+        function drawLimesSymbol(ctx2, cx, cy, r, color, alpha = 1) {
+          ctx2.save();
+          ctx2.globalAlpha = alpha;
+          ctx2.strokeStyle = color;
+          ctx2.fillStyle = color;
+          ctx2.lineWidth = r * 0.28;
+          ctx2.lineCap = 'round';
+          // 좌상단 호
+          ctx2.beginPath();
+          ctx2.arc(cx, cy, r, Math.PI * 0.78, Math.PI * 1.56);
+          ctx2.stroke();
+          // 우하단 호
+          ctx2.beginPath();
+          ctx2.arc(cx, cy, r, Math.PI * 1.80, Math.PI * 0.56);
+          ctx2.stroke();
+          // 중앙 코어 점
+          ctx2.beginPath();
+          ctx2.arc(cx, cy, r * 0.21, 0, Math.PI * 2);
+          ctx2.fill();
+          ctx2.restore();
+        }
+
+        function cardOutlinePath(ctx2, x, y, w, h, ch) {
+          ctx2.beginPath();
+          ctx2.moveTo(x + 22, y);
+          ctx2.lineTo(x + w - 22, y);
+          ctx2.quadraticCurveTo(x + w, y, x + w, y + 22);
+          ctx2.lineTo(x + w, y + h - ch);
+          ctx2.lineTo(x + w - ch, y + h);
+          ctx2.lineTo(x + 22, y + h);
+          ctx2.quadraticCurveTo(x, y + h, x, y + h - 22);
+          ctx2.lineTo(x, y + 22);
+          ctx2.quadraticCurveTo(x, y, x + 22, y);
+          ctx2.closePath();
+        }
+
+        function drawPass() {
+          const rawName = (nameIn.value || '').trim();
+          const rawEn = (enIn.value || '').trim();
+          const checkStr = (rawName + ' ' + rawEn).toLowerCase();
+          const isSecret = /(suklyu|섴류)/.test(checkStr);
+
+          // 히든 카드 최초 해금 시 글리치 + 사운드 연출
+          if (isSecret && !wasSecret) {
+            SFX.granted();
+            tiltBox.classList.remove('glitch-flash');
+            void tiltBox.offsetWidth;
+            tiltBox.classList.add('glitch-flash');
+          }
+          wasSecret = isSecret;
+          secretBanner.classList.toggle('show', isSecret);
+
+          const role = ROLES[roleSel.value] || ROLES.GUIDE;
+          const accent = isSecret ? '#09D8C7' : role.accent;
+          const subAccent = isSecret ? '#BD0927' : '#BD0927';
+          const displayCode = isSecret ? 'LM-00-ROOT' : `LM-${role.prefix}-${serialNum}`;
+          const displayName = rawName || (isSecret ? 'SUKLYU' : '미등록 요원');
+          const displayEn = rawEn ? rawEn.toUpperCase() : (isSecret ? 'ARCHITECT // ROOT' : 'LIMES PERSONNEL');
+          const displayRole = isSecret ? 'ARCHITECT // ORIGIN' : role.en;
+          const displaySector = isSecret ? 'ALL SECTORS // ROOT' : sectorSel.value;
+          const displayLevel = isSecret ? 'LV.00' : levelSel.value;
+          const today = new Date();
+          const dateStr = `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}.${String(today.getDate()).padStart(2,'0')}`;
+
+          c.clearRect(0, 0, W, H);
+          c.save();
+
+          // 1) 카드 외곽 클리핑 (우측 하단 사선 컷팅)
+          cardOutlinePath(c, 8, 8, W - 16, H - 16, 62);
+          c.clip();
+
+          // 배경 딥 네이비 그라데이션
+          const bg = c.createLinearGradient(0, 0, W, H);
+          bg.addColorStop(0, '#050B14');
+          bg.addColorStop(0.55, '#0B1729');
+          bg.addColorStop(1, isSecret ? '#290714' : '#111829');
+          c.fillStyle = bg;
+          c.fillRect(0, 0, W, H);
+
+          // 직군별/히든 대기광
+          const glow = c.createRadialGradient(140, 180, 10, 140, 180, 440);
+          glow.addColorStop(0, isSecret ? 'rgba(9, 216, 199, 0.22)' : role.bgTint);
+          glow.addColorStop(1, 'transparent');
+          c.fillStyle = glow;
+          c.fillRect(0, 0, W, H);
+
+          if (isSecret) {
+            const glow2 = c.createRadialGradient(W - 80, H - 180, 10, W - 80, H - 180, 420);
+            glow2.addColorStop(0, 'rgba(189, 9, 39, 0.34)');
+            glow2.addColorStop(1, 'transparent');
+            c.fillStyle = glow2;
+            c.fillRect(0, 0, W, H);
+          }
+
+          // 정밀 배경 그리드
+          c.strokeStyle = 'rgba(23, 54, 79, 0.35)';
+          c.lineWidth = 1;
+          c.beginPath();
+          for (let x = 0; x < W; x += 36) { c.moveTo(x, 0); c.lineTo(x, H); }
+          for (let y = 0; y < H; y += 36) { c.moveTo(0, y); c.lineTo(W, y); }
+          c.stroke();
+
+          // 배경 초대형 워터마크 리메스 심볼
+          drawLimesSymbol(c, 92, H - 190, 230, isSecret ? '#BD0927' : accent, isSecret ? 0.11 : 0.075);
+
+          // 2) 상단 목걸이 펀치홀 (타원 슬롯)
+          c.save();
+          c.fillStyle = '#020408';
+          c.strokeStyle = 'rgba(154, 179, 195, 0.32)';
+          c.lineWidth = 3;
+          c.beginPath();
+          c.roundRect ? c.roundRect(W / 2 - 74, 38, 148, 26, 13) : c.rect(W / 2 - 74, 38, 148, 26);
+          c.fill();
+          c.stroke();
+          c.restore();
+
+          // 상단 컬러 포인트 바
+          c.fillStyle = accent;
+          c.fillRect(0, 8, W * (isSecret ? 0.55 : 0.72), 6);
+          c.fillStyle = subAccent;
+          c.fillRect(W * (isSecret ? 0.55 : 0.72), 8, W, 6);
+
+          // 3) 헤더: 리메스 로고 + LIMES 얇은 워드마크
+          drawLimesSymbol(c, 84, 132, 34, accent, 1);
+          c.fillStyle = '#F2F8F8';
+          c.font = '400 36px "Michroma", sans-serif';
+          c.fillText('LIMES', 142, 138);
+          c.fillStyle = '#7E9EB2';
+          c.font = '600 13px "JetBrains Mono", monospace';
+          c.fillText(isSecret ? 'ROOT AUTHORITY // ORIGIN PASS' : 'INTERNAL SECURITY CREDENTIAL', 144, 162);
+
+          // 우상단 등급 배지
+          c.fillStyle = isSecret ? '#BD0927' : 'rgba(9, 216, 199, 0.14)';
+          c.strokeStyle = isSecret ? '#ff6f85' : accent;
+          c.lineWidth = 1.5;
+          c.fillRect(W - 168, 102, 120, 56);
+          c.strokeRect(W - 168, 102, 120, 56);
+          c.fillStyle = isSecret ? '#fff' : accent;
+          c.font = '400 22px "Michroma", sans-serif';
+          c.textAlign = 'center';
+          c.fillText(displayLevel, W - 108, 137);
+          c.textAlign = 'left';
+
+          // 상단 구분선
+          c.strokeStyle = 'rgba(23, 54, 79, 0.9)';
+          c.beginPath(); c.moveTo(46, 192); c.lineTo(W - 46, 192); c.stroke();
+
+          // 4) 좌측 비대칭 프로필 사진 프레임 (446 x 500)
+          const px = 48, py = 220, pw = 452, ph = 500;
+          c.save();
+          c.fillStyle = '#03070E';
+          c.fillRect(px, py, pw, ph);
+
+          if (photoImg) {
+            // 중앙 cover 크롭
+            const ir = photoImg.width / photoImg.height;
+            const fr = pw / ph;
+            let sx = 0, sy = 0, sw = photoImg.width, sh = photoImg.height;
+            if (ir > fr) { sw = photoImg.height * fr; sx = (photoImg.width - sw) / 2; }
+            else { sh = photoImg.width / fr; sy = (photoImg.height - sh) * 0.25; }
+
+            if (photoFilter === 'security') {
+              c.filter = 'grayscale(78%) contrast(1.14) brightness(0.94)';
+            }
+            c.drawImage(photoImg, sx, sy, sw, sh, px, py, pw, ph);
+            c.filter = 'none';
+
+            if (photoFilter === 'security') {
+              c.fillStyle = isSecret ? 'rgba(189, 9, 39, 0.16)' : 'rgba(9, 216, 199, 0.12)';
+              c.fillRect(px, py, pw, ph);
+            }
+          } else {
+            // 사진 미등록 시 기밀 실루엣
+            drawLimesSymbol(c, px + pw / 2, py + ph / 2 - 22, 68, accent, 0.28);
+            c.fillStyle = '#5D7B8F';
+            c.font = '700 16px "JetBrains Mono", monospace';
+            c.textAlign = 'center';
+            c.fillText('[ COGNITIVE FILTERED ]', px + pw / 2, py + ph / 2 + 88);
+            c.font = '400 12px "JetBrains Mono", monospace';
+            c.fillText('BIOMETRIC IMAGE NOT REGISTERED', px + pw / 2, py + ph / 2 + 114);
+            c.textAlign = 'left';
+          }
+
+          // 사진 위 미세 스캔라인 + 하단 비네트
+          c.fillStyle = 'rgba(0,0,0,0.16)';
+          for (let sy2 = py; sy2 < py + ph; sy2 += 5) c.fillRect(px, sy2, pw, 1);
+          const pGrad = c.createLinearGradient(0, py + ph - 110, 0, py + ph);
+          pGrad.addColorStop(0, 'transparent');
+          pGrad.addColorStop(1, 'rgba(3, 6, 11, 0.88)');
+          c.fillStyle = pGrad;
+          c.fillRect(px, py + ph - 110, pw, 110);
+
+          // 사진 내부 HUD 태그
+          c.fillStyle = accent;
+          c.font = '700 12px "JetBrains Mono", monospace';
+          c.fillText(isSecret ? '● ROOT_OPTICAL_LOCK' : '● BIO-VERIFIED // CAM-04', px + 14, py + 24);
+          c.fillStyle = 'rgba(233, 243, 244, 0.75)';
+          c.fillText(`HASH // ${displayCode}`, px + 14, py + ph - 16);
+          c.restore();
+
+          // 사진 프레임 외곽선 + 직각 코너 브래킷
+          c.strokeStyle = 'rgba(23, 54, 79, 0.95)';
+          c.lineWidth = 1.5;
+          c.strokeRect(px, py, pw, ph);
+          c.strokeStyle = accent;
+          c.lineWidth = 3;
+          const b = 18;
+          c.beginPath();
+          c.moveTo(px, py + b); c.lineTo(px, py); c.lineTo(px + b, py);
+          c.moveTo(px + pw - b, py); c.lineTo(px + pw, py); c.lineTo(px + pw, py + b);
+          c.moveTo(px, py + ph - b); c.lineTo(px, py + ph); c.lineTo(px + b, py + ph);
+          c.moveTo(px + pw - b, py + ph); c.lineTo(px + pw, py + ph); c.lineTo(px + pw, py + ph - b);
+          c.stroke();
+
+          // 5) 우측 세로 레일 (IC 스마트 칩 + 90도 회전 식별 코드 + 세로 바코드)
+          const rx = 528;
+          // IC 칩
+          c.strokeStyle = accent;
+          c.fillStyle = 'rgba(9, 216, 199, 0.08)';
+          c.lineWidth = 1.5;
+          c.fillRect(rx + 28, py + 6, 86, 66);
+          c.strokeRect(rx + 28, py + 6, 86, 66);
+          c.strokeStyle = 'rgba(9, 216, 199, 0.45)';
+          c.beginPath();
+          c.moveTo(rx + 56, py + 6); c.lineTo(rx + 56, py + 72);
+          c.moveTo(rx + 86, py + 6); c.lineTo(rx + 86, py + 72);
+          c.moveTo(rx + 28, py + 39); c.lineTo(rx + 114, py + 39);
+          c.stroke();
+
+          // 90도 회전 대형 식별 코드
+          c.save();
+          c.translate(rx + 106, py + 110);
+          c.rotate(Math.PI / 2);
+          c.fillStyle = isSecret ? '#ff6278' : accent;
+          c.font = '400 28px "Michroma", sans-serif';
+          c.fillText(displayCode, 0, 0);
+          c.restore();
+
+          // 세로 바코드
+          const bars = [3,2,5,2,1,4,2,6,2,3,1,5,2,2,4,1,3,5,2,1,4,2,3,1,5,2,4];
+          let by = py + 112;
+          c.fillStyle = 'rgba(233, 243, 244, 0.72)';
+          bars.forEach((h2, idx) => {
+            if (idx % 2 === 0 && by < py + ph - 10) {
+              c.fillRect(rx + 28, by, 34, h2 * 4);
+            }
+            by += h2 * 4 + 4;
+          });
+
+          // 6) 하단 인원 정보 타이포그래피 블록
+          const iy = 760;
+          // 직군 태그 박스
+          c.fillStyle = isSecret ? '#BD0927' : accent;
+          c.fillRect(48, iy, 8, 30);
+          c.fillStyle = isSecret ? 'rgba(189, 9, 39, 0.22)' : 'rgba(9, 216, 199, 0.12)';
+          c.fillRect(56, iy, 360, 30);
+          c.fillStyle = isSecret ? '#ffd4dc' : accent;
+          c.font = '800 14px "JetBrains Mono", monospace';
+          c.fillText(displayRole, 70, iy + 20);
+
+          // 성명 (크고 선명하게)
+          c.fillStyle = '#FFFFFF';
+          c.font = '800 54px "Pretendard", sans-serif';
+          c.fillText(displayName, 48, iy + 96);
+
+          // 영문 코드명
+          c.fillStyle = '#8FAEC1';
+          c.font = '600 18px "JetBrains Mono", monospace';
+          c.fillText(displayEn, 50, iy + 132);
+
+          // 하단 스펙 3칸 그리드
+          const gy = iy + 162;
+          c.strokeStyle = 'rgba(23, 54, 79, 0.9)';
+          c.lineWidth = 1;
+          c.strokeRect(48, gy, W - 96, 86);
+          c.beginPath();
+          c.moveTo(48 + (W - 96) * 0.48, gy); c.lineTo(48 + (W - 96) * 0.48, gy + 86);
+          c.moveTo(48 + (W - 96) * 0.76, gy); c.lineTo(48 + (W - 96) * 0.76, gy + 86);
+          c.stroke();
+
+          c.fillStyle = accent;
+          c.font = '700 11px "JetBrains Mono", monospace';
+          c.fillText('ASSIGNED SECTOR', 64, gy + 26);
+          c.fillText('ISSUE DATE', 64 + (W - 96) * 0.48, gy + 26);
+          c.fillText('STATUS', 64 + (W - 96) * 0.76, gy + 26);
+
+          c.fillStyle = '#E9F3F4';
+          c.font = '700 17px "JetBrains Mono", monospace';
+          c.fillText(displaySector, 64, gy + 58);
+          c.fillText(dateStr, 64 + (W - 96) * 0.48, gy + 58);
+          c.fillStyle = isSecret ? '#ff6278' : accent;
+          c.fillText(isSecret ? 'OVERRIDDEN' : 'ACTIVE', 64 + (W - 96) * 0.76, gy + 58);
+
+          // 해저드 스트라이프 장식
+          c.save();
+          c.beginPath(); c.rect(48, gy + 104, 110, 10); c.clip();
+          c.strokeStyle = isSecret ? '#BD0927' : accent;
+          c.lineWidth = 4;
+          for (let hx = 36; hx < 180; hx += 12) {
+            c.beginPath(); c.moveTo(hx, gy + 116); c.lineTo(hx + 10, gy + 102); c.stroke();
+          }
+          c.restore();
+
+          // 7) 미세 보안 각인 (신경 쓰지 않으면 지나칠 정도로 얇고 은은하게)
+          c.fillStyle = 'rgba(149, 176, 193, 0.34)';
+          c.font = '300 11.5px "JetBrains Mono", monospace';
+          c.fillText(
+            isSecret ? 'DESIGNER SIGNAL // ROOT AUTH. SUKLYU' : 'ISSUED BY // AUTH. SUKLYU',
+            174, gy + 113
+          );
+
+          // 카드 최외곽 보안 테두리
+          c.restore();
+          cardOutlinePath(c, 8, 8, W - 16, H - 16, 62);
+          c.strokeStyle = isSecret ? '#BD0927' : 'rgba(9, 216, 199, 0.48)';
+          c.lineWidth = 2.5;
+          c.stroke();
+        }
+
+        // 입력 바인딩
+        [nameIn, enIn].forEach(el => el.addEventListener('input', drawPass));
+        [roleSel, sectorSel, levelSel].forEach(el => el.addEventListener('change', () => { SFX.click(); drawPass(); }));
+
+        document.querySelectorAll('.id-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SFX.click();
+            document.querySelectorAll('.id-mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            photoFilter = btn.dataset.filter;
+            drawPass();
+          });
+        });
+
+        document.getElementById('id-upload-btn').addEventListener('click', () => { SFX.click(); fileIn.click(); });
+        fileIn.addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+              photoImg = img;
+              photoNameEl.textContent = f.name.slice(0, 22);
+              SFX.openFile();
+              drawPass();
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(f);
+        });
+
+        document.getElementById('id-clear-photo-btn').addEventListener('click', () => {
+          SFX.click();
+          photoImg = null;
+          fileIn.value = '';
+          photoNameEl.textContent = '미등록 (기본 실루엣)';
+          drawPass();
+        });
+
+        document.getElementById('id-rand-btn').addEventListener('click', () => {
+          SFX.tick(true);
+          serialNum = String(Math.floor(1000 + Math.random() * 8999));
+          drawPass();
+        });
+
+        document.getElementById('id-download-btn').addEventListener('click', () => {
+          SFX.granted();
+          drawPass();
+          const a = document.createElement('a');
+          const safeName = (nameIn.value || 'LIMES').trim().replace(/[^a-zA-Z0-9가-힣_-]/g, '');
+          a.download = `LIMES-PASS-${safeName || 'AGENT'}.png`;
+          a.href = cv.toDataURL('image/png');
+          a.click();
+        });
+
+        // 3D 틸트 + 홀로그램 반사광
+        tiltBox.addEventListener('mousemove', e => {
+          const r = tiltBox.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width;
+          const y = (e.clientY - r.top) / r.height;
+          const rx = (0.5 - y) * 14;
+          const ry = (x - 0.5) * 16;
+          tiltBox.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+          glareEl.style.background = `radial-gradient(circle at ${x*100}% ${y*100}%, rgba(9,216,199,0.45) 0%, rgba(189,9,39,0.22) 32%, transparent 65%)`;
+        });
+        tiltBox.addEventListener('mouseleave', () => {
+          tiltBox.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+
+        // 웹폰트 로딩 완료 후 선명하게 재렌더링
+        drawPass();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(drawPass);
+        }
+      })();
       const gateEl = document.getElementById('gate-screen');
       const appEl = document.getElementById('app-shell');
       const loaderEl = document.getElementById('breach-loader');
