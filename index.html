@@ -139,7 +139,24 @@
     }
     .loader-logs .ok { color: var(--mint); }
     .loader-logs .err { color: #ff6e82; font-weight: 700; }
-
+/* 70% 방화벽 차단 경고 및 강제 돌파 상태 */
+    .loader-window.breach-warn {
+      border-color: var(--crimson);
+      box-shadow: 0 0 75px rgba(189, 9, 39, 0.55), inset 0 0 32px rgba(189, 9, 39, 0.22);
+    }
+    .loader-window.breach-warn .loader-pct-num,
+    .loader-window.breach-warn .loader-status {
+      color: #ff5c74;
+    }
+    .loader-window.breach-warn .loader-bar-shell {
+      border-color: var(--crimson);
+    }
+    .loader-window.breach-warn .loader-bar-fill {
+      background: repeating-linear-gradient(
+        90deg, var(--crimson) 0 10px, rgba(189, 9, 39, 0.45) 10px 13px
+      );
+      box-shadow: 0 0 18px rgba(189, 9, 39, 0.85);
+    }
     /* =========================================================================
        VIEW 0: 비밀 아카이브 첫 화면 (탈우주 · 하드 글리치 · 대형 로고)
        ========================================================================= */
