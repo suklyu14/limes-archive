@@ -1012,8 +1012,74 @@
       font-size: 11.5px; color: var(--dim); background: rgba(3, 6, 11, 0.85);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
+/* PAGE 06: 세로 목걸이 사원증 발급 단말 */
+    .id-studio { display: grid; grid-template-columns: 1fr 400px; gap: 26px; align-items: start; }
+    .id-form-panel {
+      background: linear-gradient(155deg, rgba(13, 26, 47, 0.92) 0%, rgba(3, 6, 11, 0.98) 78%);
+      border: 1px solid var(--slate); padding: 24px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .id-field { display: flex; flex-direction: column; gap: 6px; }
+    .id-field label { font-family: var(--mono); font-size: 10.5px; color: var(--mint); letter-spacing: 0.14em; font-weight: 700; }
+    .id-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .id-input, .id-select {
+      width: 100%; background: rgba(3, 6, 11, 0.94); border: 1px solid var(--slate); color: #fff;
+      font-family: var(--sans); font-size: 13.5px; padding: 10px 12px; outline: none; transition: 0.15s;
+    }
+    .id-input:focus, .id-select:focus { border-color: var(--mint); box-shadow: 0 0 0 2px rgba(9, 216, 199, 0.14); }
+    .id-upload-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .id-file-btn {
+      background: rgba(13, 26, 47, 0.9); border: 1px solid var(--mint-line); color: var(--mint);
+      font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 8px 13px; cursor: pointer;
+    }
+    .id-file-btn:hover { background: var(--mint); color: var(--black); }
+    .id-clear-btn {
+      background: transparent; border: 1px solid var(--slate); color: var(--sub);
+      font-family: var(--mono); font-size: 10.5px; padding: 8px 11px; cursor: pointer;
+    }
+    .id-clear-btn:hover { border-color: var(--crimson); color: #ff8a9b; }
+    .id-toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .id-mode-btn {
+      background: rgba(3, 6, 11, 0.9); border: 1px solid var(--slate); color: var(--sub);
+      font-family: var(--mono); font-size: 11px; padding: 9px; cursor: pointer; transition: 0.15s;
+    }
+    .id-mode-btn.active { background: var(--mint-dim); border-color: var(--mint); color: var(--mint); font-weight: 800; }
+    .id-actions { display: flex; gap: 10px; margin-top: 6px; }
+    .id-dl-btn {
+      flex: 1; background: var(--mint); border: 1px solid var(--mint); color: var(--black);
+      font-family: var(--brand); font-size: 12px; letter-spacing: 0.14em; padding: 14px 16px; cursor: pointer;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      transition: 0.18s;
+    }
+    .id-dl-btn:hover { background: #fff; box-shadow: 0 0 28px rgba(9, 216, 199, 0.45); }
+    .id-rand-btn {
+      background: rgba(13, 26, 47, 0.9); border: 1px solid var(--slate); color: var(--sub);
+      font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 0 14px; cursor: pointer;
+    }
+    .id-rand-btn:hover { border-color: var(--mint); color: var(--mint); }
+    .id-secret-banner {
+      display: none; padding: 10px 13px; border: 1px solid var(--crimson);
+      background: linear-gradient(90deg, rgba(189, 9, 39, 0.28), rgba(9, 216, 199, 0.14));
+      font-family: var(--mono); font-size: 11px; color: #ffd4dc; letter-spacing: 0.08em;
+    }
+    .id-secret-banner.show { display: block; animation: viewCutIn 0.25s ease; }
 
+    /* 3D 틸트 + 홀로그램 카드 프리뷰 */
+    .id-preview-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 1100px; }
+    .id-card-tilt {
+      position: relative; width: 100%; max-width: 360px; border-radius: 14px;
+      transform-style: preserve-3d; transition: transform 0.12s ease-out;
+      filter: drop-shadow(0 26px 46px rgba(0, 0, 0, 0.85));
+    }
+    .id-card-tilt.glitch-flash { animation: shakeAnim 0.34s ease; }
+    #id-card-canvas { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .id-holo-glare {
+      position: absolute; inset: 0; border-radius: 12px; pointer-events: none; opacity: 0;
+      mix-blend-mode: screen; transition: opacity 0.25s ease;
+    }
+    .id-card-tilt:hover .id-holo-glare { opacity: 0.55; }
+    .id-preview-note { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: 0.1em; text-align: center; }
     @media (max-width: 960px) {
+      .id-studio { grid-template-columns: 1fr; }
       .dir-columns { grid-template-columns: 1fr; }
       .facility-explorer, .entity-grid { grid-template-columns: 1fr; }
       .entity-card.has-image { grid-column: span 1; }
