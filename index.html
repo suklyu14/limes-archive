@@ -71,7 +71,7 @@
     button { font-family: inherit; }
 
     /* =========================================================================
-       BREACH LOADER OVERLAY (클릭 후 로딩 100% 완료 시 진입)
+       BREACH LOADER OVERLAY (느린 복호화 + 72.4% 방화벽 차단 경고/돌파)
        ========================================================================= */
     #breach-loader {
       position: fixed; inset: 0; z-index: 200;
@@ -89,6 +89,7 @@
       background: rgba(13, 26, 47, 0.94);
       box-shadow: 0 0 60px rgba(189, 9, 39, 0.22), 0 0 28px rgba(9, 216, 199, 0.12);
       position: relative; overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .loader-top-bar {
       display: flex; justify-content: space-between; align-items: center;
@@ -130,16 +131,17 @@
         90deg, var(--mint) 0 10px, rgba(9, 216, 199, 0.45) 10px 13px
       );
       box-shadow: 0 0 14px rgba(9, 216, 199, 0.7);
-      transition: width 0.06s linear;
+      transition: width 0.07s linear;
     }
     .loader-logs {
-      height: 108px; overflow: hidden; padding: 10px 12px;
+      height: 118px; overflow: hidden; padding: 10px 12px;
       background: rgba(4, 7, 13, 0.85); border: 1px solid var(--slate);
       font-family: var(--mono); font-size: 11px; line-height: 1.65; color: var(--text-sub);
     }
     .loader-logs .ok { color: var(--mint); }
     .loader-logs .err { color: #ff6e82; font-weight: 700; }
-/* 70% 방화벽 차단 경고 및 강제 돌파 상태 */
+
+    /* 72.4% 방화벽 차단 경고 및 강제 돌파 상태 */
     .loader-window.breach-warn {
       border-color: var(--crimson);
       box-shadow: 0 0 75px rgba(189, 9, 39, 0.55), inset 0 0 32px rgba(189, 9, 39, 0.22);
@@ -157,6 +159,7 @@
       );
       box-shadow: 0 0 18px rgba(189, 9, 39, 0.85);
     }
+
     /* =========================================================================
        VIEW 0: 비밀 아카이브 첫 화면 (탈우주 · 하드 글리치 · 대형 로고)
        ========================================================================= */
@@ -171,12 +174,10 @@
       opacity: 0; visibility: hidden; pointer-events: none;
     }
 
-    /* 배경: 기밀 메인프레임 16진수 데이터 스트림 + 노이즈 슬라이스 캔버스 */
     #matrix-canvas {
       position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
     }
 
-    /* 간헐적 화면 전체 수평 글리치 스윕 바 */
     .gate-tear-bar {
       position: absolute; left: 0; right: 0; height: 4px; z-index: 3; pointer-events: none;
       background: linear-gradient(90deg, transparent 0%, var(--mint) 30%, var(--crimson) 70%, transparent 100%);
@@ -191,7 +192,6 @@
       93% { opacity: 0; }
     }
 
-    /* 상단/하단 날것의 감시 텔레메트리 바 */
     .gate-bar {
       position: relative; z-index: 4;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
@@ -219,14 +219,12 @@
       background: repeating-linear-gradient(-45deg, var(--crimson) 0 4px, transparent 4px 8px);
     }
 
-    /* 게이트 중앙 기밀 뷰파인더 영역 */
     .gate-center {
       position: relative; z-index: 4;
       margin: auto; width: 100%; max-width: 860px;
       display: flex; flex-direction: column; align-items: center;
     }
 
-    /* 대형 로고 + 얇은 LIMES 시안 락업 박스 (직각 기밀 뷰파인더) */
     .lockup-frame {
       position: relative; width: 100%;
       padding: 42px 44px;
@@ -235,7 +233,6 @@
       display: flex; flex-direction: column; align-items: center;
       margin-bottom: 26px;
     }
-    /* 직각 코너 브래킷 */
     .lockup-frame::before, .lockup-frame::after {
       content: ""; position: absolute; width: 22px; height: 22px;
       border-color: var(--mint); border-style: solid; pointer-events: none;
@@ -255,7 +252,6 @@
       margin-bottom: 26px; padding-bottom: 10px; border-bottom: 1px dashed rgba(23, 54, 79, 0.9);
     }
 
-    /* 첨부 시안 비율 반영: 대형 심볼(좌) + 얇은 LIMES & 영문명(우) */
     .brand-hero-row {
       display: flex; align-items: center; justify-content: center; gap: 38px;
       width: 100%; margin: 6px 0 24px;
@@ -271,7 +267,6 @@
       filter: drop-shadow(0 0 18px rgba(9, 216, 199, 0.35));
       transition: transform 0.2s ease, filter 0.2s ease;
     }
-    /* 로고 글리치 고스트 레이어 */
     .logo-ghost {
       position: absolute; inset: 2px; width: 164px; height: 164px; object-fit: contain;
       pointer-events: none; opacity: 0;
@@ -285,7 +280,6 @@
       animation: logoGhostMint 4.6s infinite;
     }
 
-    /* 로고 마우스 호버 시 강한 글리치 반응 */
     .logo-trigger-zone:hover .gate-logo {
       animation: heavyLogoGlitch 0.28s steps(2, end) infinite;
     }
@@ -326,7 +320,6 @@
       90% { opacity: 0; }
     }
 
-    /* 얇은 기하학 워드마크 (LIMES) + 과감한 글리치/뭉개짐 */
     .wordmark-block { text-align: left; }
     .gate-title {
       position: relative; margin: 0;
@@ -382,7 +375,6 @@
       margin: 0; font-size: 13px; color: var(--text-sub);
     }
 
-    /* 진입 CTA + 퀵 점프 */
     .gate-actions {
       display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%;
     }
@@ -496,7 +488,6 @@
     }
     .return-gate-btn:hover { border-color: var(--crimson); color: #ff8a9b; background: var(--maroon); }
 
-    /* 모바일 헤더 */
     .mobile-bar {
       display: none; position: sticky; top: 0; z-index: 65;
       background: rgba(6, 12, 21, 0.96); backdrop-filter: blur(10px);
@@ -513,7 +504,6 @@
     .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(3,7,14,0.8); z-index: 68; }
     .drawer-backdrop.open { display: block; }
 
-    /* 우측 워크스페이스 */
     .workspace { display: flex; flex-direction: column; min-width: 0; }
     .ws-ticker {
       overflow: hidden; border-bottom: 1px solid var(--slate);
@@ -950,7 +940,7 @@
 </head>
 <body>
   <!-- =======================================================================
-       BREACH LOADER OVERLAY (100% 로딩 완료 후 아카이브 개방)
+       BREACH LOADER OVERLAY (72.4% 방화벽 차단 경고/돌파 + 100% 개방)
        ======================================================================= -->
   <div id="breach-loader">
     <div class="loader-window">
@@ -1035,7 +1025,7 @@
     </div>
 
     <div class="gate-bar bottom">
-      <span id="g-clock">0000.00.00 // 00:00:00.00</span>
+      <span id="g-clock">0000.00.00 // 00:00:00 KST</span>
       <span id="g-ver" style="color:var(--mint);"></span>
     </div>
   </section>
@@ -1158,7 +1148,6 @@
       document.getElementById('gate-line').textContent = data.site.gateLine;
       document.getElementById('footer-notice').textContent = data.site.notice;
 
-      // 실시간 시계 + 마우스 좌표 추적
       function tickClock() {
         const d = new Date(), p = n => String(n).padStart(2, '0');
         const t = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
@@ -1169,6 +1158,7 @@
       setInterval(tickClock, 1000);
 
       const coordsEl = document.getElementById('g-coords');
+      let gateActive = true;
       window.addEventListener('mousemove', e => {
         if (!gateActive) return;
         const x = String(e.clientX).padStart(4, '0');
@@ -1176,7 +1166,6 @@
         coordsEl.textContent = `XY: ${x} / ${y}`;
       });
 
-      // 티커
       const tHtml = data.site.ticker.map(t => {
         const alert = /HARDLOCKED|UNAUTHORIZED|MANUAL|AMNESTIC/i.test(t);
         return `<span class="ticker-item ${alert ? 'alert' : ''}">${esc(t)}</span>`;
@@ -1189,8 +1178,7 @@
       const titleEl = document.getElementById('gate-title');
       const cipherStrip = document.getElementById('gate-cipher-strip');
       const hexTag = document.getElementById('g-hex-tag');
-      const brandWord = data.site.code; // "LIMES"
-      let gateActive = true;
+      const brandWord = data.site.code;
 
       function triggerWordmarkMorph() {
         if (!gateActive) return;
@@ -1198,7 +1186,6 @@
         const corrupt = '0123456789▓▒░#%X';
         let step = 0;
 
-        // 1단계: 숫자로 변형 + 뭉개짐 블러
         const interval = setInterval(() => {
           step++;
           if (step <= 4) {
@@ -1243,14 +1230,13 @@
         hexTag.textContent = `0x${Math.floor(Math.random()*0xFFFFF).toString(16).toUpperCase().padStart(5,'0')} // SEALED`;
       }, 2800);
 
-      // 로고에 마우스 올리면 워드마크도 동시 글리치 변형
       document.getElementById('logo-trigger').addEventListener('mouseenter', () => {
         triggerWordmarkMorph();
         scrambleText(cipherStrip, 'ERR // OPTICAL_SPIKE_DETECTED', '0123456789!@#▓');
       });
 
       /* ---------------------------------------------------------------------
-         배경 캔버스: 우주 별자리 제거 -> 기밀 메인프레임 16진수 데이터/노이즈 스트림
+         배경 캔버스: 기밀 메인프레임 16진수 데이터/노이즈 스트림
          --------------------------------------------------------------------- */
       const canvas = document.getElementById('matrix-canvas');
       const ctx = canvas.getContext('2d');
@@ -1276,7 +1262,6 @@
       function drawMatrix() {
         if (!gateActive) return;
         frameTick++;
-        // 잔상 페이드
         ctx.fillStyle = 'rgba(4, 7, 13, 0.22)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -1296,7 +1281,6 @@
             }
           }
 
-          // 간헐적 디지털 노이즈 블록 (비밀 서버 신호 파손 느낌)
           if (Math.random() < 0.12) {
             const rx = Math.random() * canvas.width;
             const ry = Math.random() * canvas.height;
@@ -1759,7 +1743,7 @@
       `;
 
       /* ---------------------------------------------------------------------
-         진입 로딩 모션 (0% -> 100% 완료 후 아카이브 개방) & 페이지 라우팅
+         진입 로딩 모션 (느린 복호화 + 72.4% 방화벽 차단 경고/돌파)
          --------------------------------------------------------------------- */
       const gateEl = document.getElementById('gate-screen');
       const appEl = document.getElementById('app-shell');
@@ -1793,6 +1777,9 @@
       function runBreachLoader(targetPage) {
         if (isLoading) return;
         isLoading = true;
+
+        const loaderWin = loaderEl.querySelector('.loader-window');
+        loaderWin.classList.remove('breach-warn', 'shake');
         loaderEl.classList.add('active');
         loaderBar.style.width = '0%';
         loaderPct.textContent = '00.0%';
@@ -1803,30 +1790,80 @@
           { at: 8,  html: '&gt; CONNECTING TO LIMES MIRROR NODE KR-04...' },
           { at: 26, html: '&gt; SPOOFING CLEARANCE HEADER [LV.04]... <span class="ok">[OK]</span>' },
           { at: 48, html: '&gt; STRIPPING COGNITIVE FILTER LAYER... <span class="ok">[BYPASSED]</span>' },
-          { at: 72, html: '&gt; CHECKING LV.01-00 SEAL... <span class="err">[DENIED / SKIPPED]</span>' },
-          { at: 92, html: '&gt; MOUNTING LIMES_ARCHIVE.DB... <span class="ok">[COMPLETE]</span>' }
+          { at: 86, html: '&gt; CHECKING LV.01-00 SEAL... <span class="err">[DENIED / SKIPPED]</span>' },
+          { at: 95, html: '&gt; MOUNTING LIMES_ARCHIVE.DB... <span class="ok">[COMPLETE]</span>' }
         ];
+
         let printed = 0;
         let pct = 0;
+        let stalled = false;
+        let isPaused = false;
+
+        function appendLog(html) {
+          loaderLogs.innerHTML += html + '<br>';
+          loaderLogs.scrollTop = loaderLogs.scrollHeight;
+        }
+
+        function triggerShake() {
+          loaderWin.classList.remove('shake');
+          void loaderWin.offsetWidth;
+          loaderWin.classList.add('shake');
+        }
 
         const timer = setInterval(() => {
-          // 불규칙한 해킹 로딩 가속감
-          pct += 2.6 + Math.random() * 5.2;
+          // 72.4% 방화벽 차단 정지 구간
+          if (isPaused) {
+            loaderBrand.textContent = Math.random() < 0.5 ? 'ERR0R' : '403##';
+            return;
+          }
+
+          // 돌파 전엔 묵직하게, 돌파 후엔 가속하며 100% 도달
+          pct += stalled
+            ? (2.2 + Math.random() * 4.0)
+            : (1.2 + Math.random() * 2.4);
+
+          // 72.4%에서 강제 정지 + 보안 경고 연출 발동
+          if (!stalled && pct >= 72) {
+            pct = 72.4;
+            stalled = true;
+            isPaused = true;
+
+            loaderBar.style.width = '72.4%';
+            loaderPct.textContent = '72.4%';
+            loaderWin.classList.add('breach-warn');
+            triggerShake();
+            loaderStatus.textContent = '⚠ SECURITY FIREWALL DETECTED // ACCESS BLOCKED';
+            appendLog('&gt; <span class="err">[ALERT] INTERNAL BARRIER DETECTED AT 72.4%</span>');
+
+            setTimeout(() => {
+              triggerShake();
+              loaderStatus.textContent = 'INJECTING FORCE OVERRIDE [0xBD0927]...';
+              appendLog('&gt; <span class="err">FORCING ROOT OVERRIDE PAYLOAD...</span>');
+            }, 550);
+
+            setTimeout(() => {
+              loaderWin.classList.remove('breach-warn');
+              triggerShake();
+              loaderStatus.textContent = 'BARRIER BREACHED // RESUMING DECRYPTION...';
+              appendLog('&gt; FIREWALL SHATTERED... <span class="ok">[BREACHED]</span>');
+              isPaused = false;
+            }, 1250);
+            return;
+          }
+
           if (pct >= 100) pct = 100;
 
           loaderBar.style.width = pct.toFixed(1) + '%';
           loaderPct.textContent = pct.toFixed(1).padStart(4, '0') + '%';
 
-          // 로딩 중 LIMES 글자도 숫자로 깜빡임
-          if (pct < 95 && Math.random() < 0.45) {
+          if (pct < 96 && Math.random() < 0.45) {
             loaderBrand.textContent = Array.from({ length: 5 }, () => Math.floor(Math.random() * 10)).join('');
           } else {
             loaderBrand.textContent = 'LIMES';
           }
 
           while (printed < logSteps.length && pct >= logSteps[printed].at) {
-            loaderLogs.innerHTML += logSteps[printed].html + '<br>';
-            loaderLogs.scrollTop = loaderLogs.scrollHeight;
+            appendLog(logSteps[printed].html);
             printed++;
           }
 
@@ -1841,9 +1878,9 @@
               switchPage(targetPage || 'overview');
               loaderEl.classList.remove('active');
               isLoading = false;
-            }, 340);
+            }, 650);
           }
-        }, 55);
+        }, 75);
       }
 
       function returnGate() {
