@@ -3,730 +3,740 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>L.I.M.E.S. // RESTRICTED ARCHIVE TERMINAL</title>
+  <title>LIMES // RESTRICTED ARCHIVE</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* 첨부 컬러 팔레트 정식 매핑 */
+      /* 지정 컬러 팔레트 */
       --mint: #09D8C7;
-      --mint-dim: rgba(9, 216, 199, 0.14);
-      --mint-line: rgba(9, 216, 199, 0.36);
+      --mint-soft: rgba(9, 216, 199, 0.13);
+      --mint-line: rgba(9, 216, 199, 0.4);
       --slate: #17364F;
       --navy: #0D1A2F;
-      --void: #060D18;
-      --void-deep: #040810;
+      --void: #060C16;
+      --void-deep: #03070E;
       --plum: #411E3A;
-      --plum-soft: rgba(65, 30, 58, 0.42);
+      --plum-soft: rgba(65, 30, 58, 0.45);
       --crimson: #BD0927;
-      --crimson-dim: rgba(189, 9, 39, 0.16);
-      --crimson-line: rgba(189, 9, 39, 0.55);
+      --crimson-soft: rgba(189, 9, 39, 0.18);
+      --crimson-line: rgba(189, 9, 39, 0.6);
       --maroon: #500A1F;
 
-      --text-main: #E7F3F4;
-      --text-sub: #9CB4C4;
-      --text-dim: #5F7C91;
-      --border: rgba(23, 54, 79, 0.95);
-      --border-hi: rgba(9, 216, 199, 0.48);
+      --text-main: #E8F4F5;
+      --text-sub: #9CB6C6;
+      --text-dim: #5A768A;
 
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --display: 'Space Grotesk', 'JetBrains Mono', sans-serif;
+      --display: 'Oxanium', 'Pretendard', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
     }
 
     * { box-sizing: border-box; }
     html, body {
-      margin: 0; padding: 0;
-      background-color: var(--void);
+      margin: 0; padding: 0; height: 100%;
+      background: var(--void);
       color: var(--text-main);
       font-family: var(--sans);
-      line-height: 1.7;
+      line-height: 1.72;
       word-break: keep-all;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 배경 미세 그리드 + 다크 플럼/민트 대기광 */
+    /* 전역 대기 배경 + 미세 스캔라인 */
     body::before {
-      content: "";
-      position: fixed; inset: 0; z-index: -2; pointer-events: none;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(9, 216, 199, 0.1) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(65, 30, 58, 0.34) 0%, transparent 45%),
-        radial-gradient(circle at 75% 88%, rgba(80, 10, 31, 0.25) 0%, transparent 42%),
-        linear-gradient(rgba(23, 54, 79, 0.28) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(23, 54, 79, 0.28) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(9, 216, 199, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(65, 30, 58, 0.38) 0%, transparent 44%),
+        radial-gradient(circle at 74% 88%, rgba(80, 10, 31, 0.3) 0%, transparent 45%),
+        linear-gradient(rgba(23, 54, 79, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 54, 79, 0.24) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
     }
-
-    /* 미세 CRT 스캔라인 오버레이 */
     body::after {
-      content: "";
-      position: fixed; inset: 0; z-index: 90; pointer-events: none;
+      content: ""; position: fixed; inset: 0; z-index: 95; pointer-events: none;
       background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.14) 0px,
-        rgba(0, 0, 0, 0.14) 1px,
-        transparent 1px,
-        transparent 3px
+        0deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px
       );
-      opacity: 0.35;
+      opacity: 0.32;
     }
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
 
     /* =========================================================================
-       접속 부팅 오버레이 (비밀 사이트 침투 연출)
+       VIEW 0: 풀스크린 비밀 단말 진입 게이트 (첫 화면)
        ========================================================================= */
-    #boot-screen {
-      position: fixed; inset: 0; z-index: 200;
+    #gate-screen {
+      position: fixed; inset: 0; z-index: 80;
       background: var(--void-deep);
-      display: flex; align-items: center; justify-content: center; padding: 24px;
-      cursor: pointer;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 24px 32px;
+      overflow: hidden;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
     }
-    #boot-screen.done { opacity: 0; visibility: hidden; pointer-events: none; }
-    .boot-box {
-      width: 100%; max-width: 480px;
-      border: 1px solid var(--mint-line);
-      background: rgba(13, 26, 47, 0.88);
-      padding: 26px 24px;
-      position: relative;
-      box-shadow: 0 0 40px rgba(9, 216, 199, 0.12);
+    #gate-screen.exited {
+      opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none;
     }
-    .boot-box::before, .boot-box::after {
-      content: ""; position: absolute; width: 12px; height: 12px;
-      border-color: var(--mint); border-style: solid;
+    #gate-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
     }
-    .boot-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-    .boot-box::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
-    .boot-logo-row {
-      display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
-      padding-bottom: 14px; border-bottom: 1px solid var(--border);
-    }
-    .boot-logo {
-      width: 44px; height: 44px; object-fit: contain;
-      filter: drop-shadow(0 0 10px rgba(9, 216, 199, 0.55));
-      animation: logoGlitch 1.2s infinite;
-    }
-    .boot-title {
-      font-family: var(--mono); font-size: 16px; font-weight: 800;
-      letter-spacing: 0.16em; color: var(--mint);
-    }
-    .boot-sub { font-family: var(--mono); font-size: 10px; color: var(--text-sub); }
-    .boot-log {
-      font-family: var(--mono); font-size: 11.5px; line-height: 1.8;
-      color: var(--text-sub); min-height: 92px; margin-bottom: 14px;
-    }
-    .boot-log .ok { color: var(--mint); }
-    .boot-log .warn { color: var(--crimson); font-weight: 700; }
-    .boot-bar-track {
-      height: 4px; background: var(--void); border: 1px solid var(--slate); overflow: hidden;
-    }
-    .boot-bar-fill {
-      height: 100%; width: 0%; background: var(--mint);
-      box-shadow: 0 0 10px var(--mint);
-      animation: bootFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .boot-skip {
-      margin-top: 10px; text-align: right;
-      font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.1em;
-    }
-    @keyframes bootFill { to { width: 100%; } }
 
-    /* =========================================================================
-       최상단 고정 텔레메트리 바
-       ========================================================================= */
-    .top-bar {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(6, 13, 24, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--slate);
-    }
-    .top-bar-inner {
-      max-width: 1120px; margin: 0 auto; padding: 9px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    /* 게이트 상단/하단 텔레메트리 */
+    .gate-bar {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
       font-family: var(--mono); font-size: 11px; color: var(--text-sub);
+      border-bottom: 1px solid rgba(23, 54, 79, 0.7); padding-bottom: 12px;
     }
-    .top-left, .top-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .top-mini-logo { width: 18px; height: 18px; object-fit: contain; }
-    .pulse-dot {
+    .gate-bar.bottom {
+      border-bottom: 0; border-top: 1px solid rgba(23, 54, 79, 0.7);
+      padding-bottom: 0; padding-top: 12px;
+    }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--mint); font-weight: 700;
+    }
+    .dot-pulse {
       width: 7px; height: 7px; border-radius: 50%; background: var(--mint);
-      box-shadow: 0 0 9px var(--mint); display: inline-block;
-      animation: blink 1.8s infinite;
+      box-shadow: 0 0 10px var(--mint); animation: blink 1.6s infinite;
     }
-    .pulse-dot.red { background: var(--crimson); box-shadow: 0 0 9px var(--crimson); }
-    .sys-pill {
-      padding: 2px 7px; border: 1px solid var(--crimson-line);
-      background: var(--crimson-dim); color: #ff7f92; font-size: 10px; font-weight: 700;
-      letter-spacing: 0.08em;
-    }
+    .dot-pulse.red { background: var(--crimson); box-shadow: 0 0 10px var(--crimson); }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
-    /* =========================================================================
-       메인 래퍼 & 히어로 (스위스 + 사이버 OS 분할 프레임)
-       ========================================================================= */
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 84px; position: relative; }
-
-    .hero-frame {
-      position: relative;
-      display: grid; grid-template-columns: 1.55fr 0.85fr;
-      border: 1px solid var(--slate);
-      background: linear-gradient(135deg, rgba(13, 26, 47, 0.94) 0%, rgba(13, 26, 47, 0.82) 55%, rgba(65, 30, 58, 0.35) 100%);
-      margin-bottom: 22px;
-      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
-    }
-    .hero-frame::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--mint) 0%, var(--mint) 62%, var(--crimson) 62%, var(--crimson) 100%);
+    .gate-warn-chip {
+      padding: 3px 9px; background: var(--maroon); border: 1px solid var(--crimson);
+      color: #ff8a9b; font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
     }
 
-    .hero-main {
-      padding: 28px 28px 26px;
-      border-right: 1px solid var(--slate);
-      position: relative;
+    /* 게이트 중앙 코어 포털 */
+    .gate-center {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      margin: auto 0; padding: 20px 0;
     }
-    .corner-plus {
-      position: absolute; font-family: var(--mono); font-size: 12px;
-      color: var(--mint); opacity: 0.65; pointer-events: none; line-height: 1;
-    }
-    .cp-tl { top: 9px; left: 10px; }
-    .cp-tr { top: 9px; right: 10px; }
-    .cp-bl { bottom: 9px; left: 10px; }
-
-    .hero-eyebrow {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em;
-      color: var(--mint); font-weight: 700; margin-bottom: 14px;
-    }
-    .hazard-strip {
-      display: inline-block; width: 46px; height: 9px;
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--mint) 0px, var(--mint) 3px,
-        transparent 3px, transparent 6px
-      );
-      opacity: 0.78;
-    }
-    .hazard-strip.red {
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--crimson) 0px, var(--crimson) 4px,
-        transparent 4px, transparent 8px
-      );
-    }
-
-    .brand-lockup {
-      display: flex; align-items: center; gap: 18px; margin-bottom: 16px;
-    }
-    .hero-logo-box {
-      width: 72px; height: 72px; flex-shrink: 0;
-      border: 1px solid var(--mint-line);
-      background: rgba(6, 13, 24, 0.85);
+    .orbital-stage {
+      position: relative; width: 196px; height: 196px;
       display: flex; align-items: center; justify-content: center;
-      position: relative;
-      box-shadow: inset 0 0 22px rgba(9, 216, 199, 0.12);
+      margin-bottom: 24px;
     }
-    .hero-logo-box img {
-      width: 54px; height: 54px; object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(9, 216, 199, 0.45));
-      transition: transform 0.2s ease;
+    .orbit-ring {
+      position: absolute; border-radius: 50%; border: 1px solid rgba(9, 216, 199, 0.28);
     }
-    .hero-logo-box:hover img { animation: logoGlitch 0.45s linear infinite; }
+    .orbit-ring.r1 {
+      inset: 0; border-style: dashed; border-color: rgba(9, 216, 199, 0.35);
+      animation: spinCW 28s linear infinite;
+    }
+    .orbit-ring.r2 {
+      inset: 16px; border-color: rgba(189, 9, 39, 0.35);
+      border-top-color: var(--mint); border-bottom-color: var(--crimson);
+      animation: spinCCW 16s linear infinite;
+    }
+    .orbit-ring.r3 {
+      inset: 34px; background: radial-gradient(circle, rgba(9, 216, 199, 0.14) 0%, transparent 72%);
+      border-color: rgba(23, 54, 79, 0.9);
+    }
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
 
-    /* 글리치 타이틀 */
-    .glitch-title {
-      position: relative; margin: 0;
-      font-family: var(--display); font-size: 40px; font-weight: 700;
-      line-height: 1; letter-spacing: 0.08em; color: #fff;
-      display: inline-block;
+    .gate-logo {
+      position: relative; z-index: 2; width: 92px; height: 92px; object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(9, 216, 199, 0.55));
+      transition: transform 0.3s ease;
     }
-    .glitch-title::before, .glitch-title::after {
-      content: attr(data-text);
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    .orbital-stage:hover .gate-logo {
+      transform: scale(1.06);
+      animation: logoJitter 0.4s linear infinite;
+    }
+    @keyframes logoJitter {
+      0%, 100% { filter: drop-shadow(0 0 16px rgba(9, 216, 199, 0.6)); transform: translate(0) scale(1.06); }
+      33% { filter: drop-shadow(-3px 0 0 var(--crimson)); transform: translate(1.5px, -1px) scale(1.06); }
+      66% { filter: drop-shadow(3px 0 0 var(--mint)); transform: translate(-1.5px, 1px) scale(1.06); }
+    }
+
+    .gate-title {
+      position: relative; margin: 0;
+      font-family: var(--display); font-size: clamp(50px, 9vw, 84px); font-weight: 800;
+      letter-spacing: 0.22em; padding-left: 0.22em; line-height: 1; color: #fff;
+    }
+    .gate-title::before, .gate-title::after {
+      content: attr(data-text); position: absolute; inset: 0; padding-left: 0.22em;
       pointer-events: none; opacity: 0;
     }
-    .glitch-title::before {
-      color: var(--mint); animation: glitchA 5.5s infinite linear;
-    }
-    .glitch-title::after {
-      color: var(--crimson); animation: glitchB 5.5s infinite linear;
-    }
-
+    .gate-title::before { color: var(--mint); animation: glitchA 4.8s infinite linear; }
+    .gate-title::after { color: var(--crimson); animation: glitchB 4.8s infinite linear; }
     @keyframes glitchA {
-      0%, 91%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0 0 0 0); }
-      92% { opacity: 0.85; transform: translate(-2px, 0); clip-path: inset(12% 0 58% 0); }
-      94% { opacity: 0.85; transform: translate(2px, -1px); clip-path: inset(64% 0 10% 0); }
-      96% { opacity: 0; }
+      0%, 89%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0); }
+      90% { opacity: 0.9; transform: translate(-3px, 0); clip-path: inset(15% 0 55% 0); }
+      92% { opacity: 0.9; transform: translate(3px, 1px); clip-path: inset(60% 0 12% 0); }
+      94% { opacity: 0; }
     }
     @keyframes glitchB {
-      0%, 92%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0 0 0 0); }
-      93% { opacity: 0.85; transform: translate(2px, 1px); clip-path: inset(40% 0 30% 0); }
-      95% { opacity: 0.85; transform: translate(-2px, 0); clip-path: inset(8% 0 75% 0); }
-      97% { opacity: 0; }
-    }
-    @keyframes logoGlitch {
-      0%, 100% { transform: translate(0); filter: drop-shadow(0 0 8px rgba(9, 216, 199, 0.5)); }
-      25% { transform: translate(-1.5px, 0.5px); filter: drop-shadow(2px 0 0 var(--crimson)); }
-      50% { transform: translate(1.5px, -0.5px); filter: drop-shadow(-2px 0 0 var(--mint)); }
-      75% { transform: translate(0, 1px); }
+      0%, 90%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0); }
+      91% { opacity: 0.9; transform: translate(3px, -1px); clip-path: inset(38% 0 32% 0); }
+      93% { opacity: 0.9; transform: translate(-3px, 0); clip-path: inset(8% 0 72% 0); }
+      95% { opacity: 0; }
     }
 
-    .hero-ko {
-      display: inline-block; margin-left: 10px;
-      font-size: 14px; font-weight: 700; color: var(--mint); letter-spacing: 0.06em;
+    .gate-full {
+      margin-top: 10px; font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.24em; color: var(--mint); opacity: 0.9;
     }
-    .hero-full {
-      font-family: var(--mono); font-size: 11px; color: var(--text-sub);
-      letter-spacing: 0.1em; margin-top: 6px;
-    }
-    .hero-motto {
-      margin: 0; padding: 12px 15px;
-      background: rgba(6, 13, 24, 0.65);
-      border-left: 2px solid var(--mint);
-      font-size: 13.5px; color: #d8eaec; font-weight: 500;
+    .gate-sub {
+      margin: 14px 0 30px; max-width: 520px; font-size: 13.5px; color: var(--text-sub);
     }
 
-    /* 히어로 우측 하드웨어 스펙 패널 (레퍼런스 3 & 5 영감) */
-    .hero-side {
-      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
-      background: rgba(6, 13, 24, 0.58);
-      font-family: var(--mono);
+    /* 진입 CTA 버튼 */
+    .enter-btn {
+      position: relative; overflow: hidden;
+      background: rgba(9, 216, 199, 0.08);
+      border: 1px solid var(--mint);
+      color: var(--mint);
+      font-family: var(--display); font-size: 15px; font-weight: 700;
+      letter-spacing: 0.2em; padding: 15px 38px;
+      cursor: pointer;
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+      transition: all 0.22s ease;
+      box-shadow: 0 0 28px rgba(9, 216, 199, 0.14);
     }
-    .spec-win-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 5px 9px; margin-bottom: 14px;
-      background: var(--slate); color: var(--mint);
-      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    .enter-btn::before {
+      content: ""; position: absolute; top: 0; left: -120%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(9, 216, 199, 0.35), transparent);
+      transition: left 0.45s ease;
     }
-    .win-btns { display: flex; gap: 4px; }
-    .win-btns span {
-      width: 13px; height: 13px; display: inline-flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(9, 216, 199, 0.5); font-size: 9px; line-height: 1;
+    .enter-btn:hover {
+      background: var(--mint); color: var(--void-deep);
+      box-shadow: 0 0 36px rgba(9, 216, 199, 0.42);
     }
-    .spec-kv-list { display: flex; flex-direction: column; gap: 7px; font-size: 11px; }
-    .spec-kv {
-      display: flex; justify-content: space-between; gap: 8px;
-      padding-bottom: 6px; border-bottom: 1px dashed rgba(23, 54, 79, 0.85);
-    }
-    .spec-kv .k { color: var(--text-dim); }
-    .spec-kv .v { color: var(--text-main); font-weight: 700; text-align: right; }
-    .spec-kv .v.mint { color: var(--mint); }
-    .spec-kv .v.red { color: #ff6278; }
+    .enter-btn:hover::before { left: 120%; }
 
-    /* 순수 CSS 산업용 바코드 */
-    .barcode-block { margin-top: 14px; }
-    .barcode {
-      height: 22px; width: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--mint) 0px, var(--mint) 2px,
-        transparent 2px, transparent 5px,
-        var(--mint) 5px, var(--mint) 6px,
-        transparent 6px, transparent 8px,
-        var(--mint) 8px, var(--mint) 12px,
-        transparent 12px, transparent 15px,
-        var(--mint) 15px, var(--mint) 16px,
-        transparent 16px, transparent 21px
-      );
-      opacity: 0.72;
+    /* 게이트 하단 바로가기 퀵 링크 */
+    .gate-quick-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px;
     }
-    .barcode-num {
-      display: flex; justify-content: space-between; margin-top: 4px;
-      font-size: 9.5px; color: var(--text-dim); letter-spacing: 0.14em;
+    .quick-chip {
+      background: rgba(13, 26, 47, 0.72); border: 1px solid var(--slate);
+      color: var(--text-sub); font-family: var(--mono); font-size: 11px;
+      padding: 6px 13px; cursor: pointer; transition: 0.16s;
     }
-
-    /* 스크롤 경고 티커 (레퍼런스 4 영감) */
-    .ticker-wrap {
-      overflow: hidden; border: 1px solid var(--slate);
-      background: rgba(13, 26, 47, 0.75);
-      margin-bottom: 24px; padding: 6px 0;
-    }
-    .ticker-track {
-      display: flex; gap: 36px; width: max-content;
-      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--text-sub);
-      animation: tickerMove 28s linear infinite;
-    }
-    .ticker-item::before {
-      content: "■"; color: var(--mint); margin-right: 10px; font-size: 8px;
-    }
-    .ticker-item.alert { color: #ff7e90; }
-    .ticker-item.alert::before { color: var(--crimson); }
-    @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    .quick-chip span { color: var(--mint); margin-right: 6px; font-weight: 700; }
+    .quick-chip:hover { border-color: var(--mint); color: #fff; background: var(--mint-soft); }
 
     /* =========================================================================
-       메인 네비게이션 탭
+       메인 OS 쉘 (좌측 고정 커맨드 레일 + 우측 독립 페이지 뷰포트)
        ========================================================================= */
-    .nav-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px;
+    #app-shell {
+      display: grid; grid-template-columns: 264px 1fr; min-height: 100vh;
+      opacity: 0; transition: opacity 0.45s ease;
+    }
+    #app-shell.visible { opacity: 1; }
+
+    /* 좌측 커맨드 레일 */
+    .sidebar {
+      position: sticky; top: 0; height: 100vh;
+      background: rgba(6, 12, 22, 0.94);
+      border-right: 1px solid var(--slate);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px 18px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+    .side-brand {
+      display: flex; align-items: center; gap: 12px;
+      padding-bottom: 18px; margin-bottom: 18px;
       border-bottom: 1px solid var(--slate);
-      padding-bottom: 14px; margin-bottom: 28px;
+      cursor: pointer;
     }
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav-btn {
-      position: relative;
-      background: rgba(13, 26, 47, 0.85); color: var(--text-sub);
-      border: 1px solid var(--slate);
-      padding: 10px 16px; cursor: pointer;
-      font-size: 13px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 9px;
+    .side-brand img {
+      width: 38px; height: 38px; object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(9, 216, 199, 0.45));
+    }
+    .side-brand-name {
+      font-family: var(--display); font-size: 22px; font-weight: 800;
+      letter-spacing: 0.16em; color: #fff; line-height: 1;
+    }
+    .side-brand-sub {
+      font-family: var(--mono); font-size: 9.5px; color: var(--mint); margin-top: 3px;
+    }
+
+    .side-nav-label {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+      color: var(--text-dim); margin: 0 0 10px 4px;
+    }
+    .side-nav { display: flex; flex-direction: column; gap: 6px; }
+    .side-btn {
+      width: 100%; text-align: left;
+      background: transparent; border: 1px solid transparent;
+      color: var(--text-sub); padding: 11px 12px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
       transition: all 0.16s ease;
+      position: relative;
     }
-    .nav-btn .idx { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); }
-    .nav-btn:hover { border-color: var(--mint-line); color: #fff; }
-    .nav-btn.active {
-      background: var(--mint); color: var(--void-deep);
-      border-color: var(--mint);
-      box-shadow: 0 0 18px rgba(9, 216, 199, 0.28);
+    .side-btn-left { display: flex; align-items: center; gap: 10px; }
+    .side-num { font-family: var(--mono); font-size: 11px; color: var(--text-dim); font-weight: 700; }
+    .side-text { font-size: 13.5px; font-weight: 700; }
+    .side-arrow { font-family: var(--mono); font-size: 11px; opacity: 0; transform: translateX(-4px); transition: 0.16s; color: var(--mint); }
+    .side-btn:hover { background: rgba(13, 26, 47, 0.8); border-color: var(--slate); color: #fff; }
+    .side-btn:hover .side-arrow { opacity: 1; transform: translateX(0); }
+    .side-btn.active {
+      background: linear-gradient(90deg, rgba(9, 216, 199, 0.16) 0%, rgba(13, 26, 47, 0.85) 100%);
+      border-color: var(--mint-line); border-left: 3px solid var(--mint); color: #fff;
     }
-    .nav-btn.active .idx { color: var(--navy); font-weight: 800; }
+    .side-btn.active .side-num { color: var(--mint); }
+    .side-btn.active .side-arrow { opacity: 1; transform: translateX(0); }
 
-    .nav-counter {
-      font-family: var(--mono); font-size: 12px; color: var(--text-dim);
-      letter-spacing: 0.12em;
+    /* 사이드바 하단 진단 장치 */
+    .side-foot {
+      margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--slate);
+      font-family: var(--mono); font-size: 10px; color: var(--text-dim);
     }
-    .nav-counter strong { color: var(--mint); font-size: 16px; }
+    .side-stat-row {
+      display: flex; justify-content: space-between; margin-bottom: 6px;
+    }
+    .side-stat-row strong { color: var(--mint); }
+    .side-stat-row strong.red { color: #ff6c80; }
+    .mini-barcode {
+      height: 16px; margin: 10px 0 6px; opacity: 0.65;
+      background: repeating-linear-gradient(
+        90deg, var(--mint) 0 2px, transparent 2px 5px, var(--mint) 5px 6px, transparent 6px 9px,
+        var(--mint) 9px 12px, transparent 12px 16px
+      );
+    }
+    .return-gate-btn {
+      width: 100%; margin-top: 10px; padding: 8px;
+      background: rgba(13, 26, 47, 0.8); border: 1px solid var(--slate);
+      color: var(--text-sub); font-family: var(--mono); font-size: 10.5px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .return-gate-btn:hover { border-color: var(--mint); color: var(--mint); }
 
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; animation: paneReveal 0.24s ease; }
-    @keyframes paneReveal {
-      from { opacity: 0; transform: translateY(6px); }
+    /* 모바일 상단 바 (900px 이하) */
+    .mobile-bar {
+      display: none; position: sticky; top: 0; z-index: 65;
+      background: rgba(6, 12, 22, 0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate);
+      padding: 11px 16px; align-items: center; justify-content: space-between;
+    }
+    .mobile-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .mobile-brand img { width: 26px; height: 26px; }
+    .mobile-brand span { font-family: var(--display); font-weight: 800; letter-spacing: 0.14em; font-size: 17px; }
+    .mobile-menu-btn {
+      background: var(--mint-soft); border: 1px solid var(--mint-line); color: var(--mint);
+      font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 6px 12px; cursor: pointer;
+    }
+    .drawer-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(3, 7, 14, 0.78); z-index: 68;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    /* 우측 메인 워크스페이스 */
+    .workspace {
+      display: flex; flex-direction: column; min-width: 0;
+    }
+    .ws-ticker {
+      overflow: hidden; border-bottom: 1px solid var(--slate);
+      background: rgba(13, 26, 47, 0.65); padding: 7px 0;
+    }
+    .ticker-track {
+      display: flex; gap: 40px; width: max-content;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--text-sub);
+      animation: tickerSlide 30s linear infinite;
+    }
+    .ticker-item::before { content: "▪"; color: var(--mint); margin-right: 9px; }
+    .ticker-item.alert { color: #ff8294; }
+    .ticker-item.alert::before { color: var(--crimson); }
+    @keyframes tickerSlide { to { transform: translateX(-50%); } }
+
+    .page-stage {
+      flex: 1; max-width: 1020px; width: 100%; margin: 0 auto;
+      padding: 36px 32px 72px;
+    }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: viewIn 0.28s ease; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* =========================================================================
-       공통 섹션 헤더 (스위스 에디토리얼 스타일)
-       ========================================================================= */
+    /* 페이지 상단 헤더 (스위스 + 사이버 데이터 시트) */
+    .page-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding-bottom: 18px; margin-bottom: 26px;
+      border-bottom: 1px solid var(--slate); position: relative;
+    }
+    .page-head::after {
+      content: ""; position: absolute; bottom: -1px; left: 0; width: 110px; height: 2px;
+      background: var(--mint);
+    }
+    .page-eyebrow {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+      color: var(--mint); font-weight: 700; margin-bottom: 6px;
+    }
+    .page-title {
+      margin: 0; font-family: var(--display); font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800; letter-spacing: 0.04em; color: #fff; line-height: 1.15;
+    }
+    .page-index-badge {
+      font-family: var(--display); font-size: 38px; font-weight: 800; line-height: 1;
+      color: rgba(9, 216, 199, 0.22); letter-spacing: -0.02em;
+    }
+
+    /* 섹션 구분선 */
     .sec-head {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-      margin: 32px 0 15px; padding-bottom: 8px;
-      border-bottom: 1px solid var(--slate);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      margin: 34px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--slate);
     }
-    .sec-head:first-child { margin-top: 0; }
     .sec-title {
-      margin: 0; font-size: 18px; font-weight: 800; color: #fff;
-      display: flex; align-items: center; gap: 10px;
+      margin: 0; font-size: 17px; font-weight: 800; color: #fff;
+      display: flex; align-items: center; gap: 9px;
     }
-    .sec-title::before {
-      content: "/"; font-family: var(--mono); color: var(--mint); font-weight: 800;
-    }
-    .sec-tag {
-      font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; color: var(--mint);
-    }
+    .sec-title::before { content: "/"; font-family: var(--mono); color: var(--mint); }
+    .sec-tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--mint); }
 
     /* =========================================================================
-       탭 1: 개요 · 세계관 & 시설 구조
+       PAGE 01: 개요 + 인터랙티브 시설 단면도 (B1~B7)
        ========================================================================= */
-    .overview-lead {
-      padding: 20px 22px; margin-bottom: 24px;
-      background: rgba(13, 26, 47, 0.84);
+    .lead-box {
+      padding: 22px 24px; margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(13, 26, 47, 0.92) 0%, rgba(13, 26, 47, 0.72) 68%, rgba(65, 30, 58, 0.34) 100%);
       border: 1px solid var(--slate); border-left: 3px solid var(--mint);
-      font-size: 14.2px; color: #d8ebed;
+      font-size: 14.5px; color: #dceef0;
     }
-    .overview-lead p { margin: 0 0 11px; }
-    .overview-lead p:last-child { margin-bottom: 0; }
+    .lead-box p { margin: 0 0 12px; }
+    .lead-box p:last-child { margin-bottom: 0; }
 
-    .facility-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px;
+    .pillar-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
     }
-    .facility-card {
-      background: rgba(13, 26, 47, 0.78); border: 1px solid var(--slate);
-      padding: 16px; position: relative;
-      transition: border-color 0.16s ease;
-    }
-    .facility-card:hover { border-color: var(--mint-line); }
-    .fac-top {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--slate);
-      font-family: var(--mono);
-    }
-    .fac-floor { font-size: 18px; font-weight: 800; color: var(--mint); letter-spacing: 0.04em; }
-    .fac-code {
-      font-size: 10px; padding: 2px 6px; border: 1px solid var(--slate);
-      color: var(--text-sub); background: var(--void);
-    }
-    .fac-name { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; color: #fff; }
-    .fac-desc { margin: 0; font-size: 12.8px; color: var(--text-sub); line-height: 1.62; }
-
-    .term-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px;
-    }
-    .term-card {
+    .pillar-card {
       background: rgba(13, 26, 47, 0.82); border: 1px solid var(--slate);
-      padding: 18px; position: relative;
-      transition: border-color 0.16s ease, transform 0.16s ease;
+      padding: 18px; transition: border-color 0.16s, transform 0.16s;
     }
-    .term-card:hover { border-color: var(--mint-line); transform: translateY(-2px); }
-    .term-code {
-      font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em;
-      color: var(--mint); margin-bottom: 6px; display: flex; justify-content: space-between;
+    .pillar-card:hover { border-color: var(--mint-line); transform: translateY(-2px); }
+    .pillar-code { font-family: var(--mono); font-size: 10px; color: var(--mint); letter-spacing: 0.14em; margin-bottom: 6px; }
+    .pillar-title { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #fff; }
+    .pillar-desc { margin: 0; font-size: 13px; color: var(--text-sub); line-height: 1.65; }
+
+    /* 인터랙티브 지하 단면 스캐너 */
+    .facility-explorer {
+      display: grid; grid-template-columns: 280px 1fr; gap: 16px;
+      align-items: stretch;
     }
-    .term-name { margin: 0 0 3px; font-size: 16px; font-weight: 800; color: #fff; }
-    .term-sub {
-      font-family: var(--mono); font-size: 11px; color: #7cd8cf;
-      margin-bottom: 11px; opacity: 0.85;
+    .floor-stack {
+      display: flex; flex-direction: column; gap: 6px;
     }
-    .term-desc { margin: 0; font-size: 13.3px; color: var(--text-sub); line-height: 1.68; }
-    .term-desc p { margin: 0 0 8px; }
-    .term-desc p:last-child { margin-bottom: 0; }
+    .floor-btn {
+      display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 10px;
+      padding: 11px 13px; text-align: left;
+      background: rgba(13, 26, 47, 0.78); border: 1px solid var(--slate);
+      color: var(--text-sub); cursor: pointer; transition: 0.15s;
+    }
+    .floor-btn:hover { border-color: var(--mint-line); color: #fff; }
+    .floor-btn.active {
+      background: var(--mint-soft); border-color: var(--mint); color: #fff;
+      box-shadow: inset 3px 0 0 var(--mint);
+    }
+    .floor-btn.locked-floor { border-color: rgba(189, 9, 39, 0.45); }
+    .floor-btn.locked-floor.active {
+      background: var(--crimson-soft); border-color: var(--crimson);
+      box-shadow: inset 3px 0 0 var(--crimson);
+    }
+    .fl-id { font-family: var(--display); font-size: 16px; font-weight: 800; color: var(--mint); }
+    .locked-floor .fl-id { color: #ff6e82; }
+    .fl-zone { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; }
+    .fl-depth { font-family: var(--mono); font-size: 10px; color: var(--text-dim); }
+
+    .floor-detail-panel {
+      background: linear-gradient(155deg, rgba(13, 26, 47, 0.94) 0%, rgba(6, 12, 22, 0.96) 72%, rgba(65, 30, 58, 0.32) 100%);
+      border: 1px solid var(--slate); padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .floor-detail-panel::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--mint), transparent);
+    }
+    .floor-detail-panel.is-locked::before {
+      background: linear-gradient(90deg, var(--crimson), transparent);
+    }
+    .fd-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px dashed var(--slate);
+    }
+    .fd-big-floor { font-family: var(--display); font-size: 42px; font-weight: 800; line-height: 1; color: var(--mint); }
+    .is-locked .fd-big-floor { color: var(--crimson); }
+    .fd-meta-right { text-align: right; font-family: var(--mono); font-size: 11px; color: var(--text-sub); }
+    .fd-cl-pill {
+      display: inline-block; padding: 3px 8px; margin-bottom: 5px;
+      border: 1px solid var(--mint-line); background: var(--mint-soft); color: var(--mint);
+      font-weight: 700; font-size: 10px;
+    }
+    .is-locked .fd-cl-pill { border-color: var(--crimson); background: var(--maroon); color: #ff8e9e; }
+    .fd-name { margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #fff; }
+    .fd-summary { margin: 0 0 18px; font-size: 13.8px; color: #d6eaec; }
+    .fd-list { margin: 0; padding-left: 18px; font-size: 13.3px; color: var(--text-sub); }
+    .fd-list li { margin-bottom: 8px; }
+    .fd-locked-alert {
+      margin-top: 10px; padding: 18px; border: 1px dashed var(--crimson);
+      background: rgba(80, 10, 31, 0.36); font-family: var(--mono); font-size: 12px; color: #ff8b9c;
+    }
 
     /* =========================================================================
-       탭 2: 개체 아카이브 (스위스 데이터 시트 + 감시 피드)
+       PAGE 02: 존재 분류 & 조율 프로토콜
        ========================================================================= */
-    .archive-controls {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 18px;
+    .tax-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
     }
-    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .filter-btn {
+    .tax-card {
+      background: rgba(13, 26, 47, 0.84); border: 1px solid var(--slate);
+      padding: 20px; position: relative; transition: 0.16s;
+    }
+    .tax-card:hover { border-color: var(--mint-line); transform: translateY(-2px); }
+    .tax-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-family: var(--mono); font-size: 10.5px;
+    }
+    .tax-code { color: var(--mint); font-weight: 700; letter-spacing: 0.12em; }
+    .tax-tag {
+      padding: 2px 8px; background: var(--void); border: 1px solid var(--slate); color: var(--text-sub);
+    }
+    .tax-name { margin: 0 0 3px; font-size: 17px; font-weight: 800; color: #fff; }
+    .tax-sub { font-family: var(--mono); font-size: 11px; color: #7cdbd2; margin-bottom: 11px; }
+    .tax-desc { font-size: 13.3px; color: var(--text-sub); }
+    .tax-desc p { margin: 0 0 8px; }
+    .tax-desc p:last-child { margin-bottom: 0; }
+
+    /* 조율 3단계 스텝 카드 */
+    .stage-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .stage-card {
+      background: linear-gradient(170deg, rgba(13, 26, 47, 0.92) 0%, rgba(6, 12, 22, 0.96) 100%);
+      border: 1px solid var(--slate); border-top: 2px solid var(--mint); padding: 18px;
+    }
+    .stage-card:nth-child(2) { border-top-color: #7c89c9; }
+    .stage-card:nth-child(3) { border-top-color: var(--crimson); }
+    .st-code { font-family: var(--display); font-size: 12px; font-weight: 800; color: var(--mint); letter-spacing: 0.14em; }
+    .stage-card:nth-child(3) .st-code { color: #ff6e82; }
+    .st-name { margin: 4px 0 4px; font-size: 16px; font-weight: 800; color: #fff; }
+    .st-method { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-bottom: 10px; }
+    .st-desc { margin: 0; font-size: 13px; color: var(--text-sub); }
+
+    /* =========================================================================
+       PAGE 03: 개체 아카이브 (전체 메뉴 + 미공개 빈 상태 연출)
+       ========================================================================= */
+    .archive-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-btn {
       background: rgba(13, 26, 47, 0.85); border: 1px solid var(--slate); color: var(--text-sub);
       font-family: var(--mono); font-size: 11.5px; padding: 7px 12px; cursor: pointer;
-      transition: 0.15s;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
     }
-    .filter-btn:hover { border-color: var(--mint-line); color: #fff; }
-    .filter-btn.active { background: var(--mint); color: var(--void-deep); border-color: var(--mint); font-weight: 800; }
+    .cat-count {
+      font-size: 10px; padding: 1px 5px; background: var(--void); color: var(--text-dim);
+    }
+    .cat-btn:hover { border-color: var(--mint-line); color: #fff; }
+    .cat-btn.active { background: var(--mint); border-color: var(--mint); color: var(--void-deep); font-weight: 800; }
+    .cat-btn.active .cat-count { background: var(--navy); color: var(--mint); }
 
-    .search-input {
-      background: rgba(6, 13, 24, 0.9); border: 1px solid var(--slate); color: #fff;
-      font-family: var(--mono); font-size: 12.5px; padding: 8px 13px; min-width: 240px; outline: none;
+    .search-box {
+      background: rgba(6, 12, 22, 0.92); border: 1px solid var(--slate); color: #fff;
+      font-family: var(--mono); font-size: 12px; padding: 8px 13px; min-width: 230px; outline: none;
     }
-    .search-input:focus { border-color: var(--mint); box-shadow: 0 0 0 2px rgba(9, 216, 199, 0.14); }
+    .search-box:focus { border-color: var(--mint); }
 
-    .entity-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
-    }
+    .entity-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .entity-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(13, 26, 47, 0.94) 0%, rgba(10, 19, 34, 0.96) 72%, rgba(65, 30, 58, 0.34) 100%);
-      border: 1px solid var(--slate);
-      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(160deg, rgba(13, 26, 47, 0.95) 0%, rgba(9, 17, 30, 0.96) 72%, rgba(65, 30, 58, 0.34) 100%);
+      border: 1px solid var(--slate); cursor: pointer; overflow: hidden;
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-      overflow: hidden;
     }
     .entity-card.has-image { grid-column: span 2; }
     .entity-card:hover {
       transform: translateY(-2px); border-color: var(--mint);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(9, 216, 199, 0.2);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.55);
     }
-    .entity-card-inner {
-      display: grid; grid-template-columns: 1fr; height: 100%;
-    }
-    .entity-card.has-image .entity-card-inner {
-      grid-template-columns: 270px 1fr;
-    }
+    .ec-inner { display: grid; grid-template-columns: 1fr; height: 100%; }
+    .entity-card.has-image .ec-inner { grid-template-columns: 270px 1fr; }
 
-    /* LM-E-003 감시 피드 프리뷰 */
-    .entity-thumb-wrap {
-      position: relative; background: #03070e;
-      border-right: 1px solid var(--slate); overflow: hidden; min-height: 240px;
+    .ec-feed {
+      position: relative; background: #02060c; border-right: 1px solid var(--slate);
+      min-height: 250px; overflow: hidden;
     }
-    .entity-thumb-wrap img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
-      display: block; filter: contrast(1.06) saturate(0.95);
-      transition: transform 0.4s ease;
+    .ec-feed img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 16%; display: block;
+      transition: transform 0.45s ease;
     }
-    .entity-card:hover .entity-thumb-wrap img { transform: scale(1.04); }
-    .feed-overlay {
+    .entity-card:hover .ec-feed img { transform: scale(1.04); }
+    .feed-grad {
       position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(6, 13, 24, 0.72) 0%, transparent 28%, transparent 70%, rgba(6, 13, 24, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(3,7,14,0.75) 0%, transparent 28%, transparent 72%, rgba(3,7,14,0.9) 100%);
     }
     .feed-scan {
       position: absolute; left: 0; right: 0; height: 2px;
-      background: rgba(9, 216, 199, 0.65);
-      box-shadow: 0 0 12px var(--mint);
-      animation: scanSweep 3.8s linear infinite;
+      background: var(--mint); box-shadow: 0 0 12px var(--mint); opacity: 0.7;
+      animation: scanDown 3.6s linear infinite;
     }
-    @keyframes scanSweep {
-      0% { top: -5%; opacity: 0; }
-      10% { opacity: 0.9; }
-      90% { opacity: 0.9; }
-      100% { top: 105%; opacity: 0; }
+    @keyframes scanDown {
+      0% { top: -5%; opacity: 0; } 12% { opacity: 0.8; } 88% { opacity: 0.8; } 100% { top: 105%; opacity: 0; }
     }
-    .feed-tag-top {
+    .feed-hud-top {
       position: absolute; top: 10px; left: 10px; right: 10px;
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--mono); font-size: 9.5px; color: var(--mint); letter-spacing: 0.1em;
+      display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; color: var(--mint);
     }
-    .feed-rec {
-      background: var(--crimson); color: #fff; padding: 1px 6px; font-weight: 800;
-      animation: blink 1.3s infinite;
-    }
-    .feed-tag-bot {
+    .rec-pill { background: var(--crimson); color: #fff; padding: 1px 6px; font-weight: 800; animation: blink 1.3s infinite; }
+    .feed-hud-bot {
       position: absolute; bottom: 10px; left: 10px; right: 10px;
-      font-family: var(--mono); font-size: 9.5px; color: rgba(231, 243, 244, 0.78);
+      font-family: var(--mono); font-size: 9.5px; color: rgba(232, 244, 245, 0.78);
     }
 
-    .entity-content {
-      padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;
+    .ec-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ec-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(23, 54, 79, 0.85);
     }
-    .entity-head {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-      margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(23, 54, 79, 0.85);
-    }
-    .entity-num-wrap { display: flex; align-items: baseline; gap: 10px; }
-    .entity-big-num {
-      font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1;
-      color: var(--mint); letter-spacing: -0.02em;
-    }
-    .entity-code { font-family: var(--mono); font-size: 13px; font-weight: 800; color: #fff; }
-
+    .ec-num { font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1; color: var(--mint); }
+    .ec-code { font-family: var(--mono); font-size: 13px; font-weight: 800; color: #fff; margin-left: 8px; }
     .risk-badge {
       font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: 0.1em;
-      padding: 3px 8px; border: 1px solid transparent; white-space: nowrap;
+      padding: 3px 8px; border: 1px solid transparent;
     }
     .risk-CRITICAL { color: #ff8c9b; background: var(--maroon); border-color: var(--crimson); }
-    .risk-TERMINATED { color: #d5b4cf; background: var(--plum-soft); border-color: #773d6c; }
-    .risk-RESTRICTED { color: var(--mint); background: var(--mint-dim); border-color: var(--mint-line); }
+    .risk-RESTRICTED { color: var(--mint); background: var(--mint-soft); border-color: var(--mint-line); }
+    .risk-ARCHIVED { color: #d6b2d0; background: var(--plum-soft); border-color: #7c4271; }
 
-    .entity-title { margin: 0 0 4px; font-size: 17px; font-weight: 800; color: #fff; }
-    .entity-meta { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-bottom: 10px; }
-    .entity-summary { margin: 0 0 14px; font-size: 13.2px; color: var(--text-sub); line-height: 1.64; }
-
-    .entity-foot {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding-top: 10px; border-top: 1px dashed var(--slate);
+    .ec-title { margin: 0 0 4px; font-size: 17.5px; font-weight: 800; color: #fff; }
+    .ec-meta { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-bottom: 10px; }
+    .ec-summary { margin: 0 0 14px; font-size: 13.3px; color: var(--text-sub); line-height: 1.65; }
+    .ec-foot {
+      display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px dashed var(--slate);
       font-family: var(--mono); font-size: 11px; color: var(--text-dim);
     }
-    .entity-open { color: var(--mint); font-weight: 700; letter-spacing: 0.06em; }
+    .ec-open { color: var(--mint); font-weight: 700; }
+
+    /* 비어있는 카테고리(LM-P, LM-B, LM-S) 비밀 연출 패널 */
+    .empty-vault {
+      grid-column: 1 / -1;
+      border: 1px dashed var(--crimson-line);
+      background: linear-gradient(135deg, rgba(80, 10, 31, 0.28) 0%, rgba(6, 12, 22, 0.94) 68%);
+      padding: 44px 24px; text-align: center;
+    }
+    .empty-vault-code {
+      font-family: var(--display); font-size: 20px; font-weight: 800;
+      color: #ff778b; letter-spacing: 0.12em; margin-bottom: 10px;
+    }
+    .empty-vault-msg {
+      max-width: 480px; margin: 0 auto 14px; font-size: 13.5px; color: var(--text-sub);
+    }
+    .empty-vault-sub { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.14em; }
 
     /* =========================================================================
-       탭 3: 기밀 등급 (수동 복호화 + 1/0등급 완전 시크릿 차단)
+       PAGE 04: 기밀 등급 (수동 복호화 + 1/0등급 완전 시크릿 차단)
        ========================================================================= */
-    .clearance-list { display: flex; flex-direction: column; gap: 14px; }
-    .clearance-card {
+    .cl-list { display: flex; flex-direction: column; gap: 14px; }
+    .cl-card {
       background: rgba(13, 26, 47, 0.88); border: 1px solid var(--slate);
-      border-left: 3px solid var(--mint); padding: 18px 20px; position: relative;
+      border-left: 3px solid var(--mint); padding: 20px 22px;
     }
-    .clearance-card.tier-manual {
+    .cl-card.manual {
       border-left-color: var(--crimson);
       background: linear-gradient(135deg, rgba(13, 26, 47, 0.94) 0%, rgba(65, 30, 58, 0.34) 100%);
     }
-    .clearance-card.tier-secret {
-      border-color: rgba(189, 9, 39, 0.45);
-      border-left: 3px solid var(--crimson);
-      background: linear-gradient(135deg, rgba(80, 10, 31, 0.42) 0%, rgba(6, 13, 24, 0.96) 72%);
+    .cl-card.secret {
+      border-color: rgba(189, 9, 39, 0.45); border-left: 3px solid var(--crimson);
+      background: linear-gradient(135deg, rgba(80, 10, 31, 0.42) 0%, rgba(6, 12, 22, 0.96) 72%);
     }
-
-    .cl-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 10px;
+    .cl-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;
     }
-    .cl-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .cl-lvl {
-      font-family: var(--mono); font-size: 11.5px; font-weight: 800;
-      padding: 2px 8px; background: var(--slate); color: var(--mint);
+      font-family: var(--display); font-size: 12px; font-weight: 800; letter-spacing: 0.1em;
+      padding: 2px 9px; background: var(--slate); color: var(--mint); margin-right: 8px;
     }
-    .tier-manual .cl-lvl, .tier-secret .cl-lvl { background: var(--maroon); color: #ff8e9e; }
-    .cl-code { font-family: var(--mono); font-size: 11px; color: var(--text-sub); letter-spacing: 0.1em; }
+    .manual .cl-lvl, .secret .cl-lvl { background: var(--maroon); color: #ff8e9e; }
+    .cl-code { font-family: var(--mono); font-size: 11px; color: var(--text-sub); }
     .cl-target { font-family: var(--mono); font-size: 11px; color: var(--text-dim); }
-    .cl-title { margin: 0 0 11px; font-size: 16.5px; font-weight: 800; color: #fff; }
-    .tier-secret .cl-title { font-family: var(--mono); color: #ff6e82; letter-spacing: 0.04em; }
-
-    .cl-body { font-size: 13.8px; color: #d8ebed; }
+    .cl-title { margin: 0 0 12px; font-size: 17px; font-weight: 800; color: #fff; }
+    .secret .cl-title { font-family: var(--mono); color: #ff6e82; }
+    .cl-body { font-size: 14px; color: #daedef; }
     .cl-body p { margin: 0 0 10px; }
     .cl-body p:last-child { margin-bottom: 0; }
 
-    /* 레트로 OS 스타일 봉인 창 (레퍼런스 3 영감) */
-    .os-seal-box {
-      border: 1px solid var(--crimson-line); background: rgba(6, 13, 24, 0.88);
-    }
-    .os-seal-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 5px 10px; background: var(--crimson); color: #fff;
+    /* 레트로 OS 경고 봉인창 */
+    .seal-win { border: 1px solid var(--crimson-line); background: rgba(4, 8, 16, 0.9); }
+    .seal-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 11px; background: var(--crimson); color: #fff;
       font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: 0.12em;
     }
-    .os-seal-body {
-      padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 12px;
+    .seal-inner {
+      padding: 15px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .os-seal-msg { font-family: var(--mono); font-size: 12px; color: #ff94a3; }
-    .unlock-btn {
+    .seal-msg { font-family: var(--mono); font-size: 12px; color: #ff98a7; }
+    .decrypt-btn {
       background: transparent; border: 1px solid var(--mint); color: var(--mint);
-      font-family: var(--mono); font-size: 11.5px; font-weight: 800;
-      padding: 7px 14px; cursor: pointer; letter-spacing: 0.06em;
-      transition: all 0.16s ease;
-    }
-    .unlock-btn:hover { background: var(--mint); color: var(--void-deep); }
-
-    /* 1·0등급 영구 차단 박스 */
-    .hardlock-box {
-      border: 1px dashed var(--crimson);
-      background: rgba(80, 10, 31, 0.34);
-      padding: 15px 16px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .hardlock-info { font-family: var(--mono); font-size: 11.5px; color: #e29ca8; }
-    .hardlock-code { display: block; font-size: 10.5px; color: var(--crimson); font-weight: 800; margin-bottom: 3px; }
-    .deny-btn {
-      background: var(--maroon); border: 1px solid var(--crimson); color: #ff9aa8;
-      font-family: var(--mono); font-size: 11px; font-weight: 800;
-      padding: 7px 13px; cursor: pointer; letter-spacing: 0.08em;
-      transition: 0.15s;
-    }
-    .deny-btn:hover { background: var(--crimson); color: #fff; }
-    .deny-feedback {
-      width: 100%; font-family: var(--mono); font-size: 11px; color: #ff5b73;
-      display: none; padding-top: 8px; border-top: 1px dashed rgba(189, 9, 39, 0.45);
-    }
-    .deny-feedback.show { display: block; }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-    .shake-hit { animation: shake 0.32s ease; }
-
-    /* =========================================================================
-       탭 4: 연동 시나리오
-       ========================================================================= */
-    .scenario-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
-    }
-    .scenario-card {
-      background: linear-gradient(155deg, rgba(13, 26, 47, 0.94) 0%, rgba(10, 18, 32, 0.96) 65%, rgba(65, 30, 58, 0.36) 100%);
-      border: 1px solid var(--mint-line); padding: 22px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      position: relative;
-    }
-    .scenario-card.standby {
-      border: 1px dashed var(--slate); background: rgba(6, 13, 24, 0.65); opacity: 0.72;
-    }
-    .sc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .sc-code { font-family: var(--mono); font-size: 12px; color: var(--mint); font-weight: 800; }
-    .sc-status {
-      font-family: var(--mono); font-size: 10px; padding: 2px 8px; font-weight: 800;
-      border: 1px solid var(--mint-line); color: var(--mint); background: var(--mint-dim);
-    }
-    .sc-status.STANDBY { border-color: var(--slate); color: var(--text-dim); background: transparent; }
-    .sc-tag { font-family: var(--mono); font-size: 11px; color: #ff8a9b; margin-bottom: 8px; }
-    .sc-title { margin: 0 0 10px; font-size: 18px; font-weight: 800; color: #fff; }
-    .sc-desc { margin: 0 0 18px; font-size: 13.5px; color: var(--text-sub); line-height: 1.68; }
-    .sc-link {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 11px 14px; font-family: var(--mono); font-size: 12px; font-weight: 800;
-      background: var(--mint); color: var(--void-deep); border: 1px solid var(--mint);
+      font-family: var(--mono); font-size: 11.5px; font-weight: 800; padding: 8px 15px; cursor: pointer;
       transition: 0.16s;
     }
-    .sc-link:hover { background: #fff; border-color: #fff; }
-    .sc-link.pending {
-      background: rgba(13, 26, 47, 0.9); color: var(--text-sub); border-color: var(--slate);
-      pointer-events: none;
+    .decrypt-btn:hover { background: var(--mint); color: var(--void-deep); }
+    .decrypt-prog { height: 3px; width: 0%; background: var(--mint); transition: width 0.55s linear; }
+
+    /* 영구 차단 박스 */
+    .hardlock-box {
+      border: 1px dashed var(--crimson); background: rgba(80, 10, 31, 0.34);
+      padding: 15px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .hl-code { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--crimson); font-weight: 800; margin-bottom: 3px; }
+    .hl-hint { font-family: var(--mono); font-size: 11.5px; color: #e2a2ac; }
+    .deny-btn {
+      background: var(--maroon); border: 1px solid var(--crimson); color: #ff9aa8;
+      font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 7px 14px; cursor: pointer;
+    }
+    .deny-btn:hover { background: var(--crimson); color: #fff; }
+    .deny-msg {
+      width: 100%; display: none; padding-top: 9px; border-top: 1px dashed rgba(189, 9, 39, 0.45);
+      font-family: var(--mono); font-size: 11px; color: #ff5e76;
+    }
+    .deny-msg.show { display: block; }
+    .shake { animation: shakeAnim 0.32s ease; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); } 75% { transform: translateX(-4px); }
     }
 
     /* =========================================================================
-       검열 바 & 강조 텍스트
+       PAGE 05: 연동 시나리오 & 커스텀 페이지
        ========================================================================= */
+    .sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .sc-card {
+      background: linear-gradient(155deg, rgba(13, 26, 47, 0.95) 0%, rgba(9, 17, 30, 0.96) 65%, rgba(65, 30, 58, 0.36) 100%);
+      border: 1px solid var(--mint-line); padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .sc-card.standby { border: 1px dashed var(--slate); background: rgba(6, 12, 22, 0.65); opacity: 0.7; }
+    .sc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-family: var(--mono); font-size: 11px; }
+    .sc-code { color: var(--mint); font-weight: 800; }
+    .sc-pill { padding: 2px 8px; border: 1px solid var(--mint-line); color: var(--mint); background: var(--mint-soft); font-size: 10px; }
+    .sc-pill.off { border-color: var(--slate); color: var(--text-dim); background: transparent; }
+    .sc-tag { font-family: var(--mono); font-size: 11px; color: #ff8c9b; margin-bottom: 8px; }
+    .sc-title { margin: 0 0 10px; font-size: 18px; font-weight: 800; color: #fff; }
+    .sc-desc { margin: 0 0 18px; font-size: 13.5px; color: var(--text-sub); }
+    .sc-btn {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 14px; font-family: var(--mono); font-size: 12px; font-weight: 800;
+      background: var(--mint); color: var(--void-deep); transition: 0.16s;
+    }
+    .sc-btn:hover { background: #fff; }
+    .sc-btn.pending { background: rgba(13, 26, 47, 0.9); border: 1px solid var(--slate); color: var(--text-dim); pointer-events: none; }
+
+    /* 검열 바 ([[...]]) & 강조 */
     .redacted {
       display: inline; background: #02050a; color: transparent;
       padding: 1px 6px; border: 1px solid rgba(9, 216, 199, 0.25);
@@ -734,273 +744,185 @@
     }
     .redacted:hover { border-color: var(--crimson); background: var(--maroon); }
     .redacted.revealed {
-      background: rgba(189, 9, 39, 0.2); color: #ffd4db;
+      background: rgba(189, 9, 39, 0.2); color: #ffd4dc;
       border-color: var(--crimson-line); user-select: text;
     }
     .struck { color: var(--text-dim); text-decoration: line-through; }
 
-    /* =========================================================================
-       개체 상세 보고서 모달
-       ========================================================================= */
-    .modal-backdrop {
+    /* 개체 상세 보고서 모달 */
+    .modal-bg {
       position: fixed; inset: 0; z-index: 120;
-      background: rgba(4, 8, 16, 0.88); backdrop-filter: blur(8px);
+      background: rgba(3, 7, 14, 0.88); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 18px;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-bg.open { display: flex; }
     .modal-sheet {
       width: 100%; max-width: 820px; max-height: 90vh; overflow-y: auto;
-      background: var(--navy); border: 1px solid var(--mint-line);
-      border-top: 3px solid var(--mint);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 36px rgba(9, 216, 199, 0.1);
+      background: var(--navy); border: 1px solid var(--mint-line); border-top: 3px solid var(--mint);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
     }
     .modal-head {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(6, 13, 24, 0.96);
+      position: sticky; top: 0; z-index: 10; background: rgba(6, 12, 22, 0.96);
       padding: 14px 20px; border-bottom: 1px solid var(--slate);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .modal-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .modal-head-logo { width: 22px; height: 22px; object-fit: contain; }
     .modal-close {
       background: transparent; border: 1px solid var(--crimson-line); color: #ff8e9e;
-      font-family: var(--mono); font-size: 11.5px; font-weight: 700;
-      padding: 6px 12px; cursor: pointer;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 700; padding: 6px 12px; cursor: pointer;
     }
     .modal-close:hover { background: var(--crimson); color: #fff; }
     .modal-body { padding: 22px; }
-
     .modal-visual {
-      display: grid; grid-template-columns: 240px 1fr; gap: 18px;
-      margin-bottom: 22px; padding: 14px;
-      background: rgba(6, 13, 24, 0.82); border: 1px solid var(--slate);
+      display: grid; grid-template-columns: 230px 1fr; gap: 18px;
+      margin-bottom: 22px; padding: 14px; background: rgba(6, 12, 22, 0.82); border: 1px solid var(--slate);
     }
-    .modal-visual-frame {
-      position: relative; overflow: hidden; border: 1px solid var(--mint-line);
-      background: #02050a; aspect-ratio: 3 / 4;
+    .mv-frame {
+      position: relative; overflow: hidden; border: 1px solid var(--mint-line); aspect-ratio: 3 / 4; background: #02050a;
     }
-    .modal-visual-frame img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block;
+    .mv-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+    .mv-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-content: start; }
+    .mv-cell { padding: 10px 12px; background: rgba(13, 26, 47, 0.88); border: 1px solid var(--slate); }
+    .meta-k { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--mint); margin-bottom: 3px; letter-spacing: 0.12em; }
+    .meta-v { font-size: 13px; font-weight: 700; color: #fff; }
+    .meta-grid-4 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+      padding: 14px; background: rgba(6, 12, 22, 0.78); border: 1px solid var(--slate); margin-bottom: 22px;
     }
-    .modal-spec-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-content: start;
-    }
-    .modal-spec-cell {
-      padding: 10px 12px; background: rgba(13, 26, 47, 0.85); border: 1px solid var(--slate);
-    }
-    .meta-label { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--mint); margin-bottom: 4px; letter-spacing: 0.12em; }
-    .meta-val { font-size: 13px; font-weight: 700; color: #fff; }
-
-    .dossier-meta-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px;
-      padding: 14px; background: rgba(6, 13, 24, 0.78); border: 1px solid var(--slate);
-      margin-bottom: 22px;
-    }
-    .dossier-block { margin-bottom: 22px; }
-    .dossier-block h4 {
+    .dossier-sec { margin-bottom: 22px; }
+    .dossier-sec h4 {
       margin: 0 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
       color: var(--mint); border-bottom: 1px solid var(--slate); padding-bottom: 6px;
     }
-    .dossier-text { font-size: 14px; color: #dbecee; }
-    .dossier-text p { margin: 0 0 11px; }
-    .dossier-text p:last-child { margin-bottom: 0; }
+    .dossier-txt { font-size: 14px; color: #dbecee; }
+    .dossier-txt p { margin: 0 0 10px; }
+    .dossier-txt p:last-child { margin-bottom: 0; }
     .addendum-box {
-      padding: 15px 18px;
-      background: linear-gradient(135deg, rgba(80, 10, 31, 0.45) 0%, rgba(65, 30, 58, 0.36) 100%);
-      border: 1px solid var(--crimson-line);
+      padding: 15px 18px; border: 1px solid var(--crimson-line);
+      background: linear-gradient(135deg, rgba(80, 10, 31, 0.42) 0%, rgba(65, 30, 58, 0.34) 100%);
     }
 
-    /* =========================================================================
-       푸터 & 힌트 바
-       ========================================================================= */
-    .hint-bar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      padding: 9px 14px; margin-bottom: 20px;
-      background: rgba(13, 26, 47, 0.72); border: 1px solid var(--slate);
-      font-family: var(--mono); font-size: 11px; color: var(--text-sub);
-    }
-    .hint-bar strong { color: var(--mint); }
-
-    .site-footer {
-      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--slate);
-      font-size: 12px; color: var(--text-dim); display: flex; flex-direction: column; gap: 8px;
-    }
-    .footer-bottom {
+    .ws-footer {
+      border-top: 1px solid var(--slate); padding: 18px 32px;
+      font-size: 11.5px; color: var(--text-dim);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      font-family: var(--mono); font-size: 10.5px; color: var(--text-dim);
     }
 
-    /* 반응형 */
-    @media (max-width: 860px) {
-      .hero-frame { grid-template-columns: 1fr; }
-      .hero-main { border-right: 0; border-bottom: 1px solid var(--slate); }
-      .facility-grid { grid-template-columns: 1fr; }
-      .entity-grid { grid-template-columns: 1fr; }
+    /* 반응형 (모바일/태블릿) */
+    @media (max-width: 900px) {
+      #app-shell { grid-template-columns: 1fr; }
+      .mobile-bar { display: flex; }
+      .sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0; width: 270px;
+        transform: translateX(-100%); transition: transform 0.26s ease; z-index: 70;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .page-stage { padding: 24px 18px 60px; }
+      .pillar-grid, .stage-grid, .tax-grid, .facility-explorer, .entity-grid { grid-template-columns: 1fr; }
       .entity-card.has-image { grid-column: span 1; }
-      .entity-card.has-image .entity-card-inner { grid-template-columns: 1fr; }
-      .entity-thumb-wrap { border-right: 0; border-bottom: 1px solid var(--slate); max-height: 300px; }
+      .entity-card.has-image .ec-inner { grid-template-columns: 1fr; }
+      .ec-feed { border-right: 0; border-bottom: 1px solid var(--slate); max-height: 290px; }
       .modal-visual { grid-template-columns: 1fr; }
-      .modal-visual-frame { max-width: 240px; margin: 0 auto; }
-    }
-    @media (max-width: 560px) {
-      .hero-main { padding: 22px 18px; }
-      .brand-lockup { gap: 12px; }
-      .hero-logo-box { width: 56px; height: 56px; }
-      .hero-logo-box img { width: 40px; height: 40px; }
-      .glitch-title { font-size: 28px; }
-      .search-input { width: 100%; }
+      .mv-frame { max-width: 220px; margin: 0 auto; }
+      #gate-screen { padding: 18px 18px; }
     }
   </style>
 </head>
 <body>
-  <!-- 비밀 단말 진입 시퀀스 -->
-  <div id="boot-screen" title="클릭하여 즉시 진입">
-    <div class="boot-box">
-      <div class="boot-logo-row">
-        <img id="boot-logo" class="boot-logo" alt="LIMES" />
-        <div>
-          <div class="boot-title">L.I.M.E.S. TERMINAL</div>
-          <div class="boot-sub">ENCRYPTED INTRANET // ACCESS PROTOCOL</div>
-        </div>
+  <!-- =======================================================================
+       VIEW 0: 비밀 단말 진입 게이트 (첫 화면)
+       ======================================================================= -->
+  <section id="gate-screen">
+    <canvas id="gate-canvas"></canvas>
+
+    <div class="gate-bar">
+      <div class="live-badge"><span class="dot-pulse"></span><span id="g-term-id"></span></div>
+      <div class="gate-warn-chip">RESTRICTED ACCESS // COGNITIVE FILTER</div>
+    </div>
+
+    <div class="gate-center">
+      <div class="orbital-stage">
+        <div class="orbit-ring r1"></div>
+        <div class="orbit-ring r2"></div>
+        <div class="orbit-ring r3"></div>
+        <img id="gate-logo" class="gate-logo" alt="LIMES" />
       </div>
-      <div class="boot-log" id="boot-log"></div>
-      <div class="boot-bar-track"><div class="boot-bar-fill"></div></div>
-      <div class="boot-skip">[ CLICK ANYWHERE TO BYPASS ]</div>
+
+      <h1 class="gate-title" id="gate-title" data-text="LIMES">LIMES</h1>
+      <div class="gate-full" id="gate-full"></div>
+      <p class="gate-sub" id="gate-line"></p>
+
+      <button class="enter-btn" id="enter-archive-btn">ACCESS ARCHIVE →</button>
+
+      <div class="gate-quick-links" id="gate-quick-links"></div>
+    </div>
+
+    <div class="gate-bar bottom">
+      <span id="g-clock">0000.00.00 // 00:00:00</span>
+      <span id="g-ver" style="color:var(--mint);"></span>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MAIN OS SHELL (진입 후 독립 페이지 워크스페이스)
+       ======================================================================= -->
+  <div id="app-shell">
+    <!-- 모바일 전용 헤더 -->
+    <header class="mobile-bar">
+      <div class="mobile-brand" id="mobile-home-btn">
+        <img id="mob-logo" alt="LIMES" />
+        <span>LIMES</span>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">[ MENU ]</button>
+    </header>
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <!-- 좌측 고정 커맨드 레일 -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="side-brand" id="side-home-btn" title="첫 화면(게이트)으로 돌아가기">
+          <img id="side-logo" alt="LIMES" />
+          <div>
+            <div class="side-brand-name">LIMES</div>
+            <div class="side-brand-sub">INTERNAL ARCHIVE</div>
+          </div>
+        </div>
+
+        <div class="side-nav-label">DIRECTORY // INDEX</div>
+        <nav class="side-nav" id="side-nav"></nav>
+      </div>
+
+      <div class="side-foot">
+        <div class="side-stat-row"><span>SIGNAL</span><strong>CONNECTED</strong></div>
+        <div class="side-stat-row"><span>B5 CELL</span><strong class="red">LM-E-003 LIVE</strong></div>
+        <div class="side-stat-row"><span>TIME</span><strong id="side-clock">00:00:00</strong></div>
+        <div class="mini-barcode"></div>
+        <div>TIP: 검은 검열 바 클릭 시 복호화</div>
+        <button class="return-gate-btn" id="return-gate-btn">← RETURN TO GATE</button>
+      </div>
+    </aside>
+
+    <!-- 우측 독립 페이지 뷰포트 -->
+    <div class="workspace">
+      <div class="ws-ticker" aria-hidden="true">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+
+      <main class="page-stage" id="page-stage"></main>
+
+      <footer class="ws-footer">
+        <span id="footer-notice"></span>
+        <span style="font-family:var(--mono);">LIMES FOUNDATION // MIRROR ARCHIVE</span>
+      </footer>
     </div>
   </div>
 
-  <!-- 최상단 고정 바 -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="top-left">
-        <img id="top-logo" class="top-mini-logo" alt="LIMES" />
-        <span class="pulse-dot"></span>
-        <span id="term-id"></span>
-        <span class="sys-pill">BREACH MONITORED</span>
-      </div>
-      <div class="top-right">
-        <span id="live-clock">00:00:00 KST</span>
-        <span style="color:var(--mint);font-weight:700;" id="top-ver"></span>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <!-- 히어로: 스위스 + 사이버 OS 분할 프레임 -->
-    <section class="hero-frame">
-      <div class="hero-main">
-        <span class="corner-plus cp-tl">+</span>
-        <span class="corner-plus cp-tr">+</span>
-        <span class="corner-plus cp-bl">+</span>
-
-        <div class="hero-eyebrow">
-          <span>CLASSIFIED DATABASE // SECTOR B5</span>
-          <span class="hazard-strip"></span>
-        </div>
-
-        <div class="brand-lockup">
-          <div class="hero-logo-box">
-            <img id="hero-logo" alt="LIMES Foundation Symbol" />
-          </div>
-          <div>
-            <div>
-              <h1 class="glitch-title" id="site-code" data-text="L.I.M.E.S.">L.I.M.E.S.</h1>
-              <span class="hero-ko" id="site-ko"></span>
-            </div>
-            <div class="hero-full" id="site-full"></div>
-          </div>
-        </div>
-
-        <blockquote class="hero-motto" id="site-motto"></blockquote>
-      </div>
-
-      <aside class="hero-side">
-        <div>
-          <div class="spec-win-bar">
-            <span>SYS_DIAGNOSTIC</span>
-            <div class="win-btns"><span>_</span><span>□</span><span>×</span></div>
-          </div>
-          <div class="spec-kv-list">
-            <div class="spec-kv"><span class="k">STATUS</span><span class="v mint">ONLINE // FILTERED</span></div>
-            <div class="spec-kv"><span class="k">ACTIVE CELL</span><span class="v red">B5 // LM-E-003</span></div>
-            <div class="spec-kv"><span class="k">CLEARANCE</span><span class="v">LV.05–02 [MANUAL]</span></div>
-            <div class="spec-kv"><span class="k">HARDLOCK</span><span class="v red">LV.01–00 DENIED</span></div>
-          </div>
-        </div>
-        <div class="barcode-block">
-          <div class="barcode"></div>
-          <div class="barcode-num">
-            <span>LM-003-B5-KR</span>
-            <span>DO NOT DISTRIBUTE</span>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 경고 티커 -->
-    <div class="ticker-wrap" aria-hidden="true">
-      <div class="ticker-track" id="ticker-track"></div>
-    </div>
-
-    <!-- 안내 바 -->
-    <div class="hint-bar">
-      <span><strong>TIP //</strong> 문서 내 검은 검열 바를 클릭하면 숨겨진 기밀 텍스트가 복호화됩니다.</span>
-      <span style="color:#ff7f92;">⚠ LEVEL 01–00: PERMANENT LOCKDOWN</span>
-    </div>
-
-    <!-- 메인 네비게이션 -->
-    <div class="nav-bar">
-      <nav class="nav-tabs" role="tablist">
-        <button class="nav-btn active" data-tab="overview" data-idx="01">개요 · 세계관 <span class="idx">01</span></button>
-        <button class="nav-btn" data-tab="entities" data-idx="02">개체 아카이브 <span class="idx">02</span></button>
-        <button class="nav-btn" data-tab="clearances" data-idx="03">기밀 등급 <span class="idx">03</span></button>
-        <button class="nav-btn" data-tab="scenarios" data-idx="04">연동 시나리오 <span class="idx">04</span></button>
-      </nav>
-      <div class="nav-counter"><strong id="tab-counter">01</strong> / 04</div>
-    </div>
-
-    <!-- 탭 1: 개요 -->
-    <section id="tab-overview" class="tab-pane active"></section>
-
-    <!-- 탭 2: 개체 아카이브 -->
-    <section id="tab-entities" class="tab-pane">
-      <div class="archive-controls">
-        <div class="filter-group" id="entity-filters">
-          <button class="filter-btn active" data-cat="ALL">ALL [04]</button>
-          <button class="filter-btn" data-cat="LM-E">LM-E 변이체</button>
-          <button class="filter-btn" data-cat="LM-H">LM-H 공백</button>
-        </div>
-        <input type="text" id="entity-search" class="search-input" placeholder="> 코드명·키워드 검색..." />
-      </div>
-      <div class="entity-grid" id="entity-grid"></div>
-    </section>
-
-    <!-- 탭 3: 기밀 등급 -->
-    <section id="tab-clearances" class="tab-pane">
-      <div class="clearance-list" id="clearance-list"></div>
-    </section>
-
-    <!-- 탭 4: 연동 시나리오 -->
-    <section id="tab-scenarios" class="tab-pane">
-      <div class="scenario-grid" id="scenario-grid"></div>
-    </section>
-
-    <footer class="site-footer">
-      <div id="site-notice"></div>
-      <div class="footer-bottom">
-        <span>L.I.M.E.S. FOUNDATION // COGNITIVE FILTER PROTECTED</span>
-        <span>UNAUTHORIZED COPYING PROHIBITED</span>
-      </div>
-    </footer>
-  </main>
-
   <!-- 개체 상세 보고서 모달 -->
-  <div class="modal-backdrop" id="entity-modal" role="dialog" aria-modal="true">
+  <div class="modal-bg" id="entity-modal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-head-left">
-          <img id="modal-logo" class="modal-head-logo" alt="LIMES" />
-          <span class="entity-code" id="m-code"></span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <img id="modal-logo" style="width:22px;height:22px;" alt="LIMES" />
+          <span class="ec-code" id="m-code" style="margin:0;"></span>
           <span class="risk-badge" id="m-risk"></span>
         </div>
         <button class="modal-close" id="modal-close-btn">CLOSE [ESC]</button>
@@ -1014,166 +936,450 @@
     (function () {
       const data = window.LIMES_DATA;
       if (!data) {
-        document.body.innerHTML = '<div style="padding:40px;color:#BD0927;font-family:monospace;">CRITICAL ERROR: archive.js 파일을 찾을 수 없습니다. index.html과 같은 폴더에 배치하세요.</div>';
+        document.body.innerHTML = '<div style="padding:40px;color:#BD0927;font-family:monospace;">ERROR: archive.js 파일을 불러올 수 없습니다.</div>';
         return;
       }
 
-      // 텍스트 포매터
+      /* ---------------------------------------------------------------------
+         유틸리티: 텍스트 포매터 & 글리치 스크램블
+         --------------------------------------------------------------------- */
       function esc(str) {
         return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
-      function formatInline(str) {
+      function fmtInline(str) {
         return esc(str)
           .replace(/\[\[([^\]]+)\]\]/g, '<span class="redacted" title="클릭하여 검열 해제">$1</span>')
           .replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#09D8C7;">$1</strong>')
           .replace(/~~([^~]+)~~/g, '<del class="struck">$1</del>');
       }
-      function formatParagraphs(str) {
-        return String(str || '')
-          .split(/\n\s*\n/)
-          .map(p => `<p>${formatInline(p).replace(/\n/g, '<br>')}</p>`)
-          .join('');
+      function fmtParas(str) {
+        return String(str || '').split(/\n\s*\n/).map(p => `<p>${fmtInline(p).replace(/\n/g, '<br>')}</p>`).join('');
+      }
+      function scrambleText(el, finalText) {
+        const chars = '01/#$%&*<>[]LIMES';
+        let frame = 0;
+        const total = 10;
+        const timer = setInterval(() => {
+          frame++;
+          el.textContent = finalText.split('').map((ch, i) => {
+            if (ch === ' ') return ' ';
+            if (i < (finalText.length * frame) / total) return ch;
+            return chars[Math.floor(Math.random() * chars.length)];
+          }).join('');
+          if (frame >= total) { clearInterval(timer); el.textContent = finalText; }
+        }, 26);
       }
 
-      // 부팅 시퀀스
-      const bootEl = document.getElementById('boot-screen');
-      const bootLog = document.getElementById('boot-log');
-      const bootLines = [
-        '> CONNECTING TO L.I.M.E.S. INTRANET...',
-        '> BYPASSING COGNITIVE FILTER... <span class="ok">[OK]</span>',
-        '> VERIFYING CLEARANCE... <span class="warn">[PARTIAL / LV.02-05]</span>',
-        '> WARNING: LV.01 &amp; LV.00 HARD-SEALED BY COUNCIL.'
-      ];
-      bootLines.forEach((line, idx) => {
-        setTimeout(() => {
-          bootLog.innerHTML += line + '<br>';
-        }, idx * 240);
-      });
-      const finishBoot = () => bootEl.classList.add('done');
-      const bootTimer = setTimeout(finishBoot, 1450);
-      bootEl.addEventListener('click', () => { clearTimeout(bootTimer); finishBoot(); });
-
-      // 기본 정보 & 로고 바인딩
-      ['boot-logo', 'top-logo', 'hero-logo', 'modal-logo'].forEach(id => {
+      /* ---------------------------------------------------------------------
+         기본 정보 & 로고 바인딩
+         --------------------------------------------------------------------- */
+      ['gate-logo', 'side-logo', 'mob-logo', 'modal-logo'].forEach(id => {
         const img = document.getElementById(id);
         if (img) img.src = data.site.logoUrl;
       });
-      document.getElementById('term-id').textContent = data.site.terminalId;
-      document.getElementById('top-ver').textContent = data.site.buildVersion;
-      const codeEl = document.getElementById('site-code');
-      codeEl.textContent = data.site.code;
-      codeEl.setAttribute('data-text', data.site.code);
-      document.getElementById('site-ko').textContent = data.site.koreanName;
-      document.getElementById('site-full').textContent = data.site.fullName;
-      document.getElementById('site-motto').textContent = data.site.motto;
-      document.getElementById('site-notice').textContent = data.site.notice;
+      document.getElementById('g-term-id').textContent = data.site.terminalId;
+      document.getElementById('g-ver').textContent = data.site.version;
+      document.getElementById('gate-title').textContent = data.site.code;
+      document.getElementById('gate-title').setAttribute('data-text', data.site.code);
+      document.getElementById('gate-full').textContent = data.site.fullName;
+      document.getElementById('gate-line').textContent = data.site.gateLine;
+      document.getElementById('footer-notice').textContent = data.site.notice;
 
       // 실시간 시계
-      function updateClock() {
-        const now = new Date();
-        const pad = n => String(n).padStart(2, '0');
-        document.getElementById('live-clock').textContent =
-          `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())} // ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      function tickClock() {
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        const t = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+        document.getElementById('g-clock').textContent = `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} // ${t}`;
+        document.getElementById('side-clock').textContent = t;
       }
-      updateClock();
-      setInterval(updateClock, 1000);
+      tickClock();
+      setInterval(tickClock, 1000);
 
-      // 경고 티커 (무한 루프용 2배 복제)
-      const tickerItems = data.site.ticker.map(t => {
-        const isAlert = /UNSTABLE|UNAUTHORIZED|LOCKED|AMNESTIC/i.test(t);
-        return `<span class="ticker-item ${isAlert ? 'alert' : ''}">${esc(t)}</span>`;
+      // 티커
+      const tHtml = data.site.ticker.map(t => {
+        const alert = /HARDLOCKED|UNAUTHORIZED|MANUAL/i.test(t);
+        return `<span class="ticker-item ${alert ? 'alert' : ''}">${esc(t)}</span>`;
       }).join('');
-      document.getElementById('ticker-track').innerHTML = tickerItems + tickerItems;
+      document.getElementById('ticker-track').innerHTML = tHtml + tHtml;
 
-      // 탭 1: 개요 · 시설 · 세계관 렌더링
-      const overviewEl = document.getElementById('tab-overview');
-      overviewEl.innerHTML = `
-        <div class="overview-lead">${formatParagraphs(data.overview.intro)}</div>
+      /* ---------------------------------------------------------------------
+         게이트 인터랙티브 캔버스 (신호망 모션 그래픽)
+         --------------------------------------------------------------------- */
+      const canvas = document.getElementById('gate-canvas');
+      const ctx = canvas.getContext('2d');
+      let gateActive = true;
+      let pts = [];
+      let mouse = { x: -999, y: -999 };
 
-        <div class="sec-head">
-          <h2 class="sec-title">시설 수직 구조</h2>
-          <span class="sec-tag">FACILITY // B1–B7</span>
-        </div>
-        <div class="facility-grid">
-          ${data.overview.facilities.map(f => `
-            <article class="facility-card">
-              <div class="fac-top">
-                <span class="fac-floor">${esc(f.floor)}</span>
-                <span class="fac-code">${esc(f.code)}</span>
-              </div>
-              <h3 class="fac-name">${esc(f.name)}</h3>
-              <p class="fac-desc">${formatInline(f.desc)}</p>
-            </article>
-          `).join('')}
-        </div>
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(48, Math.floor((canvas.width * canvas.height) / 24000));
+        pts = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          r: Math.random() * 1.6 + 0.8
+        }));
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 
-        ${data.overview.sections.map(sec => `
-          <div class="sec-head">
-            <h2 class="sec-title">${esc(sec.title)}</h2>
-            <span class="sec-tag">${esc(sec.tag)}</span>
+      function drawGate() {
+        if (!gateActive) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+          if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+
+          ctx.fillStyle = 'rgba(9, 216, 199, 0.55)';
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+
+          for (let j = i + 1; j < pts.length; j++) {
+            const b = pts[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 135) {
+              ctx.strokeStyle = `rgba(9, 216, 199, ${(1 - dist / 135) * 0.16})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+          const mDist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+          if (mDist < 150) {
+            ctx.strokeStyle = `rgba(189, 9, 39, ${(1 - mDist / 150) * 0.35})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+        }
+        requestAnimationFrame(drawGate);
+      }
+      drawGate();
+
+      /* ---------------------------------------------------------------------
+         페이지 라우팅 정의 (기본 5페이지 + archive.js의 customPages 자동 합류)
+         --------------------------------------------------------------------- */
+      const corePages = [
+        { id: 'overview', num: '01', label: '개요 · 시설 구조' },
+        { id: 'taxonomy', num: '02', label: '존재 분류 · 프로토콜' },
+        { id: 'entities', num: '03', label: '개체 아카이브' },
+        { id: 'clearances', num: '04', label: '기밀 등급' },
+        { id: 'scenarios', num: '05', label: '연동 시나리오' }
+      ];
+      const extraPages = (data.customPages || []).map((p, i) => ({
+        id: p.id, num: p.navNum || String(6 + i).padStart(2, '0'), label: p.navLabel, custom: p
+      }));
+      const allPages = [...corePages, ...extraPages];
+
+      // 게이트 퀵 링크 & 사이드바 메뉴 생성
+      document.getElementById('gate-quick-links').innerHTML = allPages.map(p => `
+        <button class="quick-chip" data-jump="${esc(p.id)}"><span>${esc(p.num)}</span>${esc(p.label)}</button>
+      `).join('');
+
+      const sideNav = document.getElementById('side-nav');
+      sideNav.innerHTML = allPages.map(p => `
+        <button class="side-btn" data-page="${esc(p.id)}">
+          <span class="side-btn-left">
+            <span class="side-num">${esc(p.num)}</span>
+            <span class="side-text">${esc(p.label)}</span>
+          </span>
+          <span class="side-arrow">→</span>
+        </button>
+      `).join('');
+
+      /* ---------------------------------------------------------------------
+         각 페이지 HTML 빌드
+         --------------------------------------------------------------------- */
+      const stage = document.getElementById('page-stage');
+
+      // PAGE 01: 개요 + 인터랙티브 시설 구조
+      const p1 = `
+        <section class="page-view" id="view-overview">
+          <div class="page-head">
+            <div>
+              <div class="page-eyebrow">FILE 01 // WORLD &amp; INFRASTRUCTURE</div>
+              <h2 class="page-title" data-scramble="LIMES 개요 및 시설 구조">LIMES 개요 및 시설 구조</h2>
+            </div>
+            <span class="page-index-badge">01</span>
           </div>
-          <div class="term-grid">
-            ${sec.items.map(item => `
-              <article class="term-card">
-                <div class="term-code"><span>${esc(item.code)}</span><span>+</span></div>
-                <h3 class="term-name">${esc(item.name)}</h3>
-                <div class="term-sub">${esc(item.sub)}</div>
-                <div class="term-desc">${formatParagraphs(item.desc)}</div>
+
+          <div class="lead-box">${fmtParas(data.overview.lead)}</div>
+
+          <div class="pillar-grid">
+            ${data.overview.pillars.map(p => `
+              <article class="pillar-card">
+                <div class="pillar-code">${esc(p.code)}</div>
+                <h3 class="pillar-title">${esc(p.title)}</h3>
+                <p class="pillar-desc">${fmtInline(p.desc)}</p>
               </article>
             `).join('')}
           </div>
-        `).join('')}
+
+          <div class="sec-head">
+            <h3 class="sec-title">시설 수직 단면도 (층 클릭하여 조회)</h3>
+            <span class="sec-tag">SCHEMATIC // 1F+ TO B7</span>
+          </div>
+
+          <div class="facility-explorer">
+            <div class="floor-stack" id="floor-stack">
+              ${data.facilities.map((f, idx) => `
+                <button class="floor-btn ${idx === 5 ? 'active' : ''} ${f.locked ? 'locked-floor' : ''}" data-floor-idx="${idx}">
+                  <span class="fl-id">${esc(f.floor)}</span>
+                  <span class="fl-zone">${esc(f.zone)}</span>
+                  <span class="fl-depth">${esc(f.depth)}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="floor-detail-panel" id="floor-detail-panel"></div>
+          </div>
+        </section>
       `;
 
-      // 탭 2: 개체 아카이브 렌더링
+      // PAGE 02: 존재 분류 & 조율 프로토콜
+      const p2 = `
+        <section class="page-view" id="view-taxonomy">
+          <div class="page-head">
+            <div>
+              <div class="page-eyebrow">FILE 02 // TAXONOMY &amp; CALIBRATION</div>
+              <h2 class="page-title" data-scramble="존재 분류 및 조율 프로토콜">존재 분류 및 조율 프로토콜</h2>
+            </div>
+            <span class="page-index-badge">02</span>
+          </div>
+
+          <div class="sec-head" style="margin-top:0;">
+            <h3 class="sec-title">존재 분류 도감</h3>
+            <span class="sec-tag">ALL CLASSIFICATIONS</span>
+          </div>
+          <div class="tax-grid">
+            ${data.taxonomy.entities.map(t => `
+              <article class="tax-card">
+                <div class="tax-top">
+                  <span class="tax-code">${esc(t.code)}</span>
+                  <span class="tax-tag">${esc(t.tag)}</span>
+                </div>
+                <h4 class="tax-name">${esc(t.name)}</h4>
+                <div class="tax-sub">${esc(t.sub)}</div>
+                <div class="tax-desc">${fmtParas(t.desc)}</div>
+              </article>
+            `).join('')}
+          </div>
+
+          <div class="sec-head">
+            <h3 class="sec-title">조율 가이딩 3단계</h3>
+            <span class="sec-tag">MEDICAL PROTOCOL</span>
+          </div>
+          <div class="stage-grid">
+            ${data.taxonomy.guidingStages.map(s => `
+              <article class="stage-card">
+                <div class="st-code">${esc(s.stage)}</div>
+                <h4 class="st-name">${esc(s.name)}</h4>
+                <div class="st-method">${esc(s.method)} // ${esc(s.target)}</div>
+                <p class="st-desc">${fmtInline(s.desc)}</p>
+              </article>
+            `).join('')}
+          </div>
+
+          <div class="sec-head">
+            <h3 class="sec-title">각인 및 특이 생리 현상</h3>
+            <span class="sec-tag">CLINICAL PHENOMENA</span>
+          </div>
+          <div class="pillar-grid">
+            ${data.taxonomy.phenomena.map(ph => `
+              <article class="pillar-card">
+                <div class="pillar-code">${esc(ph.code)}</div>
+                <h4 class="pillar-title">${esc(ph.name)}</h4>
+                <p class="pillar-desc">${fmtInline(ph.desc)}</p>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      // PAGE 03: 개체 아카이브
+      const catCounts = {};
+      data.entities.forEach(e => { catCounts[e.category] = (catCounts[e.category] || 0) + 1; });
+      const p3 = `
+        <section class="page-view" id="view-entities">
+          <div class="page-head">
+            <div>
+              <div class="page-eyebrow">FILE 03 // ANOMALY &amp; ENTITY DATABASE</div>
+              <h2 class="page-title" data-scramble="개체 아카이브">개체 아카이브</h2>
+            </div>
+            <span class="page-index-badge">03</span>
+          </div>
+
+          <div class="archive-toolbar">
+            <div class="cat-pills" id="cat-pills">
+              ${data.entityCategories.map((c, i) => {
+                const cnt = c.id === 'ALL' ? data.entities.length : (catCounts[c.id] || 0);
+                return `<button class="cat-btn ${i === 0 ? 'active' : ''}" data-cat="${esc(c.id)}">${esc(c.label)} ${c.id !== 'ALL' ? esc(c.sub) : ''} <span class="cat-count">${String(cnt).padStart(2, '0')}</span></button>`;
+              }).join('')}
+            </div>
+            <input type="text" id="entity-search" class="search-box" placeholder="> 코드명 · 키워드 검색..." />
+          </div>
+
+          <div class="entity-grid" id="entity-grid"></div>
+        </section>
+      `;
+
+      // PAGE 04: 기밀 등급
+      const p4 = `
+        <section class="page-view" id="view-clearances">
+          <div class="page-head">
+            <div>
+              <div class="page-eyebrow">FILE 04 // SECURITY CLEARANCE TIERS</div>
+              <h2 class="page-title" data-scramble="기밀 등급 체계">기밀 등급 체계</h2>
+            </div>
+            <span class="page-index-badge">04</span>
+          </div>
+          <div class="cl-list" id="cl-list"></div>
+        </section>
+      `;
+
+      // PAGE 05: 연동 시나리오
+      const p5 = `
+        <section class="page-view" id="view-scenarios">
+          <div class="page-head">
+            <div>
+              <div class="page-eyebrow">FILE 05 // CONNECTED TRANSMISSIONS</div>
+              <h2 class="page-title" data-scramble="연동 시나리오">연동 시나리오</h2>
+            </div>
+            <span class="page-index-badge">05</span>
+          </div>
+          <div class="sc-grid" id="sc-grid"></div>
+        </section>
+      `;
+
+      // 커스텀 페이지 자동 생성
+      const pCustom = extraPages.map(ep => {
+        const c = ep.custom;
+        return `
+          <section class="page-view" id="view-${esc(ep.id)}">
+            <div class="page-head">
+              <div>
+                <div class="page-eyebrow">${esc(c.eyebrow || 'ARCHIVE EXTENSION')}</div>
+                <h2 class="page-title" data-scramble="${esc(c.title)}">${esc(c.title)}</h2>
+              </div>
+              <span class="page-index-badge">${esc(ep.num)}</span>
+            </div>
+            ${c.lead ? `<div class="lead-box">${fmtParas(c.lead)}</div>` : ''}
+            <div class="tax-grid">
+              ${(c.blocks || []).map(b => `
+                <article class="tax-card">
+                  <div class="tax-top"><span class="tax-code">${esc(b.code || 'RECORD')}</span></div>
+                  <h4 class="tax-name">${esc(b.title)}</h4>
+                  ${b.sub ? `<div class="tax-sub">${esc(b.sub)}</div>` : ''}
+                  <div class="tax-desc">${fmtParas(b.body)}</div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      stage.innerHTML = p1 + p2 + p3 + p4 + p5 + pCustom;
+
+      /* ---------------------------------------------------------------------
+         시설 단면도 인터랙션 (기본 B5 선택)
+         --------------------------------------------------------------------- */
+      const floorPanel = document.getElementById('floor-detail-panel');
+      function renderFloor(idx) {
+        const f = data.facilities[idx];
+        floorPanel.className = `floor-detail-panel ${f.locked ? 'is-locked' : ''}`;
+        floorPanel.innerHTML = `
+          <div>
+            <div class="fd-top">
+              <div class="fd-big-floor">${esc(f.floor)}</div>
+              <div class="fd-meta-right">
+                <div class="fd-cl-pill">${esc(f.clearance)}</div>
+                <div>DEPTH: ${esc(f.depth)} // ZONE: ${esc(f.zone)}</div>
+              </div>
+            </div>
+            <h4 class="fd-name">${esc(f.name)}</h4>
+            <p class="fd-summary">${fmtInline(f.summary)}</p>
+            ${f.locked ? `
+              <div class="fd-locked-alert">
+                &gt; ERROR 0x07_ABYSS_SEALED<br>
+                &gt; 본 층의 내부 구조도 및 출입 기록은 1등급 이상 기밀로 영구 봉인되어 있습니다.
+              </div>
+            ` : `
+              <ul class="fd-list">
+                ${f.details.map(d => `<li>${fmtInline(d)}</li>`).join('')}
+              </ul>
+            `}
+          </div>
+          <div style="margin-top:20px;padding-top:12px;border-top:1px dashed var(--slate);font-family:var(--mono);font-size:10.5px;color:var(--text-dim);display:flex;justify-content:space-between;">
+            <span>LIMES FACILITY SCHEMATIC</span>
+            <span>LAYER ${esc(f.floor)}</span>
+          </div>
+        `;
+      }
+      renderFloor(5);
+
+      document.getElementById('floor-stack').addEventListener('click', e => {
+        const btn = e.target.closest('.floor-btn');
+        if (!btn) return;
+        document.querySelectorAll('.floor-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFloor(Number(btn.dataset.floorIdx));
+      });
+
+      /* ---------------------------------------------------------------------
+         개체 아카이브 필터 & 렌더링
+         --------------------------------------------------------------------- */
       let activeCat = 'ALL';
-      let searchQuery = '';
+      let query = '';
       const entityGrid = document.getElementById('entity-grid');
 
       function renderEntities() {
-        const q = searchQuery.trim().toLowerCase();
-        const filtered = data.entities.filter(item => {
-          const matchCat = activeCat === 'ALL' || item.category === activeCat;
+        const q = query.trim().toLowerCase();
+        const list = data.entities.filter(item => {
+          const okCat = activeCat === 'ALL' || item.category === activeCat;
           const hay = `${item.code} ${item.title} ${item.categoryLabel} ${item.summary} ${item.alias}`.toLowerCase();
-          return matchCat && (!q || hay.includes(q));
+          return okCat && (!q || hay.includes(q));
         });
 
-        if (!filtered.length) {
-          entityGrid.innerHTML = `<div style="grid-column:1/-1;padding:38px;text-align:center;color:var(--text-dim);border:1px dashed var(--slate);font-family:var(--mono);">> NO MATCHING RECORDS FOUND.</div>`;
+        if (!list.length) {
+          const meta = data.entityCategories.find(c => c.id === activeCat);
+          const title = (!q && meta) ? meta.emptyTitle : 'NO MATCHING ARCHIVE RECORD';
+          const msg = (!q && meta) ? meta.emptyMsg : '검색어와 일치하는 공개 개체 기록이 없습니다.';
+          entityGrid.innerHTML = `
+            <div class="empty-vault">
+              <div class="empty-vault-code">${esc(title)}</div>
+              <p class="empty-vault-msg">${esc(msg)}</p>
+              <div class="empty-vault-sub">STATUS: 00 DECLASSIFIED ENTRIES // AWAITING ARCHIVE UPDATE</div>
+            </div>
+          `;
           return;
         }
 
-        entityGrid.innerHTML = filtered.map(item => `
-          <article class="entity-card ${item.image ? 'has-image' : ''}" data-entity-code="${esc(item.code)}">
-            <div class="entity-card-inner">
+        entityGrid.innerHTML = list.map(item => `
+          <article class="entity-card ${item.image ? 'has-image' : ''}" data-code="${esc(item.code)}">
+            <div class="ec-inner">
               ${item.image ? `
-                <div class="entity-thumb-wrap">
+                <div class="ec-feed">
                   <img src="${esc(item.image)}" alt="${esc(item.code)}" loading="lazy" />
-                  <div class="feed-overlay"></div>
+                  <div class="feed-grad"></div>
                   <div class="feed-scan"></div>
-                  <div class="feed-tag-top">
-                    <span>CAM-B5-04</span>
-                    <span class="feed-rec">● LIVE</span>
-                  </div>
-                  <div class="feed-tag-bot">${esc(item.imageCaption || 'OPTICAL FEED')}</div>
+                  <div class="feed-hud-top"><span>CAM-B5-04</span><span class="rec-pill">● LIVE</span></div>
+                  <div class="feed-hud-bot">${esc(item.imageCaption || 'OPTICAL FEED')}</div>
                 </div>
               ` : ''}
-              <div class="entity-content">
+              <div class="ec-body">
                 <div>
-                  <div class="entity-head">
-                    <div class="entity-num-wrap">
-                      <span class="entity-big-num">${esc(item.num)}</span>
-                      <span class="entity-code">${esc(item.code)}</span>
-                    </div>
+                  <div class="ec-head">
+                    <div><span class="ec-num">${esc(item.num)}</span><span class="ec-code">${esc(item.code)}</span></div>
                     <span class="risk-badge risk-${esc(item.risk)}">${esc(item.risk)}</span>
                   </div>
-                  <h3 class="entity-title">${esc(item.title)}</h3>
-                  <div class="entity-meta">${esc(item.categoryLabel)} // ${esc(item.clearanceLabel)}</div>
-                  <p class="entity-summary">${formatInline(item.summary)}</p>
+                  <h3 class="ec-title">${esc(item.title)}</h3>
+                  <div class="ec-meta">${esc(item.categoryLabel)} // ${esc(item.clearanceLabel)}</div>
+                  <p class="ec-summary">${fmtInline(item.summary)}</p>
                 </div>
-                <div class="entity-foot">
-                  <span>${esc(item.department.split('(')[0].trim())}</span>
-                  <span class="entity-open">OPEN DOSSIER →</span>
+                <div class="ec-foot">
+                  <span>${esc(item.department)}</span>
+                  <span class="ec-open">OPEN FILE →</span>
                 </div>
               </div>
             </div>
@@ -1182,241 +1388,259 @@
       }
       renderEntities();
 
-      document.getElementById('entity-filters').addEventListener('click', (e) => {
-        const btn = e.target.closest('.filter-btn');
+      document.getElementById('cat-pills').addEventListener('click', e => {
+        const btn = e.target.closest('.cat-btn');
         if (!btn) return;
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         activeCat = btn.dataset.cat;
         renderEntities();
       });
-
-      document.getElementById('entity-search').addEventListener('input', (e) => {
-        searchQuery = e.target.value;
+      document.getElementById('entity-search').addEventListener('input', e => {
+        query = e.target.value;
         renderEntities();
       });
 
-      // 탭 3: 기밀 등급 렌더링 (OPEN / MANUAL / SECRET)
-      const clearanceList = document.getElementById('clearance-list');
-      clearanceList.innerHTML = data.clearances.map((cl, idx) => {
-        const tierClass = cl.access === 'MANUAL' ? 'tier-manual' : (cl.access === 'SECRET' ? 'tier-secret' : '');
-
-        let bodyHtml = '';
+      /* ---------------------------------------------------------------------
+         기밀 등급 렌더링 (5·4 공개 / 3·2 수동 복호화 / 1·0 영구 차단)
+         --------------------------------------------------------------------- */
+      const clList = document.getElementById('cl-list');
+      clList.innerHTML = data.clearances.map((cl, idx) => {
+        const cls = cl.access === 'MANUAL' ? 'manual' : (cl.access === 'SECRET' ? 'secret' : '');
+        let inner = '';
         if (cl.access === 'OPEN') {
-          bodyHtml = `<div class="cl-body">${formatParagraphs(cl.summary)}</div>`;
+          inner = `<div class="cl-body">${fmtParas(cl.summary)}</div>`;
         } else if (cl.access === 'MANUAL') {
-          bodyHtml = `
-            <div class="os-seal-box" id="cl-seal-${idx}">
-              <div class="os-seal-bar">
-                <span>CRITICAL CLEARANCE // ${esc(cl.level)}</span>
-                <span>[ _ ] [ □ ] [ × ]</span>
-              </div>
-              <div class="os-seal-body">
-                <span class="os-seal-msg">⚠ ${esc(cl.warning)}</span>
-                <button class="unlock-btn" data-unlock="${idx}">[ 강제 복호화 실행 ]</button>
+          inner = `
+            <div class="seal-win" id="seal-${idx}">
+              <div class="seal-bar"><span>ENCRYPTED FILE // ${esc(cl.level)}</span><span>[ _ ] [ □ ] [ × ]</span></div>
+              <div class="decrypt-prog" id="prog-${idx}"></div>
+              <div class="seal-inner">
+                <span class="seal-msg">⚠ ${esc(cl.warning)}</span>
+                <button class="decrypt-btn" data-unlock="${idx}">[ 수동 복호화 실행 ]</button>
               </div>
             </div>
-            <div class="cl-body" id="cl-body-${idx}" style="display:none;margin-top:12px;">
-              ${formatParagraphs(cl.summary)}
-            </div>
+            <div class="cl-body" id="cl-body-${idx}" style="display:none;margin-top:14px;">${fmtParas(cl.summary)}</div>
           `;
         } else {
-          bodyHtml = `
-            <div class="hardlock-box" id="cl-hardlock-${idx}">
-              <div class="hardlock-info">
-                <span class="hardlock-code">ACCESS DENIED // ${esc(cl.secretCode)}</span>
-                ${esc(cl.secretHint)}
+          inner = `
+            <div class="hardlock-box" id="hl-${idx}">
+              <div>
+                <span class="hl-code">ACCESS DENIED // ${esc(cl.secretCode)}</span>
+                <span class="hl-hint">${esc(cl.secretHint)}</span>
               </div>
               <button class="deny-btn" data-deny="${idx}">[ 인가 요청 ]</button>
-              <div class="deny-feedback" id="cl-deny-msg-${idx}">
-                &gt; ERROR 0x00403: 권한 부족 — 해당 등급은 현재 단말에서 절대 열람할 수 없습니다. 비인가 접근 시도가 감찰·기밀국 로그에 기록되었습니다.
+              <div class="deny-msg" id="hl-msg-${idx}">
+                &gt; CRITICAL ERROR 0x00403: 권한 부족 — 해당 등급은 열람이 영구 차단되어 있습니다.
               </div>
             </div>
           `;
         }
-
         return `
-          <article class="clearance-card ${tierClass}">
-            <div class="cl-head">
-              <div class="cl-badges">
-                <span class="cl-lvl">${esc(cl.level)}</span>
-                <span class="cl-code">${esc(cl.code)}</span>
-              </div>
+          <article class="cl-card ${cls}">
+            <div class="cl-top">
+              <div><span class="cl-lvl">${esc(cl.level)}</span><span class="cl-code">${esc(cl.code)}</span></div>
               <span class="cl-target">ACCESS: ${esc(cl.target)}</span>
             </div>
-            <h3 class="cl-title">${esc(cl.title)}</h3>
-            ${bodyHtml}
+            <h3 class="cl-title" id="cl-title-${idx}">${esc(cl.title)}</h3>
+            ${inner}
           </article>
         `;
       }).join('');
 
-      // 수동 복호화 및 시크릿 차단 이벤트
-      clearanceList.addEventListener('click', (e) => {
-        const unlockBtn = e.target.closest('.unlock-btn');
-        if (unlockBtn) {
-          const idx = unlockBtn.dataset.unlock;
-          unlockBtn.textContent = '[ DECRYPTING... ]';
-          unlockBtn.disabled = true;
+      clList.addEventListener('click', e => {
+        const uBtn = e.target.closest('.decrypt-btn');
+        if (uBtn) {
+          const idx = Number(uBtn.dataset.unlock);
+          const cl = data.clearances[idx];
+          uBtn.disabled = true;
+          uBtn.textContent = '[ DECRYPTING... ]';
+          document.getElementById(`prog-${idx}`).style.width = '100%';
           setTimeout(() => {
-            document.getElementById(`cl-seal-${idx}`).style.display = 'none';
-            const body = document.getElementById(`cl-body-${idx}`);
-            body.style.display = 'block';
-          }, 360);
+            document.getElementById(`seal-${idx}`).style.display = 'none';
+            document.getElementById(`cl-body-${idx}`).style.display = 'block';
+            if (cl.revealedTitle) {
+              scrambleText(document.getElementById(`cl-title-${idx}`), cl.revealedTitle);
+            }
+          }, 580);
           return;
         }
-
-        const denyBtn = e.target.closest('.deny-btn');
-        if (denyBtn) {
-          const idx = denyBtn.dataset.deny;
-          const box = document.getElementById(`cl-hardlock-${idx}`);
-          const msg = document.getElementById(`cl-deny-msg-${idx}`);
-          msg.classList.add('show');
-          box.classList.remove('shake-hit');
+        const dBtn = e.target.closest('.deny-btn');
+        if (dBtn) {
+          const idx = dBtn.dataset.deny;
+          const box = document.getElementById(`hl-${idx}`);
+          document.getElementById(`hl-msg-${idx}`).classList.add('show');
+          box.classList.remove('shake');
           void box.offsetWidth;
-          box.classList.add('shake-hit');
+          box.classList.add('shake');
         }
       });
 
-      // 탭 4: 연동 시나리오 렌더링
-      const scenarioGrid = document.getElementById('scenario-grid');
-      const liveCards = data.scenarios.map(sc => {
+      /* ---------------------------------------------------------------------
+         연동 시나리오 렌더링
+         --------------------------------------------------------------------- */
+      const scGrid = document.getElementById('sc-grid');
+      const liveSc = data.scenarios.map(sc => {
         const hasUrl = sc.url && sc.url.trim() !== '' && sc.url !== '#';
         return `
-          <article class="scenario-card">
+          <article class="sc-card">
             <div>
               <div class="sc-top">
-                <span class="sc-code">${esc(sc.code)} // ${esc(sc.entities)}</span>
-                <span class="sc-status">${hasUrl ? 'LIVE' : 'STANDBY'}</span>
+                <span class="sc-code">${esc(sc.code)} // ${esc(sc.cast)}</span>
+                <span class="sc-pill">${hasUrl ? 'LIVE' : 'STANDBY'}</span>
               </div>
-              <div class="sc-tag">${esc(sc.clearanceTag)}</div>
+              <div class="sc-tag">${esc(sc.tag)}</div>
               <h3 class="sc-title">${esc(sc.title)}</h3>
-              <p class="sc-desc">${formatInline(sc.desc)}</p>
+              <p class="sc-desc">${fmtInline(sc.desc)}</p>
             </div>
-            <a class="sc-link ${hasUrl ? '' : 'pending'}" href="${hasUrl ? esc(sc.url) : '#'}" ${hasUrl ? 'target="_blank" rel="noopener"' : ''}>
-              <span>${hasUrl ? '시나리오 단말 접속' : '링크 연결 대기 중 (LINK STANDBY)'}</span>
+            <a class="sc-btn ${hasUrl ? '' : 'pending'}" href="${hasUrl ? esc(sc.url) : '#'}" ${hasUrl ? 'target="_blank" rel="noopener"' : ''}>
+              <span>${hasUrl ? '시나리오 단말 접속' : '링크 연결 대기 중'}</span>
               <span>${hasUrl ? '→' : 'LOCKED'}</span>
             </a>
           </article>
         `;
       }).join('');
 
-      const futureSlot = `
-        <article class="scenario-card standby">
+      scGrid.innerHTML = liveSc + `
+        <article class="sc-card standby">
           <div>
-            <div class="sc-top">
-              <span class="sc-code">CASE 02 // [REDACTED]</span>
-              <span class="sc-status STANDBY">ENCRYPTED</span>
-            </div>
-            <div class="sc-tag">ARCHIVE EXPANSION SLOT</div>
-            <h3 class="sc-title">미공개 아카이브 기록</h3>
-            <p class="sc-desc">추가 변칙 개체 및 신규 시나리오가 등록되면 본 슬롯이 활성화됩니다.</p>
+            <div class="sc-top"><span class="sc-code">CASE 02 // [SEALED]</span><span class="sc-pill off">ENCRYPTED</span></div>
+            <div class="sc-tag">NEXT TRANSMISSION SLOT</div>
+            <h3 class="sc-title">미공개 아카이브 케이스</h3>
+            <p class="sc-desc">추가 시나리오가 등록되면 본 슬롯이 활성화됩니다.</p>
           </div>
-          <div class="sc-link pending"><span>NEXT TRANSMISSION PENDING</span><span>---</span></div>
+          <div class="sc-btn pending"><span>PENDING</span><span>---</span></div>
         </article>
       `;
-      scenarioGrid.innerHTML = liveCards + futureSlot;
 
-      // 메인 탭 전환
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-          document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
-          document.getElementById('tab-counter').textContent = btn.dataset.idx;
-        });
-      });
+      /* ---------------------------------------------------------------------
+         게이트 진입 & 페이지 전환 컨트롤러
+         --------------------------------------------------------------------- */
+      const gateEl = document.getElementById('gate-screen');
+      const appEl = document.getElementById('app-shell');
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('drawer-backdrop');
 
-      // 검열 바 클릭 토글
-      document.addEventListener('click', (e) => {
-        const red = e.target.closest('.redacted');
-        if (red) {
-          e.stopPropagation();
-          red.classList.toggle('revealed');
+      function closeDrawer() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('open');
+      }
+
+      function switchPage(pageId) {
+        document.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+        document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.id === `view-${pageId}`));
+        const activeView = document.getElementById(`view-${pageId}`);
+        if (activeView) {
+          const titleEl = activeView.querySelector('[data-scramble]');
+          if (titleEl) scrambleText(titleEl, titleEl.dataset.scramble);
         }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        closeDrawer();
+      }
+
+      function enterApp(targetPage) {
+        gateEl.classList.add('exited');
+        gateActive = false;
+        appEl.classList.add('visible');
+        switchPage(targetPage || 'overview');
+      }
+
+      function returnGate() {
+        gateEl.classList.remove('exited');
+        appEl.classList.remove('visible');
+        closeDrawer();
+        if (!gateActive) { gateActive = true; drawGate(); }
+      }
+
+      document.getElementById('enter-archive-btn').addEventListener('click', () => enterApp('overview'));
+      document.getElementById('gate-quick-links').addEventListener('click', e => {
+        const chip = e.target.closest('.quick-chip');
+        if (chip) enterApp(chip.dataset.jump);
+      });
+      sideNav.addEventListener('click', e => {
+        const btn = e.target.closest('.side-btn');
+        if (btn) switchPage(btn.dataset.page);
+      });
+      document.getElementById('return-gate-btn').addEventListener('click', returnGate);
+      document.getElementById('side-home-btn').addEventListener('click', returnGate);
+      document.getElementById('mobile-home-btn').addEventListener('click', returnGate);
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('open');
+      });
+      backdrop.addEventListener('click', closeDrawer);
+
+      /* ---------------------------------------------------------------------
+         검열 바 클릭 토글 & 개체 상세 보고서 모달
+         --------------------------------------------------------------------- */
+      document.addEventListener('click', e => {
+        const red = e.target.closest('.redacted');
+        if (red) { e.stopPropagation(); red.classList.toggle('revealed'); }
       });
 
-      // 개체 상세 보고서 모달
       const modal = document.getElementById('entity-modal');
       function openModal(code) {
         const item = data.entities.find(x => x.code === code);
         if (!item) return;
-
         document.getElementById('m-code').textContent = `${item.code} // ${item.title}`;
-        const riskEl = document.getElementById('m-risk');
-        riskEl.textContent = item.risk;
-        riskEl.className = `risk-badge risk-${item.risk}`;
+        const r = document.getElementById('m-risk');
+        r.textContent = item.risk;
+        r.className = `risk-badge risk-${item.risk}`;
 
-        const visualBlock = item.image ? `
+        const topBlock = item.image ? `
           <div class="modal-visual">
-            <div class="modal-visual-frame">
+            <div class="mv-frame">
               <img src="${esc(item.image)}" alt="${esc(item.code)}" />
               <div class="feed-scan"></div>
-              <div class="feed-tag-top">
-                <span>B5-OPTICAL</span>
-                <span class="feed-rec">REC</span>
-              </div>
+              <div class="feed-hud-top"><span>B5-CAM</span><span class="rec-pill">REC</span></div>
             </div>
             <div>
-              <div class="modal-spec-grid">
-                ${(item.metrics || []).map(m => `
-                  <div class="modal-spec-cell">
-                    <span class="meta-label">${esc(m.label)}</span>
-                    <span class="meta-val">${esc(m.value)}</span>
-                  </div>
-                `).join('')}
+              <div class="mv-specs">
+                ${(item.metrics || []).map(m => `<div class="mv-cell"><span class="meta-k">${esc(m.label)}</span><span class="meta-v">${esc(m.value)}</span></div>`).join('')}
               </div>
               <div style="margin-top:12px;padding:10px 12px;border:1px dashed var(--slate);font-family:var(--mono);font-size:11px;color:var(--text-sub);">
-                ALIAS // ${formatInline(item.alias)}<br>
-                DEPT // ${esc(item.department)}
+                ALIAS // ${fmtInline(item.alias)}<br>DEPT // ${esc(item.department)}
               </div>
             </div>
           </div>
         ` : `
-          <div class="dossier-meta-grid">
-            <div><span class="meta-label">CLASSIFICATION</span><span class="meta-val">${esc(item.categoryLabel)}</span></div>
-            <div><span class="meta-label">ALIAS / ID</span><span class="meta-val">${formatInline(item.alias)}</span></div>
-            <div><span class="meta-label">CLEARANCE</span><span class="meta-val">${esc(item.clearanceLabel)}</span></div>
-            <div><span class="meta-label">DEPARTMENT</span><span class="meta-val">${esc(item.department)}</span></div>
+          <div class="meta-grid-4">
+            <div><span class="meta-k">CLASSIFICATION</span><span class="meta-v">${esc(item.categoryLabel)}</span></div>
+            <div><span class="meta-k">ALIAS</span><span class="meta-v">${fmtInline(item.alias)}</span></div>
+            <div><span class="meta-k">CLEARANCE</span><span class="meta-v">${esc(item.clearanceLabel)}</span></div>
+            <div><span class="meta-k">DEPARTMENT</span><span class="meta-v">${esc(item.department)}</span></div>
           </div>
         `;
 
         document.getElementById('m-body').innerHTML = `
-          ${visualBlock}
-          <div class="dossier-block">
+          ${topBlock}
+          <div class="dossier-sec">
             <h4>01 / CONTAINMENT PROTOCOLS (격리 및 조율 절차)</h4>
-            <div class="dossier-text">${formatParagraphs(item.protocols)}</div>
+            <div class="dossier-txt">${fmtParas(item.protocols)}</div>
           </div>
-          <div class="dossier-block">
-            <h4>02 / RECORD DESCRIPTION (상세 기록)</h4>
-            <div class="dossier-text">${formatParagraphs(item.description)}</div>
+          <div class="dossier-sec">
+            <h4>02 / DESCRIPTION (상세 기록)</h4>
+            <div class="dossier-txt">${fmtParas(item.description)}</div>
           </div>
           ${item.addendum ? `
-            <div class="dossier-block">
-              <h4>03 / RESTRICTED ADDENDUM (비공개 교차 기록)</h4>
-              <div class="addendum-box dossier-text">${formatParagraphs(item.addendum)}</div>
+            <div class="dossier-sec">
+              <h4>03 / ARCHIVE ADDENDUM (부록 메모)</h4>
+              <div class="addendum-box dossier-txt">${fmtParas(item.addendum)}</div>
             </div>
           ` : ''}
         `;
-
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
 
-      function closeModal() {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-
-      entityGrid.addEventListener('click', (e) => {
+      function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+      entityGrid.addEventListener('click', e => {
         const card = e.target.closest('.entity-card');
-        if (!card) return;
-        openModal(card.dataset.entityCode);
+        if (card) openModal(card.dataset.code);
       });
-
       document.getElementById('modal-close-btn').addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
     })();
   </script>
 </body>
