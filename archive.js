@@ -16,7 +16,7 @@ window.LIMES_DATA = {
     koreanName: "리메스",
     logoUrl: "https://i.ibb.co/Jjps5HCy/LIMES-2.png",
     nodeId: "MIRROR-KR04 // SUBNET-09",
-    version: "KERNEL 5.14-BREACH",
+    version: "KERNEL 5.18-BREACH",
     gateLine: "비인가 미러 노드로 접속됨. 모든 열람 및 복호화 이력은 감찰 서버에 기록될 수 있습니다.",
     serverPreamble: "일상 세계의 고유 물리 법칙이 찢어져 이질 법칙이 지배하는 단층 공간 「공백(Hollow)」을 봉쇄하고, 관련 개체와 인력을 통제하는 초국가적 기관 LIMES의 내부 기록 서버입니다. 대외적으로는 바이오·에너지 복합 기업으로 위장 운영됩니다.",
     ticker: [
@@ -24,6 +24,7 @@ window.LIMES_DATA = {
       "COGNITIVE FILTER STATUS: NOMINAL",
       "FILE ACCESS LOGGING: ENABLED",
       "DOC-03 / DOC-02: MANUAL DECRYPTION REQUIRED",
+      "BLACKBOX REC-H014: PIN ENCRYPTED",
       "DOC-01 / DOC-00: ACCESS RESTRICTED",
       "AMNESTIC REVIEW PROTOCOL: STANDBY"
     ],
@@ -136,7 +137,7 @@ window.LIMES_DATA = {
     }
   ],
 
-  // 3. 페이지 02: 분류 · 규약 (목록만 표시 → 클릭 시 상세 문서창 열림)
+  // 3. 페이지 02: 분류 · 규약 (목록 클릭 시 상세 문서창 열림)
   protocols: [
     {
       groupCode: "DIR-A",
@@ -271,6 +272,7 @@ window.LIMES_DATA = {
       categoryLabel: "S급 변이체 · 자진 격리",
       risk: "CRITICAL",
       clearanceLabel: "DOC-04",
+      liveTelemetry: true,
       title: "서강우",
       alias: "구 S급 에스퍼 · 공식 각인 파트너 지정",
       department: "심층 격리동 B5 제1구역",
@@ -304,9 +306,9 @@ window.LIMES_DATA = {
         { label: "CONTAINMENT", value: "SEALED" }
       ],
       summary: "2년 전 도심 외곽에서 발생해 예기치 못한 급속 붕괴를 일으킨 고농도 S급 공백 기록. 작전 도중 탈출구가 조기 폐쇄되며 내부 고립 인원이 발생했다.",
-      protocols: `1. 구역 외곽은 대외 위장 공사로 봉쇄되었으며, 인근 민간인 대상 인지 필터 증폭 및 기억 소거 조치가 완료되었다.\n2. 사변 당시 작전 교신 원본 및 세부 지휘 로그는 상위 기밀 서버로 이관되어 일반 접근이 제한된다.`,
+      protocols: `1. 구역 외곽은 대외 위장 공사로 봉쇄되었으며, 인근 민간인 대상 인지 필터 증폭 및 기억 소거 조치가 완료되었다.\n2. 사변 당시 작전 교신 원본 및 세부 지휘 로그는 별도 암호화 보관되어 일반 접근이 제한된다.`,
       description: `일상 세계의 물리 법칙이 광범위하게 붕괴하며 형성된 고위험 S급 단층 공간.\n\n진압 작전 도중 예기치 못한 급속 붕괴로 탈출구가 조기 폐쇄되면서 현장 투입 인원 중 S급 에스퍼 1인이 내부에 단독 고립되었다. 고농도 침식 환경에서 생존이 불가능하다는 표준 의학 소견에 따라 공식 사망·종결 처리되었다.`,
-      addendum: `[아카이브 색인 메모]\n당시 지휘 통신 로그 일부가 별도 기밀 서버로 분리 보관되어 있으며, 현재 단말에서는 원본 교신 파일을 조회할 수 없습니다.`
+      addendum: `[아카이브 색인 메모]\n당시 최종 교신 블랙박스 파일(**REC-H014**)은 오디오 트랙이 손상된 채 **04 기밀 문서 보관고** 하단의 암호화 복구 단말로 분리 이관되어 있습니다.`
     },
     {
       code: "LM-E-001",
@@ -352,8 +354,7 @@ window.LIMES_DATA = {
     }
   ],
 
-  // 6. 페이지 04: 기밀 문서 (05~00 전부 기본 닫힘 → 클릭해서 개봉/복호화/거부)
-  // access: "CLICK_OPEN" (클릭 시 즉시 개봉) | "MANUAL" (수동 복호화 과정 후 개봉) | "SECRET" (열람 불가)
+  // 6. 페이지 04: 기밀 문서 (05~00 전부 기본 닫힘)
   classifiedDocs: [
     {
       docId: "DOC-05",
@@ -415,7 +416,33 @@ window.LIMES_DATA = {
     }
   ],
 
-  // 7. 페이지 05: 작전 로그 (추후 봇 링크 연결 공간)
+  // 7. 암호화 블랙박스 교신 복구 파일 (PIN 입력 후 무전 플레이어 실행)
+  // cue 종류: "roger" (무전 비프) | "static" (치지직 노이즈) | "alarm" (격벽 경보) | "cutoff" (채널 차단음) | "flatline" (신호 소멸)
+  blackboxes: [
+    {
+      id: "REC-H014",
+      pin: "0014",
+      hint: "관련 공백 사변(LM-H) 식별 번호 4자리",
+      title: "LM-H-014 최후 교신 블랙박스 복구본",
+      meta: "CHANNEL 04 // DURATION 00:35.0 // AUDIO TRACK CORRUPTED",
+      duration: 35.0,
+      lines: [
+        { time: 0.2,  tc: "00:00.2", speaker: "SYSTEM",  role: "sys",  cue: "static",   text: "BLACKBOX REC-H014 // 오디오 트랙 손상 — 신호 파형 및 텍스트 로그 복구 시작." },
+        { time: 2.6,  tc: "00:02.6", speaker: "UNIT-S1", role: "unit", cue: "roger",    text: "본부, 응답하라. 단층 경계 장력이 급락했다. 예정 봉쇄 시각보다 빠르다." },
+        { time: 6.4,  tc: "00:06.4", speaker: "HQ-OPS",  role: "hq",   cue: "static",   text: "[수신 감도 불량 — 응답 지연 04.2초]" },
+        { time: 9.8,  tc: "00:09.8", speaker: "SYSTEM",  role: "sys",  cue: "alarm",    text: "경고. 구역 외곽 물리 격벽 강제 폐쇄 15초 전." },
+        { time: 13.2, tc: "00:13.2", speaker: "UNIT-S1", role: "unit", cue: "roger",    text: "탈출구가 닫히고 있다. 본부, 수동 개방 코드 내려." },
+        { time: 17.0, tc: "00:17.0", speaker: "HQ-OPS",  role: "hq",   cue: "roger",    text: "현재 구역 내 침식 농도 임계치 초과. 상부 지침에 따라 외곽 봉쇄를 유지한다." },
+        { time: 21.2, tc: "00:21.2", speaker: "UNIT-S1", role: "unit", cue: "static",   text: "……파트너는 방금 경계선 밖으로 넘겼다. 문 열어." },
+        { time: 25.0, tc: "00:25.0", speaker: "HQ-OPS",  role: "hq",   cue: "cutoff",   text: "[송신 채널 차단됨 — NO CARRIER]" },
+        { time: 28.4, tc: "00:28.4", speaker: "SYSTEM",  role: "sys",  cue: "alarm",    text: "격벽 폐쇄 완료. 잔류 인원 01. 침식 부하 98.4% — 임계 한계 초과." },
+        { time: 31.8, tc: "00:31.8", speaker: "UNIT-S1", role: "unit", cue: "static",   text: "……본부?" },
+        { time: 34.2, tc: "00:34.2", speaker: "SYSTEM",  role: "sys",  cue: "flatline", text: "[SIGNAL LOST // 기록 종료 — 상위 서버 자동 이관]" }
+      ]
+    }
+  ],
+
+  // 8. 페이지 05: 작전 로그 (추후 봇 링크 연결 공간)
   dispatches: [
     {
       code: "OP-003",
@@ -427,7 +454,7 @@ window.LIMES_DATA = {
     }
   ],
 
-  // 8. [확장용] 나만의 새 메뉴 페이지 추가 슬롯
+  // 9. [확장용] 나만의 새 메뉴 페이지 추가 슬롯
   customPages: [
     /*
     {

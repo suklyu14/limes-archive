@@ -11,7 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700;800&family=Michroma&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* 지정 컬러 팔레트 — 고대비 블랙사이트 재해석 */
       --mint: #09D8C7;
       --mint-dim: rgba(9, 216, 199, 0.11);
       --mint-line: rgba(9, 216, 199, 0.45);
@@ -47,7 +46,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 전역 블랙사이트 배경 질감 */
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background:
@@ -70,7 +68,7 @@
     button { font-family: inherit; }
 
     /* =========================================================================
-       TRACE 100% LOCKDOWN OVERLAY (감찰국 역추적 완료 — 기억 소거 대기)
+       TRACE 100% LOCKDOWN OVERLAY
        ========================================================================= */
     #lockdown-screen {
       position: fixed; inset: 0; z-index: 260;
@@ -98,9 +96,7 @@
       height: 12px;
       background: repeating-linear-gradient(-45deg, var(--crimson) 0 14px, #190308 14px 28px);
     }
-    .lockdown-inner {
-      padding: 34px 30px 30px; text-align: center;
-    }
+    .lockdown-inner { padding: 34px 30px 30px; text-align: center; }
     .lockdown-code {
       display: inline-block; padding: 4px 12px; margin-bottom: 16px;
       background: var(--crimson); color: #fff;
@@ -121,23 +117,13 @@
       background: rgba(80, 10, 31, 0.26); border: 1px dashed var(--crimson-line);
       font-family: var(--mono); font-size: 11px; line-height: 1.75; color: #f4b7c0;
     }
-    .lockdown-bar-wrap {
-      height: 6px; background: #1e050b; border: 1px solid var(--crimson); overflow: hidden;
-    }
-    .lockdown-bar-fill {
-      height: 100%; width: 100%; background: var(--crimson);
-      transform-origin: left center;
-    }
-    #lockdown-screen.active .lockdown-bar-fill {
-      animation: purgeCountdown 2.2s linear forwards;
-    }
-    @keyframes purgeCountdown {
-      from { transform: scaleX(1); }
-      to   { transform: scaleX(0); }
-    }
+    .lockdown-bar-wrap { height: 6px; background: #1e050b; border: 1px solid var(--crimson); overflow: hidden; }
+    .lockdown-bar-fill { height: 100%; width: 100%; background: var(--crimson); transform-origin: left center; }
+    #lockdown-screen.active .lockdown-bar-fill { animation: purgeCountdown 2.2s linear forwards; }
+    @keyframes purgeCountdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
     /* =========================================================================
-       BREACH SHUTTER & LOADER (느린 침투 + 72.4% 방화벽 차단 + 100% 셔터 돌파)
+       BREACH SHUTTER & LOADER
        ========================================================================= */
     #shutter-top, #shutter-bot {
       position: fixed; left: 0; right: 0; height: 50vh; z-index: 190;
@@ -183,22 +169,12 @@
       width: 68px; height: 68px; object-fit: contain; flex-shrink: 0;
       animation: heavyLogoGlitch 0.48s steps(2, end) infinite;
     }
-    .loader-brand {
-      font-family: var(--brand); font-size: 24px; letter-spacing: 0.18em; color: #fff; line-height: 1.1;
-    }
-    .loader-status {
-      margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--mint); letter-spacing: 0.08em;
-    }
-    .loader-pct-row {
-      display: flex; justify-content: space-between; align-items: baseline;
-      font-family: var(--mono); margin-bottom: 8px;
-    }
+    .loader-brand { font-family: var(--brand); font-size: 24px; letter-spacing: 0.18em; color: #fff; line-height: 1.1; }
+    .loader-status { margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--mint); letter-spacing: 0.08em; }
+    .loader-pct-row { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); margin-bottom: 8px; }
     .loader-pct-label { font-size: 10.5px; color: var(--sub); letter-spacing: 0.14em; }
     .loader-pct-num { font-family: var(--brand); font-size: 32px; color: var(--mint); letter-spacing: 0.05em; }
-    .loader-bar-shell {
-      height: 14px; padding: 2px; border: 1px solid var(--mint-line);
-      background: var(--black); margin-bottom: 16px;
-    }
+    .loader-bar-shell { height: 14px; padding: 2px; border: 1px solid var(--mint-line); background: var(--black); margin-bottom: 16px; }
     .loader-bar-fill {
       height: 100%; width: 0%;
       background: repeating-linear-gradient(90deg, var(--mint) 0 10px, rgba(9, 216, 199, 0.35) 10px 13px);
@@ -227,39 +203,26 @@
     }
 
     .loader-granted-stamp {
-      position: absolute; inset: 0; z-index: 5;
-      background: rgba(3, 6, 11, 0.92);
+      position: absolute; inset: 0; z-index: 5; background: rgba(3, 6, 11, 0.92);
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-      padding: 24px; opacity: 0; pointer-events: none;
-      transition: opacity 0.2s ease;
+      padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
     .loader-window.breach-granted .loader-granted-stamp { opacity: 1; }
-    .loader-window.breach-granted {
-      border-color: var(--mint);
-      box-shadow: 0 0 100px rgba(9, 216, 199, 0.45);
-    }
+    .loader-window.breach-granted { border-color: var(--mint); box-shadow: 0 0 100px rgba(9, 216, 199, 0.45); }
     .granted-box {
-      border: 2px solid var(--mint); padding: 14px 30px;
-      background: rgba(9, 216, 199, 0.1);
+      border: 2px solid var(--mint); padding: 14px 30px; background: rgba(9, 216, 199, 0.1);
       font-family: var(--brand); font-size: 24px; letter-spacing: 0.22em; color: var(--mint);
       text-shadow: 0 0 18px rgba(9, 216, 199, 0.75);
       animation: stampPop 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.28);
     }
-    .granted-sub {
-      margin-top: 14px; font-family: var(--mono); font-size: 11px;
-      color: var(--text); letter-spacing: 0.2em;
-    }
-    @keyframes stampPop {
-      from { transform: scale(1.35); opacity: 0; filter: blur(4px); }
-      to { transform: scale(1); opacity: 1; filter: blur(0); }
-    }
+    .granted-sub { margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--text); letter-spacing: 0.2em; }
+    @keyframes stampPop { from { transform: scale(1.35); opacity: 0; filter: blur(4px); } to { transform: scale(1); opacity: 1; filter: blur(0); } }
 
     /* =========================================================================
-       VIEW 0: 첫 화면 게이트 (대형 로고 + 얇은 LIMES + 하드 글리치)
+       VIEW 0: 첫 화면 게이트
        ========================================================================= */
     #gate-screen {
-      position: fixed; inset: 0; z-index: 80;
-      background: var(--black);
+      position: fixed; inset: 0; z-index: 80; background: var(--black);
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 22px 30px; overflow: hidden;
       transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -416,9 +379,7 @@
       margin-top: 12px; font-family: var(--sans); font-weight: 300;
       font-size: clamp(13px, 1.8vw, 17px); letter-spacing: 0.06em; color: var(--sub); line-height: 1.45;
     }
-    .gate-cipher-strip {
-      margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--mint); letter-spacing: 0.14em; min-height: 18px;
-    }
+    .gate-cipher-strip { margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--mint); letter-spacing: 0.14em; min-height: 18px; }
     .gate-desc-bar {
       width: 100%; display: flex; align-items: center; justify-content: space-between;
       gap: 14px; flex-wrap: wrap; padding-top: 18px; border-top: 1px dashed rgba(23, 54, 79, 0.9);
@@ -456,10 +417,7 @@
     /* =========================================================================
        HACKED SERVER CONSOLE
        ========================================================================= */
-    #app-shell {
-      display: flex; flex-direction: column; min-height: 100vh;
-      opacity: 0; transition: opacity 0.45s ease;
-    }
+    #app-shell { display: flex; flex-direction: column; min-height: 100vh; opacity: 0; transition: opacity 0.45s ease; }
     #app-shell.visible { opacity: 1; }
 
     .intrusion-strip {
@@ -482,15 +440,10 @@
     }
     .trace-meter.critical {
       background: var(--crimson); color: #fff;
-      box-shadow: 0 0 18px rgba(189, 9, 39, 0.85);
-      animation: blink 0.6s infinite;
+      box-shadow: 0 0 18px rgba(189, 9, 39, 0.85); animation: blink 0.6s infinite;
     }
-    .trace-bar {
-      width: 64px; height: 6px; background: #1d0910; overflow: hidden; display: inline-block;
-    }
-    .trace-bar-fill {
-      height: 100%; width: 14%; background: var(--crimson); transition: width 0.35s ease;
-    }
+    .trace-bar { width: 64px; height: 6px; background: #1d0910; overflow: hidden; display: inline-block; }
+    .trace-bar-fill { height: 100%; width: 14%; background: var(--crimson); transition: width 0.35s ease; }
     .trace-meter.critical .trace-bar-fill { background: #fff; }
 
     .util-btn {
@@ -507,18 +460,14 @@
       display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
     }
     .dock-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .dock-brand img {
-      width: 38px; height: 38px; object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(9, 216, 199, 0.45));
-    }
+    .dock-brand img { width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(9, 216, 199, 0.45)); }
     .dock-brand:hover img { animation: heavyLogoGlitch 0.3s steps(2, end) infinite; }
     .dock-brand-text { font-family: var(--brand); font-size: 18px; letter-spacing: 0.18em; color: #fff; line-height: 1; }
     .dock-brand-sub { font-family: var(--mono); font-size: 9px; color: var(--mint); margin-top: 3px; letter-spacing: 0.14em; }
 
     .dock-nav { display: flex; flex-wrap: wrap; gap: 6px; }
     .dock-btn {
-      position: relative;
-      background: rgba(13, 26, 47, 0.72); border: 1px solid var(--slate);
+      position: relative; background: rgba(13, 26, 47, 0.72); border: 1px solid var(--slate);
       color: var(--sub); padding: 9px 15px; cursor: pointer;
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 13px; font-weight: 700; transition: all 0.15s ease;
@@ -526,23 +475,14 @@
     }
     .dock-num { font-family: var(--mono); font-size: 10.5px; color: var(--dim); font-weight: 800; }
     .dock-btn:hover { border-color: var(--mint-line); color: #fff; background: rgba(13, 26, 47, 0.95); }
-    .dock-btn.active {
-      background: var(--mint); border-color: var(--mint); color: var(--black);
-      box-shadow: 0 0 22px rgba(9, 216, 199, 0.32);
-    }
+    .dock-btn.active { background: var(--mint); border-color: var(--mint); color: var(--black); box-shadow: 0 0 22px rgba(9, 216, 199, 0.32); }
     .dock-btn.active .dock-num { color: var(--navy); }
     .dock-btn.vault-tab { border-color: rgba(189, 9, 39, 0.55); color: #ff9ba9; }
     .dock-btn.vault-tab .dock-num { color: var(--crimson); }
-    .dock-btn.vault-tab.active {
-      background: var(--crimson); border-color: var(--crimson); color: #fff;
-      box-shadow: 0 0 22px rgba(189, 9, 39, 0.45);
-    }
+    .dock-btn.vault-tab.active { background: var(--crimson); border-color: var(--crimson); color: #fff; box-shadow: 0 0 22px rgba(189, 9, 39, 0.45); }
     .dock-btn.vault-tab.active .dock-num { color: #ffd4dc; }
 
-    .ws-ticker {
-      overflow: hidden; border-bottom: 1px solid rgba(23, 54, 79, 0.75);
-      background: rgba(7, 14, 25, 0.9); padding: 5px 0;
-    }
+    .ws-ticker { overflow: hidden; border-bottom: 1px solid rgba(23, 54, 79, 0.75); background: rgba(7, 14, 25, 0.9); padding: 5px 0; }
     .ticker-track {
       display: flex; gap: 40px; width: max-content;
       font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--dim);
@@ -553,32 +493,21 @@
     .ticker-item.alert::before { color: var(--crimson); }
     @keyframes tickerSlide { to { transform: translateX(-50%); } }
 
-    .page-stage {
-      flex: 1; max-width: 1180px; width: 100%; margin: 0 auto;
-      padding: 34px 24px 76px;
-    }
+    .page-stage { flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 34px 24px 76px; }
     .page-view { display: none; }
     .page-view.active { display: block; animation: viewCutIn 0.24s ease; }
-    @keyframes viewCutIn {
-      from { opacity: 0; transform: translateY(8px); filter: blur(2px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0); }
-    }
+    @keyframes viewCutIn { from { opacity: 0; transform: translateY(8px); filter: blur(2px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
 
     .page-head {
       display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      padding-bottom: 16px; margin-bottom: 24px;
-      border-bottom: 1px solid var(--slate); position: relative;
+      padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--slate); position: relative;
     }
     .page-head::after {
       content: ""; position: absolute; bottom: -1px; left: 0; width: 130px; height: 2px;
       background: linear-gradient(90deg, var(--mint), var(--crimson));
     }
-    .page-eyebrow {
-      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--mint); font-weight: 700; margin-bottom: 6px;
-    }
-    .page-title {
-      margin: 0; font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; color: #fff; line-height: 1.15;
-    }
+    .page-eyebrow { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--mint); font-weight: 700; margin-bottom: 6px; }
+    .page-title { margin: 0; font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; color: #fff; line-height: 1.15; }
     .page-sub-hint { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 6px; }
     .page-index-badge { font-family: var(--brand); font-size: 36px; line-height: 1; color: rgba(9, 216, 199, 0.2); }
 
@@ -592,8 +521,7 @@
     .floor-stack { display: flex; flex-direction: column; gap: 6px; }
     .floor-btn {
       display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 10px;
-      padding: 12px 14px; text-align: left;
-      background: rgba(7, 14, 25, 0.9); border: 1px solid var(--slate);
+      padding: 12px 14px; text-align: left; background: rgba(7, 14, 25, 0.9); border: 1px solid var(--slate);
       color: var(--sub); cursor: pointer; transition: 0.14s;
     }
     .floor-btn:hover { border-color: var(--mint-line); color: #fff; background: rgba(13, 26, 47, 0.95); }
@@ -602,9 +530,7 @@
       border-color: var(--mint); color: #fff; box-shadow: inset 3px 0 0 var(--mint);
     }
     .floor-btn.locked-floor { border-color: rgba(189, 9, 39, 0.45); background: rgba(80, 10, 31, 0.22); }
-    .floor-btn.locked-floor.active {
-      background: rgba(189, 9, 39, 0.25); border-color: var(--crimson); box-shadow: inset 3px 0 0 var(--crimson);
-    }
+    .floor-btn.locked-floor.active { background: rgba(189, 9, 39, 0.25); border-color: var(--crimson); box-shadow: inset 3px 0 0 var(--crimson); }
     .fl-id { font-family: var(--brand); font-size: 13.5px; color: var(--mint); }
     .locked-floor .fl-id { color: #ff6278; }
     .fl-zone { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; }
@@ -643,27 +569,21 @@
 
     /* PAGE 02: 분류 · 규약 */
     .dir-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
-    .dir-column {
-      background: rgba(7, 14, 25, 0.86); border: 1px solid var(--slate);
-      padding: 18px; position: relative;
-    }
+    .dir-column { background: rgba(7, 14, 25, 0.86); border: 1px solid var(--slate); padding: 18px; position: relative; }
     .dir-column::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--mint); }
     .dir-column:nth-child(2)::before { background: #7f8cd4; }
     .dir-column:nth-child(3)::before { background: var(--crimson); }
-
     .dir-col-head { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px dashed var(--slate); }
     .dir-col-code { font-family: var(--mono); font-size: 10px; color: var(--mint); letter-spacing: 0.16em; }
     .dir-column:nth-child(3) .dir-col-code { color: #ff7c8f; }
     .dir-col-title { margin: 4px 0 2px; font-size: 17px; font-weight: 800; color: #fff; }
     .dir-col-sub { font-family: var(--mono); font-size: 9.5px; color: var(--dim); letter-spacing: 0.1em; }
-
     .file-list { display: flex; flex-direction: column; gap: 8px; }
     .file-row-btn {
       width: 100%; text-align: left; padding: 13px 14px;
       background: rgba(13, 26, 47, 0.72); border: 1px solid var(--slate);
       color: var(--text); cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      transition: all 0.15s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: all 0.15s ease;
     }
     .file-row-btn:hover { border-color: var(--mint); background: rgba(9, 216, 199, 0.1); transform: translateX(3px); }
     .file-row-left { min-width: 0; }
@@ -672,15 +592,12 @@
     .file-row-tag { font-family: var(--mono); font-size: 10px; color: var(--dim); display: block; margin-top: 2px; }
     .file-row-open {
       flex-shrink: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 800;
-      color: var(--mint); padding: 4px 8px; border: 1px solid rgba(9, 216, 199, 0.3);
-      background: rgba(3, 6, 11, 0.6);
+      color: var(--mint); padding: 4px 8px; border: 1px solid rgba(9, 216, 199, 0.3); background: rgba(3, 6, 11, 0.6);
     }
     .file-row-btn:hover .file-row-open { background: var(--mint); color: var(--black); }
 
     /* PAGE 03: 개체 기록 */
-    .archive-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px;
-    }
+    .archive-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
     .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .cat-btn {
       background: rgba(7, 14, 25, 0.9); border: 1px solid var(--slate); color: var(--sub);
@@ -691,7 +608,6 @@
     .cat-btn:hover { border-color: var(--mint-line); color: #fff; }
     .cat-btn.active { background: var(--mint); border-color: var(--mint); color: var(--black); font-weight: 800; }
     .cat-btn.active .cat-count { background: var(--navy); color: var(--mint); }
-
     .search-box {
       background: rgba(3, 6, 11, 0.94); border: 1px solid var(--slate); color: #fff;
       font-family: var(--mono); font-size: 12px; padding: 8px 13px; min-width: 230px; outline: none;
@@ -709,12 +625,8 @@
     .ec-inner { display: grid; grid-template-columns: 1fr; height: 100%; }
     .entity-card.has-image .ec-inner { grid-template-columns: 280px 1fr; }
 
-    .ec-feed {
-      position: relative; background: #02050a; border-right: 1px solid var(--slate); min-height: 250px; overflow: hidden;
-    }
-    .ec-feed img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 16%; display: block; transition: transform 0.45s ease;
-    }
+    .ec-feed { position: relative; background: #02050a; border-right: 1px solid var(--slate); min-height: 250px; overflow: hidden; }
+    .ec-feed img { width: 100%; height: 100%; object-fit: cover; object-position: center 16%; display: block; transition: transform 0.45s ease; }
     .entity-card:hover .ec-feed img { transform: scale(1.04); }
     .feed-grad {
       position: absolute; inset: 0; pointer-events: none;
@@ -722,8 +634,7 @@
     }
     .feed-scan {
       position: absolute; left: 0; right: 0; height: 2px;
-      background: var(--mint); box-shadow: 0 0 12px var(--mint); opacity: 0.72;
-      animation: scanDown 3.5s linear infinite;
+      background: var(--mint); box-shadow: 0 0 12px var(--mint); opacity: 0.72; animation: scanDown 3.5s linear infinite;
     }
     @keyframes scanDown { 0% { top: -5%; opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.85; } 100% { top: 105%; opacity: 0; } }
     .feed-hud-top {
@@ -731,10 +642,7 @@
       display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; color: var(--mint);
     }
     .rec-pill { background: var(--crimson); color: #fff; padding: 1px 6px; font-weight: 800; animation: blink 1.2s infinite; }
-    .feed-hud-bot {
-      position: absolute; bottom: 10px; left: 10px; right: 10px;
-      font-family: var(--mono); font-size: 9.5px; color: rgba(233, 243, 244, 0.78);
-    }
+    .feed-hud-bot { position: absolute; bottom: 10px; left: 10px; right: 10px; font-family: var(--mono); font-size: 9.5px; color: rgba(233, 243, 244, 0.78); }
 
     .ec-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
     .ec-head {
@@ -743,9 +651,7 @@
     }
     .ec-num { font-family: var(--brand); font-size: 26px; line-height: 1; color: var(--mint); }
     .ec-code { font-family: var(--mono); font-size: 13px; font-weight: 800; color: #fff; margin-left: 8px; }
-    .risk-badge {
-      font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: 0.1em; padding: 3px 8px; border: 1px solid transparent;
-    }
+    .risk-badge { font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: 0.1em; padding: 3px 8px; border: 1px solid transparent; }
     .risk-CRITICAL { color: #ff8c9b; background: var(--maroon); border-color: var(--crimson); }
     .risk-RESTRICTED { color: var(--mint); background: var(--mint-dim); border-color: var(--mint-line); }
     .risk-ARCHIVED { color: #d6b2d0; background: var(--plum-dim); border-color: #7c4271; }
@@ -768,22 +674,19 @@
     .empty-vault-msg { max-width: 480px; margin: 0 auto 12px; font-size: 13.5px; color: var(--sub); }
     .empty-vault-sub { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: 0.14em; }
 
-    /* PAGE 04: 기밀 문서 */
+    /* =========================================================================
+       PAGE 04: 기밀 문서 + 암호화 블랙박스 복구 단말
+       ========================================================================= */
     .vault-warning-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding: 12px 16px; margin-bottom: 20px;
-      background: repeating-linear-gradient(
-        -45deg, rgba(80, 10, 31, 0.48) 0 14px, rgba(3, 6, 11, 0.9) 14px 28px
-      );
+      background: repeating-linear-gradient(-45deg, rgba(80, 10, 31, 0.48) 0 14px, rgba(3, 6, 11, 0.9) 14px 28px);
       border: 1px solid var(--crimson-line);
       font-family: var(--mono); font-size: 11px; color: #ff98a7;
     }
 
     .vault-rack { display: flex; flex-direction: column; gap: 12px; }
-    .vault-folder {
-      border: 1px solid var(--slate); background: rgba(7, 14, 25, 0.92);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
+    .vault-folder { border: 1px solid var(--slate); background: rgba(7, 14, 25, 0.92); transition: border-color 0.2s, box-shadow 0.2s; }
     .vault-folder.type-manual {
       border-color: rgba(189, 9, 39, 0.55);
       background: linear-gradient(135deg, rgba(13, 26, 47, 0.92) 0%, rgba(65, 30, 58, 0.36) 100%);
@@ -807,9 +710,7 @@
       padding: 6px 12px; background: var(--navy); border: 1px solid var(--mint-line); color: var(--mint);
       min-width: 104px; text-align: center;
     }
-    .type-manual .vf-badge, .type-secret .vf-badge {
-      background: var(--maroon); border-color: var(--crimson); color: #ff8e9e;
-    }
+    .type-manual .vf-badge, .type-secret .vf-badge { background: var(--maroon); border-color: var(--crimson); color: #ff8e9e; }
     .vf-title-group { display: flex; flex-direction: column; gap: 3px; }
     .vf-meta { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 0.12em; }
     .vf-title { font-size: 16px; font-weight: 800; color: #fff; }
@@ -820,32 +721,22 @@
       padding: 7px 14px; border: 1px solid var(--mint-line); color: var(--mint);
       background: var(--mint-dim); white-space: nowrap; transition: 0.15s;
     }
-    .type-manual .vf-action-pill {
-      border-color: var(--crimson); color: #ff98a7; background: rgba(189, 9, 39, 0.16);
-    }
-    .type-secret .vf-action-pill {
-      border-color: rgba(189, 9, 39, 0.55); color: #ff6278; background: rgba(80, 10, 31, 0.55);
-    }
+    .type-manual .vf-action-pill { border-color: var(--crimson); color: #ff98a7; background: rgba(189, 9, 39, 0.16); }
+    .type-secret .vf-action-pill { border-color: rgba(189, 9, 39, 0.55); color: #ff6278; background: rgba(80, 10, 31, 0.55); }
     .vf-header:hover .vf-action-pill { background: var(--mint); color: var(--black); }
     .type-manual .vf-header:hover .vf-action-pill,
     .type-secret .vf-header:hover .vf-action-pill { background: var(--crimson); color: #fff; }
 
-    .vf-drawer {
-      display: none; border-top: 1px dashed var(--slate);
-      padding: 20px 22px 22px; background: rgba(3, 6, 11, 0.82);
-    }
+    .vf-drawer { display: none; border-top: 1px dashed var(--slate); padding: 20px 22px 22px; background: rgba(3, 6, 11, 0.82); }
     .vf-drawer.open { display: block; animation: viewCutIn 0.22s ease; }
 
-    .vf-decrypt-stage {
-      padding: 16px; border: 1px solid var(--crimson-line); background: rgba(80, 10, 31, 0.28);
-    }
+    .vf-decrypt-stage { padding: 16px; border: 1px solid var(--crimson-line); background: rgba(80, 10, 31, 0.28); }
     .vf-warn-text { font-family: var(--mono); font-size: 11.5px; color: #ff96a5; margin-bottom: 12px; }
     .vf-prog-track { height: 6px; background: var(--black); border: 1px solid var(--crimson); margin-bottom: 12px; overflow: hidden; }
     .vf-prog-fill { height: 100%; width: 0%; background: var(--crimson); box-shadow: 0 0 12px var(--crimson); transition: width 0.08s linear; }
     .vf-force-btn {
       background: var(--crimson); border: 1px solid #ff7d90; color: #fff;
-      font-family: var(--mono); font-size: 11.5px; font-weight: 800; padding: 9px 18px;
-      cursor: pointer; letter-spacing: 0.1em;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 800; padding: 9px 18px; cursor: pointer; letter-spacing: 0.1em;
     }
     .vf-force-btn:hover { background: var(--mint); border-color: var(--mint); color: var(--black); }
 
@@ -864,10 +755,7 @@
       color: rgba(189, 9, 39, 0.55); border: 1px solid rgba(189, 9, 39, 0.45);
       padding: 2px 8px; pointer-events: none;
     }
-    .doc-stamp-head {
-      font-family: var(--mono); font-size: 10.5px; color: var(--mint);
-      margin-bottom: 12px; letter-spacing: 0.12em;
-    }
+    .doc-stamp-head { font-family: var(--mono); font-size: 10.5px; color: var(--mint); margin-bottom: 12px; letter-spacing: 0.12em; }
     .type-manual .doc-stamp-head { color: #ff7c8f; }
     .doc-body-text { font-size: 14.2px; color: #dfeff1; }
     .doc-body-text p { margin: 0 0 11px; }
@@ -878,6 +766,134 @@
       background: rgba(189, 9, 39, 0.16); font-family: var(--mono); font-size: 11.5px; color: #ff647a;
     }
     .deny-banner.show { display: block; }
+
+    /* 암호화 블랙박스 교신 섹션 (04 기밀 문서 하단) */
+    .blackbox-sec { margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--slate); }
+    .bb-sec-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .bb-sec-title { margin: 0; font-size: 17px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 9px; }
+    .bb-sec-title::before { content: "/"; font-family: var(--mono); color: var(--crimson); }
+    .bb-sec-tag { font-family: var(--mono); font-size: 10.5px; color: #ff7d90; letter-spacing: 0.14em; }
+
+    .bb-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+    .bb-card {
+      background: linear-gradient(155deg, rgba(13, 26, 47, 0.94) 0%, rgba(3, 6, 11, 0.98) 65%, rgba(80, 10, 31, 0.36) 100%);
+      border: 1px solid var(--crimson-line); padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      cursor: pointer; transition: 0.16s;
+    }
+    .bb-card.unlocked { border-color: var(--mint); }
+    .bb-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.65); }
+    .bb-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; }
+    .bb-id { color: var(--mint); font-weight: 800; letter-spacing: 0.12em; }
+    .bb-lock-pill {
+      padding: 2px 8px; font-size: 10px; font-weight: 800;
+      border: 1px solid var(--crimson); background: var(--maroon); color: #ff94a3;
+    }
+    .bb-card.unlocked .bb-lock-pill { border-color: var(--mint); background: var(--mint-dim); color: var(--mint); }
+    .bb-title { margin: 0; font-size: 16.5px; font-weight: 800; color: #fff; }
+    .bb-meta { font-family: var(--mono); font-size: 10.5px; color: var(--dim); }
+    .bb-hint {
+      padding: 8px 11px; background: rgba(3, 6, 11, 0.85); border-left: 2px solid var(--crimson);
+      font-family: var(--mono); font-size: 11px; color: var(--sub);
+    }
+    .bb-card.unlocked .bb-hint { border-left-color: var(--mint); color: var(--mint); }
+    .bb-btn-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px dashed var(--slate);
+      font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: #ff8c9b;
+    }
+    .bb-card.unlocked .bb-btn-row { color: var(--mint); }
+
+    /* PIN 키패드 모달 */
+    .pin-sheet {
+      width: 100%; max-width: 390px;
+      background: var(--navy); border: 1px solid var(--crimson-line); border-top: 3px solid var(--crimson);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92); overflow: hidden;
+      animation: viewCutIn 0.18s ease;
+    }
+    .pin-body { padding: 22px; text-align: center; }
+    .pin-target-id { font-family: var(--brand); font-size: 15px; color: var(--mint); letter-spacing: 0.16em; margin-bottom: 4px; }
+    .pin-hint-txt { font-family: var(--mono); font-size: 11px; color: var(--sub); margin-bottom: 18px; }
+    .pin-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    .pin-slot {
+      height: 54px; display: flex; align-items: center; justify-content: center;
+      background: var(--black); border: 1px solid var(--slate);
+      font-family: var(--brand); font-size: 24px; color: var(--mint);
+      transition: border-color 0.15s;
+    }
+    .pin-slot.filled { border-color: var(--mint); box-shadow: inset 0 0 12px rgba(9, 216, 199, 0.15); }
+    .pin-status {
+      min-height: 20px; margin-bottom: 14px;
+      font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 0.08em;
+    }
+    .pin-status.err { color: #ff6278; font-weight: 800; }
+    .pin-status.ok { color: var(--mint); font-weight: 800; }
+    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kp-btn {
+      height: 48px; background: rgba(7, 14, 25, 0.92); border: 1px solid var(--slate);
+      color: #fff; font-family: var(--mono); font-size: 17px; font-weight: 700;
+      cursor: pointer; transition: 0.12s;
+    }
+    .kp-btn:hover { border-color: var(--mint); background: var(--mint-dim); color: var(--mint); }
+    .kp-btn:active { transform: scale(0.96); }
+    .kp-btn.fn { font-size: 11.5px; color: var(--sub); }
+    .kp-btn.fn-enter { background: var(--maroon); border-color: var(--crimson); color: #ff94a3; font-size: 11.5px; }
+    .kp-btn.fn-enter:hover { background: var(--crimson); color: #fff; }
+
+    /* 블랙박스 녹취 플레이어 모달 */
+    .bb-player-wrap { display: flex; flex-direction: column; gap: 16px; }
+    .bb-corrupt-banner {
+      padding: 9px 13px; background: rgba(80, 10, 31, 0.34); border: 1px dashed var(--crimson-line);
+      font-family: var(--mono); font-size: 11px; color: #ff94a3;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .bb-wave-box { border: 1px solid var(--slate); background: #02050a; overflow: hidden; }
+    .bb-wave-canvas-wrap { height: 96px; width: 100%; position: relative; }
+    #bb-wave-canvas { display: block; width: 100%; height: 100%; }
+    .bb-controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 10px 14px; background: rgba(13, 26, 47, 0.9); border-top: 1px solid var(--slate);
+    }
+    .bb-ctrl-btns { display: flex; gap: 8px; }
+    .bb-play-btn {
+      background: var(--mint); border: 1px solid var(--mint); color: var(--black);
+      font-family: var(--mono); font-size: 11.5px; font-weight: 800; padding: 7px 16px; cursor: pointer;
+    }
+    .bb-play-btn:hover { background: #fff; }
+    .bb-stop-btn {
+      background: transparent; border: 1px solid var(--crimson-line); color: #ff8e9e;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 800; padding: 7px 14px; cursor: pointer;
+    }
+    .bb-stop-btn:hover { background: var(--crimson); color: #fff; }
+    .bb-timecode { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--mint); letter-spacing: 0.08em; }
+    .bb-prog-bar { height: 4px; background: #08111e; width: 100%; }
+    .bb-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint), var(--crimson)); transition: width 0.1s linear; }
+
+    .bb-transcript {
+      min-height: 240px; max-height: 330px; overflow-y: auto;
+      padding: 16px; background: #02050a; border: 1px solid var(--slate);
+      font-family: var(--mono); font-size: 12.5px; line-height: 1.75;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .bb-placeholder { color: var(--dim); text-align: center; margin: auto; font-size: 12px; }
+    .bb-line {
+      display: grid; grid-template-columns: 64px 76px 1fr; gap: 10px; align-items: baseline;
+      padding: 6px 8px; border-left: 2px solid var(--slate); background: rgba(13, 26, 47, 0.35);
+      animation: viewCutIn 0.16s ease;
+    }
+    .bb-line.role-sys  { border-left-color: var(--crimson); background: rgba(80, 10, 31, 0.26); }
+    .bb-line.role-unit { border-left-color: var(--mint); background: rgba(9, 216, 199, 0.07); }
+    .bb-line.role-hq   { border-left-color: #6c889e; background: rgba(23, 54, 79, 0.35); }
+    .bb-tc { color: var(--dim); font-size: 11px; }
+    .bb-spk { font-weight: 800; font-size: 11px; letter-spacing: 0.06em; }
+    .role-sys .bb-spk  { color: #ff6e82; }
+    .role-unit .bb-spk { color: var(--mint); }
+    .role-hq .bb-spk   { color: #b7d0e2; }
+    .bb-txt { font-family: var(--sans); font-size: 13.8px; color: #e8f4f5; }
+    .role-sys .bb-txt { font-family: var(--mono); font-size: 12px; color: #ffa0ae; }
 
     .shake { animation: shakeAnim 0.32s ease; }
     @keyframes shakeAnim {
@@ -915,9 +931,7 @@
       cursor: pointer; user-select: none; transition: all 0.2s ease;
     }
     .redacted:hover { border-color: var(--crimson); background: var(--maroon); }
-    .redacted.revealed {
-      background: rgba(189, 9, 39, 0.24); color: #ffd4dc; border-color: var(--crimson-line); user-select: text;
-    }
+    .redacted.revealed { background: rgba(189, 9, 39, 0.24); color: #ffd4dc; border-color: var(--crimson-line); user-select: text; }
     .struck { color: var(--dim); text-decoration: line-through; }
 
     .modal-bg {
@@ -929,8 +943,7 @@
     .modal-sheet {
       width: 100%; max-width: 800px; max-height: 90vh; overflow-y: auto;
       background: var(--navy); border: 1px solid var(--mint-line); border-top: 3px solid var(--mint);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
-      animation: viewCutIn 0.2s ease;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9); animation: viewCutIn 0.2s ease;
     }
     .modal-head {
       position: sticky; top: 0; z-index: 10; background: rgba(3, 6, 11, 0.97);
@@ -959,17 +972,10 @@
       padding: 14px; background: rgba(3, 6, 11, 0.8); border: 1px solid var(--slate); margin-bottom: 22px;
     }
 
-    /* B5 격리실 실시간 파형 오실로스코프 패널 */
-    .telemetry-panel {
-      margin-bottom: 22px;
-      border: 1px solid var(--slate);
-      background: #02050a;
-      overflow: hidden;
-    }
+    .telemetry-panel { margin-bottom: 22px; border: 1px solid var(--slate); background: #02050a; overflow: hidden; }
     .tele-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      padding: 8px 14px; background: rgba(13, 26, 47, 0.9);
-      border-bottom: 1px solid var(--slate);
+      padding: 8px 14px; background: rgba(13, 26, 47, 0.9); border-bottom: 1px solid var(--slate);
       font-family: var(--mono); font-size: 10.5px;
     }
     .tele-title { color: var(--mint); font-weight: 800; letter-spacing: 0.12em; display: flex; align-items: center; gap: 8px; }
@@ -985,8 +991,7 @@
     #telemetry-canvas { display: block; width: 100%; height: 100%; }
     .tele-foot {
       display: flex; justify-content: space-between; padding: 6px 14px;
-      border-top: 1px dashed rgba(23, 54, 79, 0.85);
-      font-family: var(--mono); font-size: 9.5px; color: var(--dim);
+      border-top: 1px dashed rgba(23, 54, 79, 0.85); font-family: var(--mono); font-size: 9.5px; color: var(--dim);
     }
 
     .dossier-sec { margin-bottom: 22px; }
@@ -1029,13 +1034,12 @@
       .intrusion-alert-bar { padding: 6px 16px; }
       .page-stage { padding: 24px 16px 60px; }
       .vf-header { padding: 14px 16px; }
+      .bb-line { grid-template-columns: 1fr; gap: 2px; }
     }
   </style>
 </head>
 <body>
-  <!-- =======================================================================
-       TRACE 100% LOCKDOWN OVERLAY (감찰국 역추적 완료 — 강제 차단)
-       ======================================================================= -->
+  <!-- TRACE 100% LOCKDOWN OVERLAY -->
   <div id="lockdown-screen" role="alertdialog" aria-modal="true">
     <div class="lockdown-box">
       <div class="lockdown-stripe"></div>
@@ -1058,9 +1062,7 @@
   <div id="shutter-top"></div>
   <div id="shutter-bot"></div>
 
-  <!-- =======================================================================
-       BREACH LOADER (느린 침투 + 72.4% 방화벽 경고/돌파 + 100% 스탬프 클라이맥스)
-       ======================================================================= -->
+  <!-- BREACH LOADER -->
   <div id="breach-loader">
     <div class="loader-window" id="loader-window">
       <div class="loader-top-bar">
@@ -1092,9 +1094,7 @@
     </div>
   </div>
 
-  <!-- =======================================================================
-       VIEW 0: 첫 화면 게이트
-       ======================================================================= -->
+  <!-- VIEW 0: 첫 화면 게이트 -->
   <section id="gate-screen">
     <canvas id="matrix-canvas"></canvas>
     <div class="gate-tear-bar"></div>
@@ -1157,16 +1157,14 @@
     </div>
   </section>
 
-  <!-- =======================================================================
-       HACKED LIMES SERVER CONSOLE
-       ======================================================================= -->
+  <!-- HACKED LIMES SERVER CONSOLE -->
   <div id="app-shell">
     <header class="intrusion-strip">
       <div class="intrusion-alert-bar">
         <div class="ia-left">
           <span><span class="dot-pulse red"></span> <strong style="color:#ff8093;">UNSANCTIONED MIRROR</strong></span>
           <span id="hud-clock" style="color:var(--sub);">00:00:00</span>
-          <span class="trace-meter" id="trace-meter" title="기밀 문서 열람 및 검열 해제 시 상승 · 100% 도달 시 강제 차단">
+          <span class="trace-meter" id="trace-meter" title="기밀 열람 및 검열 해제 시 상승 · 100% 도달 시 강제 차단">
             TRACE RISK <span id="trace-val">14%</span>
             <span class="trace-bar"><span class="trace-bar-fill" id="trace-fill"></span></span>
           </span>
@@ -1201,7 +1199,7 @@
     </footer>
   </div>
 
-  <!-- 공용 상세 문서 열람 모달 -->
+  <!-- 공용 상세 문서 모달 -->
   <div class="modal-bg" id="doc-modal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1216,6 +1214,81 @@
     </div>
   </div>
 
+  <!-- PIN 암호 입력 키패드 모달 -->
+  <div class="modal-bg" id="pin-modal" role="dialog" aria-modal="true">
+    <div class="pin-sheet" id="pin-sheet">
+      <div class="modal-head">
+        <span style="font-family:var(--mono);font-size:11px;font-weight:800;color:#ff8a9b;letter-spacing:0.12em;">SECURITY KEYPAD // 4-DIGIT PIN</span>
+        <button class="modal-close" id="pin-close-btn">CANCEL</button>
+      </div>
+      <div class="pin-body">
+        <div class="pin-target-id" id="pin-target-id">REC-H014</div>
+        <div class="pin-hint-txt" id="pin-hint-txt">HINT</div>
+        <div class="pin-slots" id="pin-slots">
+          <div class="pin-slot">-</div>
+          <div class="pin-slot">-</div>
+          <div class="pin-slot">-</div>
+          <div class="pin-slot">-</div>
+        </div>
+        <div class="pin-status" id="pin-status">4자리 암호를 입력하십시오.</div>
+        <div class="keypad-grid" id="keypad-grid">
+          <button class="kp-btn" data-key="1">1</button>
+          <button class="kp-btn" data-key="2">2</button>
+          <button class="kp-btn" data-key="3">3</button>
+          <button class="kp-btn" data-key="4">4</button>
+          <button class="kp-btn" data-key="5">5</button>
+          <button class="kp-btn" data-key="6">6</button>
+          <button class="kp-btn" data-key="7">7</button>
+          <button class="kp-btn" data-key="8">8</button>
+          <button class="kp-btn" data-key="9">9</button>
+          <button class="kp-btn fn" data-key="CLR">CLR</button>
+          <button class="kp-btn" data-key="0">0</button>
+          <button class="kp-btn fn-enter" data-key="OK">UNLOCK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 손상된 블랙박스 녹취 플레이어 모달 -->
+  <div class="modal-bg" id="bb-modal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="dot-pulse red"></span>
+          <span class="ec-code" id="bb-m-code" style="margin:0;"></span>
+          <span class="risk-badge risk-CRITICAL">CORRUPTED LOG</span>
+        </div>
+        <button class="modal-close" id="bb-close-btn">CLOSE [ESC]</button>
+      </div>
+      <div class="modal-body">
+        <div class="bb-player-wrap">
+          <div class="bb-corrupt-banner">
+            <span>⚠ [오디오 트랙 손상 — 무전 신호 파형 및 텍스트 로그만 복구됨]</span>
+            <span id="bb-m-meta"></span>
+          </div>
+
+          <div class="bb-wave-box">
+            <div class="bb-wave-canvas-wrap">
+              <canvas id="bb-wave-canvas"></canvas>
+            </div>
+            <div class="bb-prog-bar"><div class="bb-prog-fill" id="bb-prog-fill"></div></div>
+            <div class="bb-controls">
+              <div class="bb-ctrl-btns">
+                <button class="bb-play-btn" id="bb-play-btn">▶ 복구 재생</button>
+                <button class="bb-stop-btn" id="bb-stop-btn">■ 정지</button>
+              </div>
+              <span class="bb-timecode" id="bb-timecode">00:00.0 / 00:35.0</span>
+            </div>
+          </div>
+
+          <div class="bb-transcript" id="bb-transcript">
+            <div class="bb-placeholder">&gt; [▶ 복구 재생] 버튼을 누르면 손상된 교신 파형과 타임코드 로그가 순차 재생됩니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./archive.js"></script>
   <script>
     (function () {
@@ -1226,11 +1299,13 @@
       }
 
       /* =====================================================================
-         WEB AUDIO SYNTHESIZER (사운드 엔진 + 역추적 100% 경고 사이렌)
+         WEB AUDIO SYNTHESIZER (터미널 + 사이렌 + 블랙박스 무전기 사운드 엔진)
          ===================================================================== */
       const SFX = (() => {
         let ctx = null;
         let enabled = true;
+        let radioBedNode = null;
+        let radioBedGain = null;
 
         function ensure() {
           if (!enabled) return null;
@@ -1259,7 +1334,7 @@
           osc.stop(now + dur + 0.02);
         }
 
-        function noiseBurst(dur = 0.09, vol = 0.06, delay = 0) {
+        function noiseBurst(dur = 0.09, vol = 0.06, delay = 0, freq = 1400) {
           const c = ensure();
           if (!c) return;
           const now = c.currentTime + delay;
@@ -1271,7 +1346,8 @@
           src.buffer = buf;
           const filter = c.createBiquadFilter();
           filter.type = 'bandpass';
-          filter.frequency.value = 1400;
+          filter.frequency.value = freq;
+          filter.Q.value = 1.6;
           const gain = c.createGain();
           gain.gain.setValueAtTime(vol, now);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
@@ -1279,9 +1355,50 @@
           src.start(now);
         }
 
+        function stopRadioBed() {
+          if (radioBedNode) {
+            try { radioBedNode.stop(); } catch (e) {}
+            try { radioBedNode.disconnect(); } catch (e) {}
+            radioBedNode = null;
+          }
+          if (radioBedGain) {
+            try { radioBedGain.disconnect(); } catch (e) {}
+            radioBedGain = null;
+          }
+        }
+
+        function startRadioBed() {
+          stopRadioBed();
+          const c = ensure();
+          if (!c) return;
+          const bufSize = c.sampleRate * 2;
+          const buf = c.createBuffer(1, bufSize, c.sampleRate);
+          const out = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) out[i] = Math.random() * 2 - 1;
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          const bp = c.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1150;
+          bp.Q.value = 2.0;
+          const g = c.createGain();
+          g.gain.value = 0.026;
+          src.connect(bp); bp.connect(g); g.connect(c.destination);
+          src.start();
+          radioBedNode = src;
+          radioBedGain = g;
+        }
+
         return {
-          toggle() { enabled = !enabled; if (enabled) this.click(); return enabled; },
+          toggle() {
+            enabled = !enabled;
+            if (!enabled) stopRadioBed();
+            else this.click();
+            return enabled;
+          },
           click() { tone(860, 0.045, 'triangle', 0.055, 420); },
+          key() { tone(740, 0.038, 'sine', 0.05, 620); },
           openFile() { tone(520, 0.06, 'sine', 0.05, 780); tone(980, 0.07, 'triangle', 0.04, 1180, 0.04); },
           tick(high) { tone(high ? 1120 : 620, 0.025, 'square', 0.022); },
           peel() { noiseBurst(0.06, 0.05); tone(920, 0.05, 'sine', 0.04, 620); },
@@ -1305,7 +1422,6 @@
             tone(155, 0.14, 'sawtooth', 0.09, 130, 0);
             tone(128, 0.19, 'sawtooth', 0.09, 105, 0.12);
           },
-          // 역추적 100% 감찰국 경보 사이렌 (약 2초간 3회 스윕 + 저음 충격)
           siren() {
             for (let i = 0; i < 3; i++) {
               const offset = i * 0.62;
@@ -1314,12 +1430,35 @@
               tone(95, 0.28, 'triangle', 0.12, 48, offset);
             }
             noiseBurst(0.28, 0.09, 0);
+          },
+          // 블랙박스 전용 무전 큐 사운드
+          startRadioBed,
+          stopRadioBed,
+          radioCue(type) {
+            if (type === 'roger') {
+              noiseBurst(0.08, 0.07, 0, 1800);
+              tone(1480, 0.06, 'sine', 0.055, 1480, 0.04);
+              tone(1180, 0.08, 'sine', 0.045, 1180, 0.11);
+            } else if (type === 'static') {
+              noiseBurst(0.26, 0.095, 0, 1300);
+              noiseBurst(0.14, 0.07, 0.18, 2200);
+            } else if (type === 'alarm') {
+              tone(620, 0.18, 'sawtooth', 0.07, 520, 0);
+              tone(620, 0.18, 'sawtooth', 0.07, 520, 0.24);
+              noiseBurst(0.1, 0.05, 0.05, 1500);
+            } else if (type === 'cutoff') {
+              tone(920, 0.18, 'square', 0.065, 220, 0);
+              noiseBurst(0.22, 0.1, 0.08, 950);
+            } else if (type === 'flatline') {
+              tone(440, 0.9, 'sine', 0.055, 415, 0);
+              noiseBurst(0.32, 0.08, 0.65, 1200);
+            }
           }
         };
       })();
 
       /* ---------------------------------------------------------------------
-         유틸리티: 텍스트 포매터 & 글리치 스크램블
+         유틸리티
          --------------------------------------------------------------------- */
       function esc(str) {
         return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1378,7 +1517,7 @@
       });
 
       const tHtml = data.site.ticker.map(t => {
-        const alert = /RESTRICTED|MANUAL|UNSANCTIONED|AMNESTIC/i.test(t);
+        const alert = /RESTRICTED|MANUAL|UNSANCTIONED|AMNESTIC|PIN ENCRYPTED/i.test(t);
         return `<span class="ticker-item ${alert ? 'alert' : ''}">${esc(t)}</span>`;
       }).join('');
       document.getElementById('ticker-track').innerHTML = tHtml + tHtml;
@@ -1423,7 +1562,7 @@
         'STATUS // FILTER_BYPASS_STANDBY',
         'WARN // SIGNAL_DRIFT_0.42%',
         'NODE // 0x411E3A_MIRROR_OPEN',
-        'VAULT // DOC-03_02_ENCRYPTED',
+        'VAULT // REC-H014_PIN_LOCKED',
         'AUTH // INTRUSION_SESSION_READY'
       ];
       let cipherIdx = 0;
@@ -1441,7 +1580,7 @@
       });
 
       /* ---------------------------------------------------------------------
-         게이트 배경: 16진수 데이터/노이즈 스트림
+         게이트 배경: 16진수 데이터 스트림
          --------------------------------------------------------------------- */
       const canvas = document.getElementById('matrix-canvas');
       const ctx = canvas.getContext('2d');
@@ -1509,12 +1648,14 @@
         if (lockdownActive) return;
         lockdownActive = true;
 
-        // 열려있는 모달·파형 모니터 즉시 종료
+        // 열려있는 모든 모달·파형·블랙박스 사운드 즉시 정지
         stopTelemetry();
+        stopBlackboxPlayback();
         modal.classList.remove('open');
+        pinModal.classList.remove('open');
+        bbModal.classList.remove('open');
         document.body.style.overflow = '';
 
-        // 2.2초간 사이렌 + 기억 소거 대기 경고 화면
         lockdownEl.classList.add('active');
         SFX.siren();
 
@@ -1522,19 +1663,18 @@
           lockdownEl.classList.remove('active');
           lockdownActive = false;
 
-          // 세션 초기화 및 게이트 강제 복귀
           traceRisk = 14;
           countedEntities.clear();
+          unlockedBlackboxes.clear();
           updateTraceUI();
           resetVaultState();
+          renderBlackboxes();
 
-          // 검열 바 다시 봉인
           document.querySelectorAll('.redacted').forEach(r => {
             r.classList.remove('revealed');
             delete r.dataset.counted;
           });
 
-          // 강제 재접속 안내 표시
           purgeNoticeEl.classList.add('show');
           gateEl.classList.remove('exited');
           appEl.classList.remove('visible');
@@ -1593,9 +1733,7 @@
             </div>
             <span class="page-index-badge">01</span>
           </div>
-
           <div class="preamble-strip">${fmtInline(data.site.serverPreamble)}</div>
-
           <div class="facility-explorer">
             <div class="floor-stack" id="floor-stack">
               ${data.facilities.map((f, idx) => `
@@ -1621,7 +1759,6 @@
             </div>
             <span class="page-index-badge">02</span>
           </div>
-
           <div class="dir-columns" id="protocol-dir">
             ${data.protocols.map((grp, gIdx) => `
               <div class="dir-column">
@@ -1660,7 +1797,6 @@
             </div>
             <span class="page-index-badge">03</span>
           </div>
-
           <div class="archive-toolbar">
             <div class="cat-pills" id="cat-pills">
               ${data.entityCategories.map((c, i) => {
@@ -1670,7 +1806,6 @@
             </div>
             <input type="text" id="entity-search" class="search-box" placeholder="> 코드명 · 키워드 검색..." />
           </div>
-
           <div class="entity-grid" id="entity-grid"></div>
         </section>
       `;
@@ -1688,10 +1823,19 @@
 
           <div class="vault-warning-banner">
             <span>⚠ UNAUTHORIZED ACCESS ALERT // 기밀 문서 무단 열람 시 감찰 역추적 수치가 상승하며 100% 도달 시 강제 차단됩니다.</span>
-            <span>VAULT: 06 FILES INDEXED</span>
+            <span>VAULT: 06 FILES + BLACKBOX</span>
           </div>
 
           <div class="vault-rack" id="vault-rack"></div>
+
+          <!-- 암호화 블랙박스 교신 복구 단말 -->
+          <div class="blackbox-sec">
+            <div class="bb-sec-head">
+              <h3 class="bb-sec-title">암호화 블랙박스 교신 복구</h3>
+              <span class="bb-sec-tag">PIN PROTECTED // CORRUPTED AUDIO LOGS</span>
+            </div>
+            <div class="bb-list" id="bb-list"></div>
+          </div>
         </section>
       `;
 
@@ -1791,7 +1935,7 @@
       });
 
       /* =====================================================================
-         B5 격리실 실시간 파형 오실로스코프 엔진 (심박 ECG + 코어 폭주도)
+         B5 격리실 실시간 파형 오실로스코프 엔진
          ===================================================================== */
       let teleRafId = null;
       let teleStatTimer = null;
@@ -1822,46 +1966,38 @@
         let currentBpm = 88;
         let currentSurge = 64.2;
 
-        // 실시간 ECG 한 심박 주기 함수 (0~1 사이 phase)
         function sampleEcg(t) {
-          if (t > 0.10 && t < 0.18) return Math.sin(((t - 0.10) / 0.08) * Math.PI) * 0.16;       // P파
-          if (t >= 0.24 && t < 0.27) return -((t - 0.24) / 0.03) * 0.22;                          // Q파
-          if (t >= 0.27 && t < 0.31) return -0.22 + ((t - 0.27) / 0.04) * 1.18;                   // R 상승
-          if (t >= 0.31 && t < 0.35) return 0.96 - ((t - 0.31) / 0.04) * 1.28;                    // S 하강
-          if (t >= 0.35 && t < 0.38) return -0.32 + ((t - 0.35) / 0.03) * 0.32;                   // 복귀
-          if (t >= 0.48 && t < 0.62) return Math.sin(((t - 0.48) / 0.14) * Math.PI) * 0.24;       // T파
+          if (t > 0.10 && t < 0.18) return Math.sin(((t - 0.10) / 0.08) * Math.PI) * 0.16;
+          if (t >= 0.24 && t < 0.27) return -((t - 0.24) / 0.03) * 0.22;
+          if (t >= 0.27 && t < 0.31) return -0.22 + ((t - 0.27) / 0.04) * 1.18;
+          if (t >= 0.31 && t < 0.35) return 0.96 - ((t - 0.31) / 0.04) * 1.28;
+          if (t >= 0.35 && t < 0.38) return -0.32 + ((t - 0.35) / 0.03) * 0.32;
+          if (t >= 0.48 && t < 0.62) return Math.sin(((t - 0.48) / 0.14) * Math.PI) * 0.24;
           return (Math.random() - 0.5) * 0.035;
         }
 
         function drawFrame() {
-          // 1) 데이터 갱신
           phase += 0.022 + (spikeFrames > 0 ? 0.008 : 0);
           if (phase >= 1) phase -= 1;
 
-          // 간헐적 코어 불안정 스파이크 발생
           if (spikeFrames <= 0 && Math.random() < 0.012) {
             spikeFrames = 24 + Math.floor(Math.random() * 26);
           }
           if (spikeFrames > 0) spikeFrames--;
 
           const ecgVal = sampleEcg(phase) + (spikeFrames > 0 ? (Math.random() - 0.5) * 0.12 : 0);
-          ecgBuf.shift();
-          ecgBuf.push(ecgVal);
+          ecgBuf.shift(); ecgBuf.push(ecgVal);
 
           const targetCore = spikeFrames > 0 ? 0.84 : (0.54 + Math.sin(Date.now() * 0.0014) * 0.09);
           coreBase += (targetCore - coreBase) * 0.12;
-          const coreJitter = (Math.random() - 0.5) * (spikeFrames > 0 ? 0.28 : 0.09);
-          const coreVal = Math.max(0.15, Math.min(0.96, coreBase + coreJitter));
-          coreBuf.shift();
-          coreBuf.push(coreVal);
+          const coreVal = Math.max(0.15, Math.min(0.96, coreBase + (Math.random() - 0.5) * (spikeFrames > 0 ? 0.28 : 0.09)));
+          coreBuf.shift(); coreBuf.push(coreVal);
 
           currentSurge = Math.max(42, Math.min(94.8, coreVal * 95));
           currentBpm = Math.round((spikeFrames > 0 ? 108 : 86) + Math.sin(Date.now() * 0.002) * 5 + (Math.random() - 0.5) * 3);
 
-          // 2) 배경 & 오실로스코프 눈금
           c.fillStyle = '#02050a';
           c.fillRect(0, 0, W, H);
-
           c.strokeStyle = 'rgba(23, 54, 79, 0.36)';
           c.lineWidth = 1;
           c.beginPath();
@@ -1869,15 +2005,12 @@
           for (let y = 0; y < H; y += 24) { c.moveTo(0, y); c.lineTo(W, y); }
           c.stroke();
 
-          // 80% 경고 점선
-          const warnY = H * 0.2;
           c.save();
           c.setLineDash([4, 4]);
           c.strokeStyle = 'rgba(189, 9, 39, 0.42)';
-          c.beginPath(); c.moveTo(0, warnY); c.lineTo(W, warnY); c.stroke();
+          c.beginPath(); c.moveTo(0, H * 0.2); c.lineTo(W, H * 0.2); c.stroke();
           c.restore();
 
-          // 3) 채널 B: 코어 폭주도 파형 (Crimson)
           c.save();
           c.strokeStyle = spikeFrames > 0 ? '#ff3b59' : '#BD0927';
           c.lineWidth = spikeFrames > 0 ? 2 : 1.5;
@@ -1890,13 +2023,10 @@
             if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
           }
           c.stroke();
-          // 끝단 발광점
-          const lastCoreY = H - coreBuf[SAMPLES - 1] * (H - 18) - 8;
           c.fillStyle = '#ff7d90';
-          c.beginPath(); c.arc(W - 14, lastCoreY, 2.8, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(W - 14, H - coreBuf[SAMPLES - 1] * (H - 18) - 8, 2.8, 0, Math.PI * 2); c.fill();
           c.restore();
 
-          // 4) 채널 A: 생체 심박 ECG 파형 (Mint)
           c.save();
           c.strokeStyle = '#09D8C7';
           c.lineWidth = 1.7;
@@ -1910,17 +2040,14 @@
             if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
           }
           c.stroke();
-          const lastEcgY = ecgBaseY - ecgBuf[SAMPLES - 1] * (H * 0.42);
           c.fillStyle = '#c8fff9';
-          c.beginPath(); c.arc(W - 14, lastEcgY, 2.8, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(W - 14, ecgBaseY - ecgBuf[SAMPLES - 1] * (H * 0.42), 2.8, 0, Math.PI * 2); c.fill();
           c.restore();
 
           teleRafId = requestAnimationFrame(drawFrame);
         }
 
         drawFrame();
-
-        // 텍스트 수치 갱신 (눈 피로 방지 위해 240ms 주기)
         teleStatTimer = setInterval(() => {
           bpmEl.textContent = `${currentBpm} BPM`;
           surgeEl.textContent = `${currentSurge.toFixed(1)}%`;
@@ -1969,7 +2096,6 @@
         stopTelemetry();
         SFX.openFile();
 
-        // 고위험/상위기밀 개체 조회 시 역추적 수치 소폭 상승 (개체당 1회)
         if (!countedEntities.has(code) && (item.risk === 'CRITICAL' || item.clearanceLabel === 'DOC-02')) {
           countedEntities.add(code);
           bumpTrace(10, 900);
@@ -2004,7 +2130,6 @@
           </div>
         `;
 
-        // LM-E-003 또는 liveTelemetry: true 개체에 실시간 파형 모니터 자동 탑재
         const hasTelemetry = item.code === 'LM-E-003' || item.liveTelemetry === true;
         const telemetryBlock = hasTelemetry ? `
           <div class="telemetry-panel">
@@ -2015,9 +2140,7 @@
                 <span class="tele-stat"><span class="swatch core"></span>CORE SURGE <span class="tele-val-core" id="tele-surge">--.-%</span></span>
               </div>
             </div>
-            <div class="tele-canvas-wrap">
-              <canvas id="telemetry-canvas"></canvas>
-            </div>
+            <div class="tele-canvas-wrap"><canvas id="telemetry-canvas"></canvas></div>
             <div class="tele-foot">
               <span id="tele-status">LIVE SIGNAL // B5 SENSOR ARRAY NOMINAL</span>
               <span>CH1: BIOMETRIC ECG / CH2: CORE OUTPUT</span>
@@ -2073,8 +2196,7 @@
         const btn = e.target.closest('.file-row-btn');
         if (!btn) return;
         const g = data.protocols[Number(btn.dataset.protoG)];
-        const item = g.items[Number(btn.dataset.protoI)];
-        openProtocolModal(item, g.groupTitle);
+        openProtocolModal(g.items[Number(btn.dataset.protoI)], g.groupTitle);
       });
 
       stage.addEventListener('click', e => {
@@ -2087,10 +2209,9 @@
 
       document.getElementById('modal-close-btn').addEventListener('click', closeModal);
       modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
       /* ---------------------------------------------------------------------
-         PAGE 03: 개체 기록 필터 및 렌더링
+         PAGE 03: 개체 기록 렌더링
          --------------------------------------------------------------------- */
       let activeCat = 'ALL';
       let query = '';
@@ -2170,7 +2291,7 @@
       });
 
       /* ---------------------------------------------------------------------
-         PAGE 04: 기밀 문서 (05~00 전부 닫힘 · 초기화 지원)
+         PAGE 04: 기밀 문서 보관고
          --------------------------------------------------------------------- */
       const vaultRack = document.getElementById('vault-rack');
       const unlockedManual = new Set();
@@ -2239,7 +2360,6 @@
       }
 
       vaultRack.addEventListener('click', e => {
-        // 1) 수동 복호화 실행 버튼 (DOC-03, DOC-02)
         const forceBtn = e.target.closest('.vf-force-btn');
         if (forceBtn) {
           const idx = Number(forceBtn.dataset.forceIdx);
@@ -2265,14 +2385,12 @@
               if (doc.revealedTitle) {
                 scrambleText(document.getElementById(`vf-title-${idx}`), doc.revealedTitle);
               }
-              // 문서가 막 열린 뒤 역추적 반영 (100%가 되더라도 내용을 찰나 확인하고 터지도록 1.2초 유예)
               bumpTrace(doc.docId === 'DOC-02' ? 26 : 24, 1250);
             }
           }, 70);
           return;
         }
 
-        // 2) 문서 헤더 클릭
         const headBtn = e.target.closest('.vf-header');
         if (!headBtn) return;
         const idx = Number(headBtn.dataset.vfIdx);
@@ -2300,6 +2418,325 @@
           SFX.click();
           if (doc.access === 'CLICK_OPEN') pill.textContent = '[ 클릭하여 개봉 ]';
           else pill.textContent = unlockedManual.has(idx) ? '[ 복호화됨 · 다시 보기 ]' : '[ 암호화됨 · 복호화 ]';
+        }
+      });
+
+      /* =====================================================================
+         암호화 블랙박스 (PIN 키패드 + 무전기 사운드/파형 녹취 플레이어)
+         ===================================================================== */
+      const bbListEl = document.getElementById('bb-list');
+      const pinModal = document.getElementById('pin-modal');
+      const pinSheet = document.getElementById('pin-sheet');
+      const pinSlots = document.querySelectorAll('#pin-slots .pin-slot');
+      const pinStatus = document.getElementById('pin-status');
+      const bbModal = document.getElementById('bb-modal');
+      const bbTranscript = document.getElementById('bb-transcript');
+      const bbProgFill = document.getElementById('bb-prog-fill');
+      const bbTimecode = document.getElementById('bb-timecode');
+      const bbPlayBtn = document.getElementById('bb-play-btn');
+
+      const unlockedBlackboxes = new Set();
+      let pendingBb = null;
+      let pinBuffer = '';
+      let activeBb = null;
+
+      let bbPlaying = false;
+      let bbStartTs = 0;
+      let bbLineTimers = [];
+      let bbTypeIntervals = [];
+      let bbWaveRaf = null;
+      let bbEnergy = 0.15;
+
+      function renderBlackboxes() {
+        const list = data.blackboxes || [];
+        bbListEl.innerHTML = list.map(bb => {
+          const isUnlocked = unlockedBlackboxes.has(bb.id);
+          return `
+            <article class="bb-card ${isUnlocked ? 'unlocked' : ''}" data-bb-id="${esc(bb.id)}">
+              <div>
+                <div class="bb-top">
+                  <span class="bb-id">${esc(bb.id)}</span>
+                  <span class="bb-lock-pill">${isUnlocked ? 'UNLOCKED' : 'PIN LOCKED'}</span>
+                </div>
+                <h4 class="bb-title" style="margin:8px 0 4px;">${esc(bb.title)}</h4>
+                <div class="bb-meta">${esc(bb.meta)}</div>
+              </div>
+              <div class="bb-hint">${isUnlocked ? '암호 해제 완료 — 클릭하여 블랙박스 복구 플레이어 실행' : 'HINT // ' + esc(bb.hint)}</div>
+              <div class="bb-btn-row">
+                <span>${isUnlocked ? '▶ 복구 플레이어 열기' : '4자리 PIN 암호 입력'}</span>
+                <span>→</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+      renderBlackboxes();
+
+      function updatePinSlots() {
+        pinSlots.forEach((slot, i) => {
+          const ch = pinBuffer[i] || '-';
+          slot.textContent = ch;
+          slot.classList.toggle('filled', Boolean(pinBuffer[i]));
+        });
+      }
+
+      function openPinModal(bb) {
+        pendingBb = bb;
+        pinBuffer = '';
+        updatePinSlots();
+        document.getElementById('pin-target-id').textContent = `${bb.id} // PIN REQUIRED`;
+        document.getElementById('pin-hint-txt').textContent = `HINT: ${bb.hint}`;
+        pinStatus.textContent = '4자리 암호를 입력하십시오.';
+        pinStatus.className = 'pin-status';
+        SFX.openFile();
+        pinModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePinModal() {
+        if (!pinModal.classList.contains('open')) return;
+        SFX.click();
+        pinModal.classList.remove('open');
+        document.body.style.overflow = '';
+        pendingBb = null;
+      }
+
+      function verifyPin() {
+        if (!pendingBb) return;
+        if (pinBuffer.length < 4) {
+          SFX.deny();
+          pinStatus.textContent = '4자리 숫자를 모두 입력하십시오.';
+          pinStatus.className = 'pin-status err';
+          return;
+        }
+        if (pinBuffer === String(pendingBb.pin)) {
+          const target = pendingBb;
+          SFX.shatter();
+          pinStatus.textContent = 'ACCESS GRANTED // DECRYPTING BLACKBOX...';
+          pinStatus.className = 'pin-status ok';
+          unlockedBlackboxes.add(target.id);
+          renderBlackboxes();
+          bumpTrace(14, 1600);
+          setTimeout(() => {
+            pinModal.classList.remove('open');
+            pendingBb = null;
+            openBlackboxPlayer(target);
+          }, 420);
+        } else {
+          SFX.deny();
+          pinStatus.textContent = 'ERROR // INVALID PIN CODE';
+          pinStatus.className = 'pin-status err';
+          pinSheet.classList.remove('shake'); void pinSheet.offsetWidth; pinSheet.classList.add('shake');
+          pinBuffer = '';
+          updatePinSlots();
+          bumpTrace(6, 260);
+        }
+      }
+
+      function handlePinInput(key) {
+        if (!pinModal.classList.contains('open') || !pendingBb) return;
+        if (key === 'CLR') {
+          SFX.click();
+          pinBuffer = '';
+          updatePinSlots();
+          pinStatus.textContent = '입력이 초기화되었습니다.';
+          pinStatus.className = 'pin-status';
+        } else if (key === 'BACK') {
+          SFX.click();
+          pinBuffer = pinBuffer.slice(0, -1);
+          updatePinSlots();
+        } else if (key === 'OK') {
+          verifyPin();
+        } else if (/^[0-9]$/.test(key) && pinBuffer.length < 4) {
+          SFX.key();
+          pinBuffer += key;
+          updatePinSlots();
+          if (pinBuffer.length === 4) setTimeout(verifyPin, 140);
+        }
+      }
+
+      document.getElementById('keypad-grid').addEventListener('click', e => {
+        const btn = e.target.closest('.kp-btn');
+        if (btn) handlePinInput(btn.dataset.key);
+      });
+      document.getElementById('pin-close-btn').addEventListener('click', closePinModal);
+      pinModal.addEventListener('click', e => { if (e.target === pinModal) closePinModal(); });
+
+      // 블랙박스 플레이어 제어
+      function formatTimeSec(sec) {
+        const s = Math.max(0, sec);
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = (s % 60).toFixed(1).padStart(4, '0');
+        return `${mm}:${ss}`;
+      }
+
+      function drawBlackboxWave() {
+        const cv = document.getElementById('bb-wave-canvas');
+        if (!cv) return;
+        const c = cv.getContext('2d');
+        const dpr = window.devicePixelRatio || 1;
+        const rect = cv.getBoundingClientRect();
+        const W = Math.max(280, Math.floor(rect.width));
+        const H = Math.max(80, Math.floor(rect.height));
+        if (cv.width !== W * dpr || cv.height !== H * dpr) {
+          cv.width = W * dpr;
+          cv.height = H * dpr;
+        }
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        c.fillStyle = '#02050a';
+        c.fillRect(0, 0, W, H);
+
+        // 중앙 기준선
+        c.strokeStyle = 'rgba(23, 54, 79, 0.55)';
+        c.lineWidth = 1;
+        c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke();
+
+        // 에너지 자연 감쇠
+        bbEnergy += ((bbPlaying ? 0.24 : 0.05) - bbEnergy) * 0.08;
+
+        // 오디오 주파수 스펙트럼 막대 + 파형 선
+        const bars = 48;
+        const barW = W / bars;
+        for (let i = 0; i < bars; i++) {
+          const centerWeight = 1 - Math.abs((i / (bars - 1)) * 2 - 1) * 0.55;
+          const jitter = Math.random();
+          const amp = bbPlaying
+            ? (bbEnergy * centerWeight * (0.35 + jitter * 0.95) * (H * 0.44))
+            : (2 + jitter * 3);
+          const isHot = bbEnergy > 0.6 && jitter > 0.55;
+          c.fillStyle = isHot ? 'rgba(189, 9, 39, 0.85)' : 'rgba(9, 216, 199, 0.65)';
+          c.fillRect(i * barW + 2, H / 2 - amp, Math.max(2, barW - 4), amp * 2);
+        }
+
+        // 재생 시간 업데이트
+        if (bbPlaying && activeBb) {
+          const elapsed = (Date.now() - bbStartTs) / 1000;
+          const clamped = Math.min(activeBb.duration, elapsed);
+          bbTimecode.textContent = `${formatTimeSec(clamped)} / ${formatTimeSec(activeBb.duration)}`;
+          bbProgFill.style.width = `${(clamped / activeBb.duration) * 100}%`;
+          if (elapsed >= activeBb.duration + 0.4) {
+            stopBlackboxPlayback(true);
+            return;
+          }
+        }
+
+        bbWaveRaf = requestAnimationFrame(drawBlackboxWave);
+      }
+
+      function stopBlackboxPlayback(keepTranscript = false) {
+        bbPlaying = false;
+        SFX.stopRadioBed();
+        bbLineTimers.forEach(clearTimeout);
+        bbLineTimers = [];
+        bbTypeIntervals.forEach(clearInterval);
+        bbTypeIntervals = [];
+        if (bbWaveRaf) { cancelAnimationFrame(bbWaveRaf); bbWaveRaf = null; }
+        bbPlayBtn.textContent = '▶ 복구 재생';
+        if (!keepTranscript && activeBb) {
+          bbProgFill.style.width = '0%';
+          bbTimecode.textContent = `00:00.0 / ${formatTimeSec(activeBb.duration)}`;
+        }
+        if (bbModal.classList.contains('open')) {
+          bbEnergy = 0.05;
+          bbWaveRaf = requestAnimationFrame(drawBlackboxWave);
+        }
+      }
+
+      function startBlackboxPlayback() {
+        if (!activeBb) return;
+        stopBlackboxPlayback(false);
+        bbPlaying = true;
+        bbStartTs = Date.now();
+        bbPlayBtn.textContent = '● 재생 중 (다시 듣기)';
+        bbTranscript.innerHTML = '';
+        SFX.startRadioBed();
+
+        activeBb.lines.forEach(line => {
+          const tid = setTimeout(() => {
+            if (!bbPlaying) return;
+            bbEnergy = line.cue === 'alarm' || line.cue === 'cutoff' ? 1.0 : 0.78;
+            if (line.cue) SFX.radioCue(line.cue);
+
+            const row = document.createElement('div');
+            row.className = `bb-line role-${line.role}`;
+            row.innerHTML = `
+              <span class="bb-tc">${esc(line.tc)}</span>
+              <span class="bb-spk">[${esc(line.speaker)}]</span>
+              <span class="bb-txt"></span>
+            `;
+            bbTranscript.appendChild(row);
+            const txtEl = row.querySelector('.bb-txt');
+
+            // 한 글자씩 복구 타이핑 연출
+            let ci = 0;
+            const full = line.text;
+            const iv = setInterval(() => {
+              ci += 2;
+              txtEl.textContent = full.slice(0, ci);
+              bbTranscript.scrollTop = bbTranscript.scrollHeight;
+              if (ci >= full.length) {
+                txtEl.textContent = full;
+                clearInterval(iv);
+              }
+            }, 24);
+            bbTypeIntervals.push(iv);
+          }, line.time * 1000);
+          bbLineTimers.push(tid);
+        });
+      }
+
+      function openBlackboxPlayer(bb) {
+        activeBb = bb;
+        stopBlackboxPlayback(false);
+        document.getElementById('bb-m-code').textContent = `${bb.id} // ${bb.title}`;
+        document.getElementById('bb-m-meta').textContent = bb.meta;
+        bbTimecode.textContent = `00:00.0 / ${formatTimeSec(bb.duration)}`;
+        bbProgFill.style.width = '0%';
+        bbTranscript.innerHTML = '<div class="bb-placeholder">&gt; [▶ 복구 재생] 버튼을 누르면 손상된 교신 파형과 타임코드 로그가 순차 재생됩니다.</div>';
+        bbModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          bbEnergy = 0.05;
+          bbWaveRaf = requestAnimationFrame(drawBlackboxWave);
+        });
+      }
+
+      function closeBlackboxPlayer() {
+        if (!bbModal.classList.contains('open')) return;
+        stopBlackboxPlayback(false);
+        SFX.click();
+        bbModal.classList.remove('open');
+        document.body.style.overflow = '';
+        activeBb = null;
+      }
+
+      bbListEl.addEventListener('click', e => {
+        const card = e.target.closest('.bb-card');
+        if (!card) return;
+        const bb = (data.blackboxes || []).find(x => x.id === card.dataset.bbId);
+        if (!bb) return;
+        if (unlockedBlackboxes.has(bb.id)) openBlackboxPlayer(bb);
+        else openPinModal(bb);
+      });
+
+      bbPlayBtn.addEventListener('click', startBlackboxPlayback);
+      document.getElementById('bb-stop-btn').addEventListener('click', () => { SFX.click(); stopBlackboxPlayback(true); });
+      document.getElementById('bb-close-btn').addEventListener('click', closeBlackboxPlayer);
+      bbModal.addEventListener('click', e => { if (e.target === bbModal) closeBlackboxPlayer(); });
+
+      // 전역 키보드 단축키 (ESC 닫기 + PIN 모달 숫자 타이핑 지원)
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeModal();
+          closePinModal();
+          closeBlackboxPlayer();
+          return;
+        }
+        if (pinModal.classList.contains('open')) {
+          if (/^[0-9]$/.test(e.key)) handlePinInput(e.key);
+          else if (e.key === 'Backspace') handlePinInput('BACK');
+          else if (e.key === 'Enter') handlePinInput('OK');
         }
       });
 
@@ -2341,7 +2778,7 @@
       `;
 
       /* ---------------------------------------------------------------------
-         느린 침투 로딩 + 72.4% 방화벽 경고/돌파 + 100% 셔터 분할 클라이맥스
+         느린 침투 로딩 + 72.4% 방화벽 차단/돌파 + 100% 셔터 분할
          --------------------------------------------------------------------- */
       const gateEl = document.getElementById('gate-screen');
       const appEl = document.getElementById('app-shell');
@@ -2520,6 +2957,7 @@
 
       function returnGate() {
         stopTelemetry();
+        stopBlackboxPlayback(false);
         SFX.click();
         gateEl.classList.remove('exited');
         appEl.classList.remove('visible');
