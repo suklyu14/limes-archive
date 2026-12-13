@@ -1765,7 +1765,8 @@
         { id: 'protocols',  num: '02', label: '분류 · 규약' },
         { id: 'entities',   num: '03', label: '개체 기록' },
         { id: 'classified', num: '04', label: '기밀 문서', isVault: true },
-        { id: 'dispatches', num: '05', label: '작전 로그' }
+        { id: 'dispatches', num: '05', label: '작전 로그' },
+        { id: 'idcard',     num: '06', label: '인원 등록' }
       ];
       const extraPages = (data.customPages || []).map((p, i) => ({
         id: p.id, num: p.navNum || String(6 + i).padStart(2, '0'), label: p.navLabel, custom: p
