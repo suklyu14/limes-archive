@@ -47,7 +47,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 전역 블랙사이트 배경 질감 + 크림슨/플럼 심연 음영 */
+    /* 전역 블랙사이트 배경 질감 */
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background:
@@ -68,6 +68,73 @@
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
+
+    /* =========================================================================
+       TRACE 100% LOCKDOWN OVERLAY (감찰국 역추적 완료 — 기억 소거 대기)
+       ========================================================================= */
+    #lockdown-screen {
+      position: fixed; inset: 0; z-index: 260;
+      background: rgba(14, 2, 6, 0.96);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.16s ease, visibility 0.16s ease;
+    }
+    #lockdown-screen.active {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      animation: sirenBgPulse 0.48s infinite alternate;
+    }
+    @keyframes sirenBgPulse {
+      from { background: rgba(14, 2, 6, 0.96); box-shadow: inset 0 0 90px rgba(189, 9, 39, 0.45); }
+      to   { background: rgba(46, 5, 16, 0.97); box-shadow: inset 0 0 180px rgba(189, 9, 39, 0.85); }
+    }
+    .lockdown-box {
+      width: 100%; max-width: 640px;
+      border: 2px solid var(--crimson);
+      background: rgba(6, 2, 4, 0.96);
+      box-shadow: 0 0 110px rgba(189, 9, 39, 0.65);
+      overflow: hidden;
+    }
+    .lockdown-stripe {
+      height: 12px;
+      background: repeating-linear-gradient(-45deg, var(--crimson) 0 14px, #190308 14px 28px);
+    }
+    .lockdown-inner {
+      padding: 34px 30px 30px; text-align: center;
+    }
+    .lockdown-code {
+      display: inline-block; padding: 4px 12px; margin-bottom: 16px;
+      background: var(--crimson); color: #fff;
+      font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.2em;
+      animation: blink 0.35s infinite;
+    }
+    .lockdown-title {
+      margin: 0 0 10px; font-size: clamp(22px, 4.2vw, 32px); font-weight: 800;
+      color: #fff; letter-spacing: 0.04em;
+      text-shadow: 3px 0 0 var(--crimson), -2px 0 0 var(--mint);
+    }
+    .lockdown-sub {
+      margin: 0 0 22px; font-family: var(--mono); font-size: 13px; font-weight: 700;
+      color: #ff7c8f; letter-spacing: 0.1em;
+    }
+    .lockdown-log {
+      text-align: left; padding: 12px 14px; margin-bottom: 18px;
+      background: rgba(80, 10, 31, 0.26); border: 1px dashed var(--crimson-line);
+      font-family: var(--mono); font-size: 11px; line-height: 1.75; color: #f4b7c0;
+    }
+    .lockdown-bar-wrap {
+      height: 6px; background: #1e050b; border: 1px solid var(--crimson); overflow: hidden;
+    }
+    .lockdown-bar-fill {
+      height: 100%; width: 100%; background: var(--crimson);
+      transform-origin: left center;
+    }
+    #lockdown-screen.active .lockdown-bar-fill {
+      animation: purgeCountdown 2.2s linear forwards;
+    }
+    @keyframes purgeCountdown {
+      from { transform: scaleX(1); }
+      to   { transform: scaleX(0); }
+    }
 
     /* =========================================================================
        BREACH SHUTTER & LOADER (느린 침투 + 72.4% 방화벽 차단 + 100% 셔터 돌파)
@@ -146,7 +213,6 @@
     .loader-logs .ok { color: var(--mint); }
     .loader-logs .err { color: #ff6278; font-weight: 700; }
 
-    /* 72.4% 방화벽 차단 경고 */
     .loader-window.breach-warn {
       border-color: var(--crimson);
       box-shadow: 0 0 90px rgba(189, 9, 39, 0.65), inset 0 0 40px rgba(189, 9, 39, 0.25);
@@ -160,7 +226,6 @@
       box-shadow: 0 0 20px rgba(189, 9, 39, 0.9);
     }
 
-    /* 100% 돌파 완료 클라이맥스 스탬프 */
     .loader-granted-stamp {
       position: absolute; inset: 0; z-index: 5;
       background: rgba(3, 6, 11, 0.92);
@@ -190,7 +255,7 @@
     }
 
     /* =========================================================================
-       VIEW 0: 침투 게이트 (대형 로고 + 얇은 LIMES + 하드 글리치)
+       VIEW 0: 첫 화면 게이트 (대형 로고 + 얇은 LIMES + 하드 글리치)
        ========================================================================= */
     #gate-screen {
       position: fixed; inset: 0; z-index: 80;
@@ -359,6 +424,12 @@
       gap: 14px; flex-wrap: wrap; padding-top: 18px; border-top: 1px dashed rgba(23, 54, 79, 0.9);
     }
     .gate-line { margin: 0; font-size: 13px; color: var(--sub); }
+    .gate-purge-notice {
+      width: 100%; display: none; margin-top: 12px; padding: 9px 12px;
+      background: rgba(189, 9, 39, 0.22); border: 1px solid var(--crimson);
+      font-family: var(--mono); font-size: 11px; color: #ff94a3; text-align: center;
+    }
+    .gate-purge-notice.show { display: block; }
 
     .gate-actions { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
     .enter-btn {
@@ -383,7 +454,7 @@
     .quick-chip:hover { border-color: var(--crimson); background: var(--maroon); color: #fff; }
 
     /* =========================================================================
-       COMPLETELY NEW HACKED SERVER CONSOLE (NO OLD SIDEBAR TEMPLATE)
+       HACKED SERVER CONSOLE
        ========================================================================= */
     #app-shell {
       display: flex; flex-direction: column; min-height: 100vh;
@@ -391,7 +462,6 @@
     }
     #app-shell.visible { opacity: 1; }
 
-    /* 상단 침투 감시 바 (붉은 경계선 + 실시간 역추적 위험도 + SFX 토글) */
     .intrusion-strip {
       position: sticky; top: 0; z-index: 70;
       background: rgba(3, 6, 11, 0.96); backdrop-filter: blur(12px);
@@ -407,15 +477,21 @@
     .ia-left, .ia-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .trace-meter {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 2px 9px; background: rgba(3, 6, 11, 0.8); border: 1px solid var(--crimson-line);
-      color: #ff8c9b; font-weight: 700;
+      padding: 2px 9px; background: rgba(3, 6, 11, 0.85); border: 1px solid var(--crimson-line);
+      color: #ff8c9b; font-weight: 700; transition: box-shadow 0.25s, background 0.25s;
+    }
+    .trace-meter.critical {
+      background: var(--crimson); color: #fff;
+      box-shadow: 0 0 18px rgba(189, 9, 39, 0.85);
+      animation: blink 0.6s infinite;
     }
     .trace-bar {
-      width: 56px; height: 6px; background: #1d0910; overflow: hidden; display: inline-block;
+      width: 64px; height: 6px; background: #1d0910; overflow: hidden; display: inline-block;
     }
     .trace-bar-fill {
-      height: 100%; width: 14%; background: var(--crimson); transition: width 0.4s ease;
+      height: 100%; width: 14%; background: var(--crimson); transition: width 0.35s ease;
     }
+    .trace-meter.critical .trace-bar-fill { background: #fff; }
 
     .util-btn {
       background: rgba(13, 26, 47, 0.9); border: 1px solid var(--slate); color: var(--sub);
@@ -426,14 +502,11 @@
     .util-btn.sfx-on { border-color: var(--mint-line); color: var(--mint); background: var(--mint-dim); }
     .util-btn.danger:hover { border-color: var(--crimson); background: var(--maroon); color: #fff; }
 
-    /* 상단 하드웨어 스위치형 네비게이션 독 */
     .command-dock {
       max-width: 1220px; margin: 0 auto; padding: 12px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
     }
-    .dock-brand {
-      display: flex; align-items: center; gap: 12px; cursor: pointer;
-    }
+    .dock-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .dock-brand img {
       width: 38px; height: 38px; object-fit: contain;
       filter: drop-shadow(0 0 8px rgba(9, 216, 199, 0.45));
@@ -466,7 +539,6 @@
     }
     .dock-btn.vault-tab.active .dock-num { color: #ffd4dc; }
 
-    /* 티커 */
     .ws-ticker {
       overflow: hidden; border-bottom: 1px solid rgba(23, 54, 79, 0.75);
       background: rgba(7, 14, 25, 0.9); padding: 5px 0;
@@ -481,7 +553,6 @@
     .ticker-item.alert::before { color: var(--crimson); }
     @keyframes tickerSlide { to { transform: translateX(-50%); } }
 
-    /* 메인 뷰포트 스테이지 */
     .page-stage {
       flex: 1; max-width: 1180px; width: 100%; margin: 0 auto;
       padding: 34px 24px 76px;
@@ -508,26 +579,16 @@
     .page-title {
       margin: 0; font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; color: #fff; line-height: 1.15;
     }
-    .page-sub-hint {
-      font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 6px;
-    }
-    .page-index-badge {
-      font-family: var(--brand); font-size: 36px; line-height: 1; color: rgba(9, 216, 199, 0.2);
-    }
+    .page-sub-hint { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 6px; }
+    .page-index-badge { font-family: var(--brand); font-size: 36px; line-height: 1; color: rgba(9, 216, 199, 0.2); }
 
-    /* =========================================================================
-       PAGE 01: 시설 구획 (프리앰블 + 지하 단면 스캐너)
-       ========================================================================= */
+    /* PAGE 01: 시설 구획 */
     .preamble-strip {
       padding: 15px 18px; margin-bottom: 22px;
       background: rgba(13, 26, 47, 0.65); border: 1px solid var(--slate);
-      border-left: 3px solid var(--mint);
-      font-size: 13.5px; color: #cfe4e7;
+      border-left: 3px solid var(--mint); font-size: 13.5px; color: #cfe4e7;
     }
-
-    .facility-explorer {
-      display: grid; grid-template-columns: 310px 1fr; gap: 18px; align-items: stretch;
-    }
+    .facility-explorer { display: grid; grid-template-columns: 310px 1fr; gap: 18px; align-items: stretch; }
     .floor-stack { display: flex; flex-direction: column; gap: 6px; }
     .floor-btn {
       display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 10px;
@@ -580,25 +641,17 @@
       background: rgba(80, 10, 31, 0.36); font-family: var(--mono); font-size: 12px; color: #ff8b9c;
     }
 
-    /* =========================================================================
-       PAGE 02: 분류 · 규약 (클릭해서 열어보는 초슬림 파일 캐비닛 — 피로도 0)
-       ========================================================================= */
-    .dir-columns {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start;
-    }
+    /* PAGE 02: 분류 · 규약 */
+    .dir-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
     .dir-column {
       background: rgba(7, 14, 25, 0.86); border: 1px solid var(--slate);
       padding: 18px; position: relative;
     }
-    .dir-column::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--mint);
-    }
+    .dir-column::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--mint); }
     .dir-column:nth-child(2)::before { background: #7f8cd4; }
     .dir-column:nth-child(3)::before { background: var(--crimson); }
 
-    .dir-col-head {
-      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px dashed var(--slate);
-    }
+    .dir-col-head { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px dashed var(--slate); }
     .dir-col-code { font-family: var(--mono); font-size: 10px; color: var(--mint); letter-spacing: 0.16em; }
     .dir-column:nth-child(3) .dir-col-code { color: #ff7c8f; }
     .dir-col-title { margin: 4px 0 2px; font-size: 17px; font-weight: 800; color: #fff; }
@@ -612,10 +665,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       transition: all 0.15s ease;
     }
-    .file-row-btn:hover {
-      border-color: var(--mint); background: rgba(9, 216, 199, 0.1);
-      transform: translateX(3px);
-    }
+    .file-row-btn:hover { border-color: var(--mint); background: rgba(9, 216, 199, 0.1); transform: translateX(3px); }
     .file-row-left { min-width: 0; }
     .file-row-code { font-family: var(--mono); font-size: 10px; color: var(--mint); letter-spacing: 0.12em; display: block; margin-bottom: 2px; }
     .file-row-name { font-size: 14.5px; font-weight: 700; color: #fff; display: block; }
@@ -627,9 +677,7 @@
     }
     .file-row-btn:hover .file-row-open { background: var(--mint); color: var(--black); }
 
-    /* =========================================================================
-       PAGE 03: 개체 기록
-       ========================================================================= */
+    /* PAGE 03: 개체 기록 */
     .archive-toolbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px;
     }
@@ -720,9 +768,7 @@
     .empty-vault-msg { max-width: 480px; margin: 0 auto 12px; font-size: 13.5px; color: var(--sub); }
     .empty-vault-sub { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: 0.14em; }
 
-    /* =========================================================================
-       PAGE 04: 기밀 문서 (05~00 전부 닫힌 금고 랙 → 훔쳐보는 자극적 연출)
-       ========================================================================= */
+    /* PAGE 04: 기밀 문서 */
     .vault-warning-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding: 12px 16px; margin-bottom: 20px;
@@ -746,12 +792,8 @@
       border-color: rgba(189, 9, 39, 0.45);
       background: linear-gradient(135deg, rgba(80, 10, 31, 0.42) 0%, rgba(3, 6, 11, 0.98) 72%);
     }
-    .vault-folder.is-open {
-      border-color: var(--mint); box-shadow: 0 0 28px rgba(9, 216, 199, 0.1);
-    }
-    .vault-folder.type-manual.is-open {
-      border-color: var(--crimson); box-shadow: 0 0 36px rgba(189, 9, 39, 0.24);
-    }
+    .vault-folder.is-open { border-color: var(--mint); box-shadow: 0 0 28px rgba(9, 216, 199, 0.1); }
+    .vault-folder.type-manual.is-open { border-color: var(--crimson); box-shadow: 0 0 36px rgba(189, 9, 39, 0.24); }
 
     .vf-header {
       width: 100%; background: transparent; border: 0; color: inherit;
@@ -788,7 +830,6 @@
     .type-manual .vf-header:hover .vf-action-pill,
     .type-secret .vf-header:hover .vf-action-pill { background: var(--crimson); color: #fff; }
 
-    /* 문서 내부 펼쳐짐 영역 (복호화 바 + 탈취 문서 시트) */
     .vf-drawer {
       display: none; border-top: 1px dashed var(--slate);
       padding: 20px 22px 22px; background: rgba(3, 6, 11, 0.82);
@@ -808,7 +849,6 @@
     }
     .vf-force-btn:hover { background: var(--mint); border-color: var(--mint); color: var(--black); }
 
-    /* 개봉된 기밀 문서 시트 (기밀 스탬프 워터마크) */
     .stolen-doc-sheet {
       position: relative; padding: 20px 22px;
       background: linear-gradient(160deg, rgba(13, 26, 47, 0.65) 0%, rgba(3, 6, 11, 0.94) 100%);
@@ -845,9 +885,7 @@
       40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); }
     }
 
-    /* =========================================================================
-       PAGE 05: 작전 로그 (링크 연결)
-       ========================================================================= */
+    /* PAGE 05: 작전 로그 */
     .sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
     .sc-card {
       background: linear-gradient(155deg, rgba(13, 26, 47, 0.94) 0%, rgba(7, 14, 25, 0.96) 66%, rgba(65, 30, 58, 0.36) 100%);
@@ -870,9 +908,7 @@
     .sc-btn:hover { background: #fff; }
     .sc-btn.pending { background: rgba(13, 26, 47, 0.9); border: 1px solid var(--slate); color: var(--dim); pointer-events: none; }
 
-    /* =========================================================================
-       검열 바 & 공통 문서 열람 모달 (분류·규약 + 개체 기록 공용)
-       ========================================================================= */
+    /* 검열 바 & 공용 모달 + B5 실시간 파형 모니터 */
     .redacted {
       display: inline; background: #010306; color: transparent;
       padding: 1px 6px; border: 1px solid rgba(9, 216, 199, 0.28);
@@ -891,7 +927,7 @@
     }
     .modal-bg.open { display: flex; }
     .modal-sheet {
-      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 800px; max-height: 90vh; overflow-y: auto;
       background: var(--navy); border: 1px solid var(--mint-line); border-top: 3px solid var(--mint);
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
       animation: viewCutIn 0.2s ease;
@@ -910,7 +946,7 @@
 
     .modal-visual {
       display: grid; grid-template-columns: 230px 1fr; gap: 18px;
-      margin-bottom: 22px; padding: 14px; background: rgba(3, 6, 11, 0.84); border: 1px solid var(--slate);
+      margin-bottom: 18px; padding: 14px; background: rgba(3, 6, 11, 0.84); border: 1px solid var(--slate);
     }
     .mv-frame { position: relative; overflow: hidden; border: 1px solid var(--mint-line); aspect-ratio: 3 / 4; background: #010306; }
     .mv-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
@@ -922,6 +958,37 @@
       display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px;
       padding: 14px; background: rgba(3, 6, 11, 0.8); border: 1px solid var(--slate); margin-bottom: 22px;
     }
+
+    /* B5 격리실 실시간 파형 오실로스코프 패널 */
+    .telemetry-panel {
+      margin-bottom: 22px;
+      border: 1px solid var(--slate);
+      background: #02050a;
+      overflow: hidden;
+    }
+    .tele-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 8px 14px; background: rgba(13, 26, 47, 0.9);
+      border-bottom: 1px solid var(--slate);
+      font-family: var(--mono); font-size: 10.5px;
+    }
+    .tele-title { color: var(--mint); font-weight: 800; letter-spacing: 0.12em; display: flex; align-items: center; gap: 8px; }
+    .tele-stats { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .tele-stat { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--sub); }
+    .tele-stat .swatch { width: 8px; height: 8px; display: inline-block; }
+    .tele-stat .swatch.ecg { background: var(--mint); box-shadow: 0 0 6px var(--mint); }
+    .tele-stat .swatch.core { background: var(--crimson); box-shadow: 0 0 6px var(--crimson); }
+    .tele-val-ecg { color: var(--mint); font-weight: 800; min-width: 56px; display: inline-block; }
+    .tele-val-core { color: #ff7387; font-weight: 800; min-width: 52px; display: inline-block; }
+    .tele-val-core.spike { color: #fff; background: var(--crimson); padding: 0 4px; }
+    .tele-canvas-wrap { position: relative; height: 118px; width: 100%; }
+    #telemetry-canvas { display: block; width: 100%; height: 100%; }
+    .tele-foot {
+      display: flex; justify-content: space-between; padding: 6px 14px;
+      border-top: 1px dashed rgba(23, 54, 79, 0.85);
+      font-family: var(--mono); font-size: 9.5px; color: var(--dim);
+    }
+
     .dossier-sec { margin-bottom: 22px; }
     .dossier-sec h4 {
       margin: 0 0 10px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em;
@@ -941,7 +1008,6 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
 
-    /* 반응형 */
     @media (max-width: 960px) {
       .dir-columns { grid-template-columns: 1fr; }
       .facility-explorer, .entity-grid { grid-template-columns: 1fr; }
@@ -967,6 +1033,27 @@
   </style>
 </head>
 <body>
+  <!-- =======================================================================
+       TRACE 100% LOCKDOWN OVERLAY (감찰국 역추적 완료 — 강제 차단)
+       ======================================================================= -->
+  <div id="lockdown-screen" role="alertdialog" aria-modal="true">
+    <div class="lockdown-box">
+      <div class="lockdown-stripe"></div>
+      <div class="lockdown-inner">
+        <div class="lockdown-code">ALERT // TRACE 100.0% LOCKED</div>
+        <h2 class="lockdown-title">감찰국 역추적 완료</h2>
+        <div class="lockdown-sub">기억 소거 프로토콜 대기 // AMNESTIC STANDBY</div>
+        <div class="lockdown-log">
+          &gt; MIRROR NODE KR-04 COMPROMISED — UNAUTHORIZED ACCESS CONFIRMED<br>
+          &gt; SEVERING ACTIVE CONNECTION &amp; PURGING DECRYPTED CACHE...<br>
+          &gt; REASSIGNING EMERGENCY PROXY NODE IN 2.2s...
+        </div>
+        <div class="lockdown-bar-wrap"><div class="lockdown-bar-fill"></div></div>
+      </div>
+      <div class="lockdown-stripe"></div>
+    </div>
+  </div>
+
   <!-- 100% 돌파 시 위아래로 갈라지는 셔터 레이어 -->
   <div id="shutter-top"></div>
   <div id="shutter-bot"></div>
@@ -997,7 +1084,6 @@
         </div>
         <div class="loader-logs" id="loader-logs"></div>
 
-        <!-- 100% 도달 시 터지는 클라이맥스 스탬프 -->
         <div class="loader-granted-stamp">
           <div class="granted-box">ACCESS GRANTED</div>
           <div class="granted-sub">LIMES INTERNAL SERVER // SESSION BREACHED</div>
@@ -1007,7 +1093,7 @@
   </div>
 
   <!-- =======================================================================
-       VIEW 0: 첫 화면 게이트 (대형 로고 + 얇은 LIMES + 과감한 글리치)
+       VIEW 0: 첫 화면 게이트
        ======================================================================= -->
   <section id="gate-screen">
     <canvas id="matrix-canvas"></canvas>
@@ -1054,6 +1140,9 @@
           <p class="gate-line" id="gate-line"></p>
           <span style="font-family:var(--mono);font-size:10px;color:#ff7286;">AUDIO ENABLED ON BREACH</span>
         </div>
+        <div class="gate-purge-notice" id="gate-purge-notice">
+          ⚠ 이전 세션이 감찰국 역추적(100%)으로 강제 차단되었습니다. 신규 우회 노드가 할당되었습니다.
+        </div>
       </div>
 
       <div class="gate-actions">
@@ -1069,7 +1158,7 @@
   </section>
 
   <!-- =======================================================================
-       HACKED LIMES SERVER CONSOLE (전면 재설계 블랙사이트 HUD)
+       HACKED LIMES SERVER CONSOLE
        ======================================================================= -->
   <div id="app-shell">
     <header class="intrusion-strip">
@@ -1077,7 +1166,7 @@
         <div class="ia-left">
           <span><span class="dot-pulse red"></span> <strong style="color:#ff8093;">UNSANCTIONED MIRROR</strong></span>
           <span id="hud-clock" style="color:var(--sub);">00:00:00</span>
-          <span class="trace-meter" title="기밀 복호화 및 검열 해제 시 상승">
+          <span class="trace-meter" id="trace-meter" title="기밀 문서 열람 및 검열 해제 시 상승 · 100% 도달 시 강제 차단">
             TRACE RISK <span id="trace-val">14%</span>
             <span class="trace-bar"><span class="trace-bar-fill" id="trace-fill"></span></span>
           </span>
@@ -1112,7 +1201,7 @@
     </footer>
   </div>
 
-  <!-- 공용 상세 문서 열람 모달 (분류·규약 항목 + 개체 기록 모두 사용) -->
+  <!-- 공용 상세 문서 열람 모달 -->
   <div class="modal-bg" id="doc-modal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1137,7 +1226,7 @@
       }
 
       /* =====================================================================
-         WEB AUDIO SYNTHESIZER (외부 음원 없이 동작하는 절제된 터미널 사운드 엔진)
+         WEB AUDIO SYNTHESIZER (사운드 엔진 + 역추적 100% 경고 사이렌)
          ===================================================================== */
       const SFX = (() => {
         let ctx = null;
@@ -1192,53 +1281,42 @@
 
         return {
           toggle() { enabled = !enabled; if (enabled) this.click(); return enabled; },
-          isEnabled() { return enabled; },
-          // 가벼운 기계식 터미널 클릭
           click() { tone(860, 0.045, 'triangle', 0.055, 420); },
-          // 파일 개봉
           openFile() { tone(520, 0.06, 'sine', 0.05, 780); tone(980, 0.07, 'triangle', 0.04, 1180, 0.04); },
-          // 로딩 데이터 틱
           tick(high) { tone(high ? 1120 : 620, 0.025, 'square', 0.022); },
-          // 검열 바 해제 치직 소리
           peel() { noiseBurst(0.06, 0.05); tone(920, 0.05, 'sine', 0.04, 620); },
-          // 방화벽 차단 경고 알람
           firewallAlert() {
             tone(190, 0.24, 'sawtooth', 0.11, 145, 0);
             tone(160, 0.28, 'sawtooth', 0.11, 120, 0.26);
             noiseBurst(0.18, 0.08, 0.02);
           },
-          // 방화벽 돌파 충격음
           shatter() {
             noiseBurst(0.22, 0.11, 0);
             tone(110, 0.32, 'triangle', 0.13, 38, 0);
             tone(640, 0.12, 'sine', 0.07, 1320, 0.06);
           },
-          // 100% 진입 허가 클라이맥스 화음 + 셔터
           granted() {
             tone(220, 0.45, 'triangle', 0.1, 110, 0);
             tone(523.25, 0.22, 'sine', 0.065, null, 0.04);
             tone(659.25, 0.26, 'sine', 0.065, null, 0.12);
             tone(1046.5, 0.45, 'sine', 0.075, null, 0.2);
           },
-          // 접근 거부 불협화음 부저
           deny() {
             tone(155, 0.14, 'sawtooth', 0.09, 130, 0);
             tone(128, 0.19, 'sawtooth', 0.09, 105, 0.12);
+          },
+          // 역추적 100% 감찰국 경보 사이렌 (약 2초간 3회 스윕 + 저음 충격)
+          siren() {
+            for (let i = 0; i < 3; i++) {
+              const offset = i * 0.62;
+              tone(540, 0.3, 'sawtooth', 0.085, 880, offset);
+              tone(880, 0.3, 'sawtooth', 0.085, 420, offset + 0.3);
+              tone(95, 0.28, 'triangle', 0.12, 48, offset);
+            }
+            noiseBurst(0.28, 0.09, 0);
           }
         };
       })();
-
-      /* ---------------------------------------------------------------------
-         역추적 위험도(TRACE RISK) 컨트롤러
-         --------------------------------------------------------------------- */
-      let traceRisk = 14;
-      const traceValEl = document.getElementById('trace-val');
-      const traceFillEl = document.getElementById('trace-fill');
-      function bumpTrace(amount) {
-        traceRisk = Math.min(94, traceRisk + amount);
-        traceValEl.textContent = traceRisk + '%';
-        traceFillEl.style.width = traceRisk + '%';
-      }
 
       /* ---------------------------------------------------------------------
          유틸리티: 텍스트 포매터 & 글리치 스크램블
@@ -1306,7 +1384,7 @@
       document.getElementById('ticker-track').innerHTML = tHtml + tHtml;
 
       /* ---------------------------------------------------------------------
-         첫 화면 하드 글리치 (문자 ↔ 숫자 변형 + 뭉개짐)
+         첫 화면 하드 글리치
          --------------------------------------------------------------------- */
       const titleEl = document.getElementById('gate-title');
       const cipherStrip = document.getElementById('gate-cipher-strip');
@@ -1363,7 +1441,7 @@
       });
 
       /* ---------------------------------------------------------------------
-         게이트 배경: 기밀 서버 16진수 스트림 + 노이즈 슬라이스
+         게이트 배경: 16진수 데이터/노이즈 스트림
          --------------------------------------------------------------------- */
       const canvas = document.getElementById('matrix-canvas');
       const ctx = canvas.getContext('2d');
@@ -1410,7 +1488,71 @@
       drawMatrix();
 
       /* ---------------------------------------------------------------------
-         메뉴 및 페이지 정의 (재단 내부 서버 용어로 통일)
+         역추적 위험도(TRACE RISK) & 100% 강제 차단 프로토콜
+         --------------------------------------------------------------------- */
+      let traceRisk = 14;
+      let lockdownActive = false;
+      const traceMeterEl = document.getElementById('trace-meter');
+      const traceValEl = document.getElementById('trace-val');
+      const traceFillEl = document.getElementById('trace-fill');
+      const lockdownEl = document.getElementById('lockdown-screen');
+      const purgeNoticeEl = document.getElementById('gate-purge-notice');
+      const countedEntities = new Set();
+
+      function updateTraceUI() {
+        traceValEl.textContent = traceRisk + '%';
+        traceFillEl.style.width = traceRisk + '%';
+        traceMeterEl.classList.toggle('critical', traceRisk >= 70);
+      }
+
+      function triggerTraceLockdown() {
+        if (lockdownActive) return;
+        lockdownActive = true;
+
+        // 열려있는 모달·파형 모니터 즉시 종료
+        stopTelemetry();
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+
+        // 2.2초간 사이렌 + 기억 소거 대기 경고 화면
+        lockdownEl.classList.add('active');
+        SFX.siren();
+
+        setTimeout(() => {
+          lockdownEl.classList.remove('active');
+          lockdownActive = false;
+
+          // 세션 초기화 및 게이트 강제 복귀
+          traceRisk = 14;
+          countedEntities.clear();
+          updateTraceUI();
+          resetVaultState();
+
+          // 검열 바 다시 봉인
+          document.querySelectorAll('.redacted').forEach(r => {
+            r.classList.remove('revealed');
+            delete r.dataset.counted;
+          });
+
+          // 강제 재접속 안내 표시
+          purgeNoticeEl.classList.add('show');
+          gateEl.classList.remove('exited');
+          appEl.classList.remove('visible');
+          if (!gateActive) { gateActive = true; drawMatrix(); }
+        }, 2250);
+      }
+
+      function bumpTrace(amount, delayMs = 220) {
+        if (lockdownActive) return;
+        traceRisk = Math.min(100, traceRisk + amount);
+        updateTraceUI();
+        if (traceRisk >= 100) {
+          setTimeout(triggerTraceLockdown, delayMs);
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         메뉴 및 페이지 정의
          --------------------------------------------------------------------- */
       const corePages = [
         { id: 'facility',   num: '01', label: '시설 구획' },
@@ -1441,7 +1583,6 @@
          --------------------------------------------------------------------- */
       const stage = document.getElementById('page-stage');
 
-      // PAGE 01: 시설 구획
       const p1 = `
         <section class="page-view" id="view-facility">
           <div class="page-head">
@@ -1470,7 +1611,6 @@
         </section>
       `;
 
-      // PAGE 02: 분류 · 규약 (초슬림 클릭형 색인)
       const p2 = `
         <section class="page-view" id="view-protocols">
           <div class="page-head">
@@ -1508,7 +1648,6 @@
         </section>
       `;
 
-      // PAGE 03: 개체 기록
       const catCounts = {};
       data.entities.forEach(e => { catCounts[e.category] = (catCounts[e.category] || 0) + 1; });
       const p3 = `
@@ -1536,7 +1675,6 @@
         </section>
       `;
 
-      // PAGE 04: 기밀 문서 (05~00 전부 닫힌 금고 랙)
       const p4 = `
         <section class="page-view" id="view-classified">
           <div class="page-head">
@@ -1549,7 +1687,7 @@
           </div>
 
           <div class="vault-warning-banner">
-            <span>⚠ UNAUTHORIZED ACCESS ALERT // 기밀 문서 무단 열람 시 감찰 역추적 수치가 상승합니다.</span>
+            <span>⚠ UNAUTHORIZED ACCESS ALERT // 기밀 문서 무단 열람 시 감찰 역추적 수치가 상승하며 100% 도달 시 강제 차단됩니다.</span>
             <span>VAULT: 06 FILES INDEXED</span>
           </div>
 
@@ -1557,7 +1695,6 @@
         </section>
       `;
 
-      // PAGE 05: 작전 로그
       const p5 = `
         <section class="page-view" id="view-dispatches">
           <div class="page-head">
@@ -1572,7 +1709,6 @@
         </section>
       `;
 
-      // 커스텀 확장 페이지
       const pCustom = extraPages.map((ep, epIdx) => {
         const c = ep.custom;
         return `
@@ -1647,14 +1783,158 @@
         if (data.facilities[idx].locked) {
           SFX.deny();
           floorPanel.classList.remove('shake'); void floorPanel.offsetWidth; floorPanel.classList.add('shake');
+          bumpTrace(14, 240);
         } else {
           SFX.click();
         }
         renderFloor(idx);
       });
 
+      /* =====================================================================
+         B5 격리실 실시간 파형 오실로스코프 엔진 (심박 ECG + 코어 폭주도)
+         ===================================================================== */
+      let teleRafId = null;
+      let teleStatTimer = null;
+
+      function stopTelemetry() {
+        if (teleRafId) { cancelAnimationFrame(teleRafId); teleRafId = null; }
+        if (teleStatTimer) { clearInterval(teleStatTimer); teleStatTimer = null; }
+      }
+
+      function startTelemetry(canvasEl, bpmEl, surgeEl, statusEl) {
+        stopTelemetry();
+        const c = canvasEl.getContext('2d');
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvasEl.getBoundingClientRect();
+        const W = Math.max(300, Math.floor(rect.width));
+        const H = Math.max(100, Math.floor(rect.height));
+        canvasEl.width = W * dpr;
+        canvasEl.height = H * dpr;
+        c.scale(dpr, dpr);
+
+        const SAMPLES = 180;
+        const ecgBuf = new Array(SAMPLES).fill(0);
+        const coreBuf = new Array(SAMPLES).fill(0.55);
+
+        let phase = 0;
+        let coreBase = 0.58;
+        let spikeFrames = 0;
+        let currentBpm = 88;
+        let currentSurge = 64.2;
+
+        // 실시간 ECG 한 심박 주기 함수 (0~1 사이 phase)
+        function sampleEcg(t) {
+          if (t > 0.10 && t < 0.18) return Math.sin(((t - 0.10) / 0.08) * Math.PI) * 0.16;       // P파
+          if (t >= 0.24 && t < 0.27) return -((t - 0.24) / 0.03) * 0.22;                          // Q파
+          if (t >= 0.27 && t < 0.31) return -0.22 + ((t - 0.27) / 0.04) * 1.18;                   // R 상승
+          if (t >= 0.31 && t < 0.35) return 0.96 - ((t - 0.31) / 0.04) * 1.28;                    // S 하강
+          if (t >= 0.35 && t < 0.38) return -0.32 + ((t - 0.35) / 0.03) * 0.32;                   // 복귀
+          if (t >= 0.48 && t < 0.62) return Math.sin(((t - 0.48) / 0.14) * Math.PI) * 0.24;       // T파
+          return (Math.random() - 0.5) * 0.035;
+        }
+
+        function drawFrame() {
+          // 1) 데이터 갱신
+          phase += 0.022 + (spikeFrames > 0 ? 0.008 : 0);
+          if (phase >= 1) phase -= 1;
+
+          // 간헐적 코어 불안정 스파이크 발생
+          if (spikeFrames <= 0 && Math.random() < 0.012) {
+            spikeFrames = 24 + Math.floor(Math.random() * 26);
+          }
+          if (spikeFrames > 0) spikeFrames--;
+
+          const ecgVal = sampleEcg(phase) + (spikeFrames > 0 ? (Math.random() - 0.5) * 0.12 : 0);
+          ecgBuf.shift();
+          ecgBuf.push(ecgVal);
+
+          const targetCore = spikeFrames > 0 ? 0.84 : (0.54 + Math.sin(Date.now() * 0.0014) * 0.09);
+          coreBase += (targetCore - coreBase) * 0.12;
+          const coreJitter = (Math.random() - 0.5) * (spikeFrames > 0 ? 0.28 : 0.09);
+          const coreVal = Math.max(0.15, Math.min(0.96, coreBase + coreJitter));
+          coreBuf.shift();
+          coreBuf.push(coreVal);
+
+          currentSurge = Math.max(42, Math.min(94.8, coreVal * 95));
+          currentBpm = Math.round((spikeFrames > 0 ? 108 : 86) + Math.sin(Date.now() * 0.002) * 5 + (Math.random() - 0.5) * 3);
+
+          // 2) 배경 & 오실로스코프 눈금
+          c.fillStyle = '#02050a';
+          c.fillRect(0, 0, W, H);
+
+          c.strokeStyle = 'rgba(23, 54, 79, 0.36)';
+          c.lineWidth = 1;
+          c.beginPath();
+          for (let x = 0; x < W; x += 28) { c.moveTo(x, 0); c.lineTo(x, H); }
+          for (let y = 0; y < H; y += 24) { c.moveTo(0, y); c.lineTo(W, y); }
+          c.stroke();
+
+          // 80% 경고 점선
+          const warnY = H * 0.2;
+          c.save();
+          c.setLineDash([4, 4]);
+          c.strokeStyle = 'rgba(189, 9, 39, 0.42)';
+          c.beginPath(); c.moveTo(0, warnY); c.lineTo(W, warnY); c.stroke();
+          c.restore();
+
+          // 3) 채널 B: 코어 폭주도 파형 (Crimson)
+          c.save();
+          c.strokeStyle = spikeFrames > 0 ? '#ff3b59' : '#BD0927';
+          c.lineWidth = spikeFrames > 0 ? 2 : 1.5;
+          c.shadowColor = '#BD0927';
+          c.shadowBlur = spikeFrames > 0 ? 12 : 6;
+          c.beginPath();
+          for (let i = 0; i < SAMPLES; i++) {
+            const x = (i / (SAMPLES - 1)) * (W - 14);
+            const y = H - coreBuf[i] * (H - 18) - 8;
+            if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.stroke();
+          // 끝단 발광점
+          const lastCoreY = H - coreBuf[SAMPLES - 1] * (H - 18) - 8;
+          c.fillStyle = '#ff7d90';
+          c.beginPath(); c.arc(W - 14, lastCoreY, 2.8, 0, Math.PI * 2); c.fill();
+          c.restore();
+
+          // 4) 채널 A: 생체 심박 ECG 파형 (Mint)
+          c.save();
+          c.strokeStyle = '#09D8C7';
+          c.lineWidth = 1.7;
+          c.shadowColor = '#09D8C7';
+          c.shadowBlur = 8;
+          c.beginPath();
+          const ecgBaseY = H * 0.68;
+          for (let i = 0; i < SAMPLES; i++) {
+            const x = (i / (SAMPLES - 1)) * (W - 14);
+            const y = ecgBaseY - ecgBuf[i] * (H * 0.42);
+            if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.stroke();
+          const lastEcgY = ecgBaseY - ecgBuf[SAMPLES - 1] * (H * 0.42);
+          c.fillStyle = '#c8fff9';
+          c.beginPath(); c.arc(W - 14, lastEcgY, 2.8, 0, Math.PI * 2); c.fill();
+          c.restore();
+
+          teleRafId = requestAnimationFrame(drawFrame);
+        }
+
+        drawFrame();
+
+        // 텍스트 수치 갱신 (눈 피로 방지 위해 240ms 주기)
+        teleStatTimer = setInterval(() => {
+          bpmEl.textContent = `${currentBpm} BPM`;
+          surgeEl.textContent = `${currentSurge.toFixed(1)}%`;
+          const isSpike = currentSurge >= 76;
+          surgeEl.classList.toggle('spike', isSpike);
+          statusEl.textContent = isSpike
+            ? '⚠ CORE SURGE SPIKE — CALIBRATION REQUIRED'
+            : 'LIVE SIGNAL // B5 SENSOR ARRAY NOMINAL';
+          statusEl.style.color = isSpike ? '#ff6278' : 'var(--dim)';
+        }, 240);
+      }
+
       /* ---------------------------------------------------------------------
-         공용 상세 문서 모달 컨트롤러 (분류·규약 + 개체 기록 + 커스텀 페이지)
+         공용 상세 문서 모달 컨트롤러
          --------------------------------------------------------------------- */
       const modal = document.getElementById('doc-modal');
       const mCode = document.getElementById('m-code');
@@ -1662,6 +1942,7 @@
       const mBody = document.getElementById('m-body');
 
       function openProtocolModal(item, groupTitle) {
+        stopTelemetry();
         SFX.openFile();
         mCode.textContent = `${item.code} // ${item.name}`;
         mBadge.textContent = item.tag || 'PROTOCOL';
@@ -1685,7 +1966,15 @@
       function openEntityModal(code) {
         const item = data.entities.find(x => x.code === code);
         if (!item) return;
+        stopTelemetry();
         SFX.openFile();
+
+        // 고위험/상위기밀 개체 조회 시 역추적 수치 소폭 상승 (개체당 1회)
+        if (!countedEntities.has(code) && (item.risk === 'CRITICAL' || item.clearanceLabel === 'DOC-02')) {
+          countedEntities.add(code);
+          bumpTrace(10, 900);
+        }
+
         mCode.textContent = `${item.code} // ${item.title}`;
         mBadge.textContent = item.risk;
         mBadge.className = `risk-badge risk-${item.risk}`;
@@ -1715,8 +2004,30 @@
           </div>
         `;
 
+        // LM-E-003 또는 liveTelemetry: true 개체에 실시간 파형 모니터 자동 탑재
+        const hasTelemetry = item.code === 'LM-E-003' || item.liveTelemetry === true;
+        const telemetryBlock = hasTelemetry ? `
+          <div class="telemetry-panel">
+            <div class="tele-head">
+              <span class="tele-title"><span class="dot-pulse red"></span> B5-CELL LIVE TELEMETRY</span>
+              <div class="tele-stats">
+                <span class="tele-stat"><span class="swatch ecg"></span>BPM <span class="tele-val-ecg" id="tele-bpm">-- BPM</span></span>
+                <span class="tele-stat"><span class="swatch core"></span>CORE SURGE <span class="tele-val-core" id="tele-surge">--.-%</span></span>
+              </div>
+            </div>
+            <div class="tele-canvas-wrap">
+              <canvas id="telemetry-canvas"></canvas>
+            </div>
+            <div class="tele-foot">
+              <span id="tele-status">LIVE SIGNAL // B5 SENSOR ARRAY NOMINAL</span>
+              <span>CH1: BIOMETRIC ECG / CH2: CORE OUTPUT</span>
+            </div>
+          </div>
+        ` : '';
+
         mBody.innerHTML = `
           ${topBlock}
+          ${telemetryBlock}
           <div class="dossier-sec">
             <h4>01 / CONTAINMENT PROTOCOLS (격리 및 조율 절차)</h4>
             <div class="dossier-txt">${fmtParas(item.protocols)}</div>
@@ -1734,10 +2045,25 @@
         `;
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
+
+        if (hasTelemetry) {
+          requestAnimationFrame(() => {
+            const teleCanvas = document.getElementById('telemetry-canvas');
+            if (teleCanvas) {
+              startTelemetry(
+                teleCanvas,
+                document.getElementById('tele-bpm'),
+                document.getElementById('tele-surge'),
+                document.getElementById('tele-status')
+              );
+            }
+          });
+        }
       }
 
       function closeModal() {
         if (!modal.classList.contains('open')) return;
+        stopTelemetry();
         SFX.click();
         modal.classList.remove('open');
         document.body.style.overflow = '';
@@ -1844,68 +2170,76 @@
       });
 
       /* ---------------------------------------------------------------------
-         PAGE 04: 기밀 문서 (05~00 전부 기본 닫힘 → 클릭 개봉 / 강제 복호화 / 거부)
+         PAGE 04: 기밀 문서 (05~00 전부 닫힘 · 초기화 지원)
          --------------------------------------------------------------------- */
       const vaultRack = document.getElementById('vault-rack');
       const unlockedManual = new Set();
 
-      vaultRack.innerHTML = data.classifiedDocs.map((doc, idx) => {
-        const typeCls = doc.access === 'MANUAL' ? 'type-manual' : (doc.access === 'SECRET' ? 'type-secret' : 'type-open');
-        const pillText = doc.access === 'CLICK_OPEN'
-          ? '[ 클릭하여 개봉 ]'
-          : (doc.access === 'MANUAL' ? '[ 암호화됨 · 복호화 ]' : '[ 열람 불가 ]');
+      function renderVault() {
+        vaultRack.innerHTML = data.classifiedDocs.map((doc, idx) => {
+          const typeCls = doc.access === 'MANUAL' ? 'type-manual' : (doc.access === 'SECRET' ? 'type-secret' : 'type-open');
+          const pillText = doc.access === 'CLICK_OPEN'
+            ? '[ 클릭하여 개봉 ]'
+            : (doc.access === 'MANUAL' ? '[ 암호화됨 · 복호화 ]' : '[ 열람 불가 ]');
 
-        let drawerHtml = '';
-        if (doc.access === 'CLICK_OPEN') {
-          drawerHtml = `
-            <div class="vf-drawer" id="vf-drawer-${idx}">
-              <div class="stolen-doc-sheet">
-                <div class="doc-stamp-head">${esc(doc.docId)} // ACCESS TARGET: ${esc(doc.target)}</div>
-                <div class="doc-body-text">${fmtParas(doc.body)}</div>
-              </div>
-            </div>
-          `;
-        } else if (doc.access === 'MANUAL') {
-          drawerHtml = `
-            <div class="vf-drawer" id="vf-drawer-${idx}">
-              <div class="vf-decrypt-stage" id="vf-stage-${idx}">
-                <div class="vf-warn-text">⚠ ${esc(doc.warning)}</div>
-                <div class="vf-prog-track"><div class="vf-prog-fill" id="vf-prog-${idx}"></div></div>
-                <button class="vf-force-btn" data-force-idx="${idx}">[ 강제 복호화 실행 ]</button>
-              </div>
-              <div class="stolen-doc-sheet" id="vf-secret-body-${idx}" style="display:none;">
-                <div class="doc-stamp-head">${esc(doc.docId)} // DECRYPTED VIA OVERRIDE // TARGET: ${esc(doc.target)}</div>
-                <div class="doc-body-text">${fmtParas(doc.body)}</div>
-              </div>
-            </div>
-          `;
-        } else {
-          drawerHtml = `
-            <div class="deny-banner" id="vf-deny-${idx}">
-              &gt; ACCESS DENIED [${esc(doc.errorCode)}] — 현재 단말 권한으로 열람할 수 없는 문서입니다.
-            </div>
-          `;
-        }
-
-        return `
-          <article class="vault-folder ${typeCls}" id="vf-card-${idx}">
-            <button class="vf-header" data-vf-idx="${idx}">
-              <div class="vf-left">
-                <span class="vf-badge">${esc(doc.docId)}</span>
-                <div class="vf-title-group">
-                  <span class="vf-meta">${esc(doc.level)} // ${esc(doc.tag)}</span>
-                  <span class="vf-title" id="vf-title-${idx}">${esc(doc.sealedTitle)}</span>
+          let drawerHtml = '';
+          if (doc.access === 'CLICK_OPEN') {
+            drawerHtml = `
+              <div class="vf-drawer" id="vf-drawer-${idx}">
+                <div class="stolen-doc-sheet">
+                  <div class="doc-stamp-head">${esc(doc.docId)} // ACCESS TARGET: ${esc(doc.target)}</div>
+                  <div class="doc-body-text">${fmtParas(doc.body)}</div>
                 </div>
               </div>
-              <span class="vf-action-pill" id="vf-pill-${idx}">${pillText}</span>
-            </button>
-            ${drawerHtml}
-          </article>
-        `;
-      }).join('');
+            `;
+          } else if (doc.access === 'MANUAL') {
+            drawerHtml = `
+              <div class="vf-drawer" id="vf-drawer-${idx}">
+                <div class="vf-decrypt-stage" id="vf-stage-${idx}">
+                  <div class="vf-warn-text">⚠ ${esc(doc.warning)}</div>
+                  <div class="vf-prog-track"><div class="vf-prog-fill" id="vf-prog-${idx}"></div></div>
+                  <button class="vf-force-btn" data-force-idx="${idx}">[ 강제 복호화 실행 ]</button>
+                </div>
+                <div class="stolen-doc-sheet" id="vf-secret-body-${idx}" style="display:none;">
+                  <div class="doc-stamp-head">${esc(doc.docId)} // DECRYPTED VIA OVERRIDE // TARGET: ${esc(doc.target)}</div>
+                  <div class="doc-body-text">${fmtParas(doc.body)}</div>
+                </div>
+              </div>
+            `;
+          } else {
+            drawerHtml = `
+              <div class="deny-banner" id="vf-deny-${idx}">
+                &gt; ACCESS DENIED [${esc(doc.errorCode)}] — 현재 단말 권한으로 열람할 수 없는 문서입니다.
+              </div>
+            `;
+          }
+
+          return `
+            <article class="vault-folder ${typeCls}" id="vf-card-${idx}">
+              <button class="vf-header" data-vf-idx="${idx}">
+                <div class="vf-left">
+                  <span class="vf-badge">${esc(doc.docId)}</span>
+                  <div class="vf-title-group">
+                    <span class="vf-meta">${esc(doc.level)} // ${esc(doc.tag)}</span>
+                    <span class="vf-title" id="vf-title-${idx}">${esc(doc.sealedTitle)}</span>
+                  </div>
+                </div>
+                <span class="vf-action-pill" id="vf-pill-${idx}">${pillText}</span>
+              </button>
+              ${drawerHtml}
+            </article>
+          `;
+        }).join('');
+      }
+      renderVault();
+
+      function resetVaultState() {
+        unlockedManual.clear();
+        renderVault();
+      }
 
       vaultRack.addEventListener('click', e => {
-        // 1) 수동 복호화 실행 버튼 (03, 02)
+        // 1) 수동 복호화 실행 버튼 (DOC-03, DOC-02)
         const forceBtn = e.target.closest('.vf-force-btn');
         if (forceBtn) {
           const idx = Number(forceBtn.dataset.forceIdx);
@@ -1913,7 +2247,6 @@
           forceBtn.disabled = true;
           forceBtn.textContent = '[ BYPASSING ENCRYPTION... ]';
           SFX.firewallAlert();
-          bumpTrace(18);
 
           const prog = document.getElementById(`vf-prog-${idx}`);
           let p = 0;
@@ -1932,24 +2265,25 @@
               if (doc.revealedTitle) {
                 scrambleText(document.getElementById(`vf-title-${idx}`), doc.revealedTitle);
               }
+              // 문서가 막 열린 뒤 역추적 반영 (100%가 되더라도 내용을 찰나 확인하고 터지도록 1.2초 유예)
+              bumpTrace(doc.docId === 'DOC-02' ? 26 : 24, 1250);
             }
           }, 70);
           return;
         }
 
-        // 2) 문서 헤더 클릭 (전 등급 공통)
+        // 2) 문서 헤더 클릭
         const headBtn = e.target.closest('.vf-header');
         if (!headBtn) return;
         const idx = Number(headBtn.dataset.vfIdx);
         const doc = data.classifiedDocs[idx];
         const card = document.getElementById(`vf-card-${idx}`);
 
-        // 01, 00 열람 불가 차단
         if (doc.access === 'SECRET') {
           SFX.deny();
-          bumpTrace(9);
           document.getElementById(`vf-deny-${idx}`).classList.add('show');
           card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+          bumpTrace(18, 220);
           return;
         }
 
@@ -2035,8 +2369,9 @@
       }
 
       function runBreachLoader(targetPage) {
-        if (isLoading) return;
+        if (isLoading || lockdownActive) return;
         isLoading = true;
+        purgeNoticeEl.classList.remove('show');
         SFX.click();
 
         loaderWin.classList.remove('breach-warn', 'breach-granted', 'shake');
@@ -2083,12 +2418,10 @@
             return;
           }
 
-          // 전체적으로 묵직하고 느린 침투 속도 (72% 이후에도 서두르지 않고 묵직하게 진입)
           pct += stalled72
             ? (0.9 + Math.random() * 1.8)
             : (1.0 + Math.random() * 2.0);
 
-          // 1차 클라이맥스: 72.4% 방화벽 차단 + 경고음 + 강제 돌파
           if (!stalled72 && pct >= 72) {
             pct = 72.4;
             stalled72 = true;
@@ -2122,7 +2455,6 @@
             return;
           }
 
-          // 2차 미세 긴장감: 98.7% 최종 서명 검증 멈칫
           if (!stalled98 && pct >= 98.5) {
             pct = 98.7;
             stalled98 = true;
@@ -2152,7 +2484,6 @@
             printed++;
           }
 
-          // 100.0% 도달 클라이맥스: ACCESS GRANTED 스탬프 → 셔터 닫힘 → 위아래 분할 개방
           if (pct >= 100) {
             clearInterval(timer);
             loaderBrand.textContent = 'LIMES';
@@ -2165,13 +2496,11 @@
               shutterTop.classList.add('closed');
               shutterBot.classList.add('closed');
 
-              // 백그라운드에서 앱 쉘 미리 준비
               gateEl.classList.add('exited');
               gateActive = false;
               appEl.classList.add('visible');
               switchPage(targetPage || 'facility');
 
-              // 스탬프 충분히 보여준 뒤 셔터가 위아래로 갈라지며 본 서버 공개
               setTimeout(() => {
                 loaderEl.classList.remove('active');
                 shutterTop.classList.remove('closed');
@@ -2190,6 +2519,7 @@
       }
 
       function returnGate() {
+        stopTelemetry();
         SFX.click();
         gateEl.classList.remove('exited');
         appEl.classList.remove('visible');
@@ -2220,7 +2550,6 @@
         sfxBtn.classList.toggle('sfx-on', on);
       });
 
-      // 검열 바 클릭 토글 + 치직 사운드 + 역추적 수치 소폭 상승
       document.addEventListener('click', e => {
         const red = e.target.closest('.redacted');
         if (red) {
@@ -2229,7 +2558,7 @@
           SFX.peel();
           if (revealed && !red.dataset.counted) {
             red.dataset.counted = '1';
-            bumpTrace(4);
+            bumpTrace(8, 950);
           }
         }
       });
