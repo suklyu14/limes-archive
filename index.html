@@ -652,18 +652,15 @@
     }
 
     /* =========================================================================
-       PAGE 05: 작전 로그 채널 — 표지 + 전술 주파수 통신 데크 UI
+       PAGE 05: 작전 로그 채널 — 표지 위 CH/LIVE 오버레이 + 제목/소개글 + 링크
        ========================================================================= */
     .comms-rack { display: flex; flex-direction: column; gap: 16px; }
     .comms-unit {
       position: relative;
       background: linear-gradient(135deg, rgba(11, 22, 39, 0.96) 0%, rgba(4, 8, 15, 0.98) 68%, rgba(65, 30, 58, 0.34) 100%);
       border: 1px solid var(--mint-line); overflow: hidden;
-      display: grid; grid-template-columns: 205px 1fr 235px; align-items: stretch;
+      display: grid; grid-template-columns: 185px 1fr 235px; align-items: stretch;
       box-shadow: 0 14px 36px rgba(0,0,0,0.6);
-    }
-    .comms-unit.has-cover {
-      grid-template-columns: 160px 180px 1fr 235px;
     }
     .comms-unit::before {
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 3;
@@ -674,58 +671,51 @@
     }
     .comms-unit.offline::before { background: var(--slate); }
 
-    /* 맨 앞 표지 이미지 슬롯 */
+    /* 표지 이미지 + 상단 채널/라이브 배지 오버레이 */
     .comms-cover {
       position: relative; background: #02050a; border-right: 1px solid var(--slate);
-      min-height: 168px; overflow: hidden;
+      min-height: 190px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
     }
     .comms-cover img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+      width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
       display: block; transition: transform 0.45s ease;
     }
     .comms-unit:hover .comms-cover img { transform: scale(1.06); }
     .comms-cover::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(3,6,11,0.35) 0%, transparent 35%, rgba(3,6,11,0.78) 100%);
+      background: linear-gradient(180deg, rgba(3,6,11,0.72) 0%, transparent 38%, transparent 75%, rgba(3,6,11,0.55) 100%);
     }
-    .comms-cover-tag {
-      position: absolute; bottom: 8px; left: 8px; z-index: 2;
-      padding: 2px 6px; background: rgba(3,6,11,0.85); border: 1px solid rgba(9,216,199,0.45);
-      font-family: var(--mono); font-size: 8.5px; font-weight: 800; color: var(--mint); letter-spacing: 0.1em;
+    .comms-cover-hud {
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 10px;
+    }
+    .comms-ch-id {
+      padding: 2px 7px; background: rgba(3,6,11,0.82); border: 1px solid rgba(9,216,199,0.5);
+      color: var(--mint); font-weight: 800; letter-spacing: 0.12em;
+    }
+    .offline .comms-ch-id { border-color: var(--slate); color: var(--dim); }
+    .comms-live-pill {
+      padding: 2px 7px; background: rgba(189, 9, 39, 0.9); border: 1px solid #ff6f85;
+      color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.08em;
+      box-shadow: 0 0 12px rgba(189, 9, 39, 0.5);
+    }
+    .offline .comms-live-pill { background: rgba(3,6,11,0.8); border-color: var(--slate); color: var(--dim); box-shadow: none; }
+    .comms-empty-signal {
+      font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 0.16em;
     }
 
-    /* 좌측 주파수 미터 패널 */
-    .comms-freq-bay {
-      padding: 18px 16px; background: rgba(2, 5, 10, 0.86); border-right: 1px solid var(--slate);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    }
-    .comms-ch-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10.5px; }
-    .comms-ch-id { color: var(--mint); font-weight: 800; letter-spacing: 0.14em; }
-    .offline .comms-ch-id { color: var(--dim); }
-    .comms-live-pill { padding: 2px 7px; background: var(--maroon); border: 1px solid var(--crimson); color: #ff8e9e; font-size: 9px; font-weight: 800; }
-    .offline .comms-live-pill { background: transparent; border-color: var(--slate); color: var(--dim); }
-    .comms-freq-num { font-family: var(--brand); font-size: 19px; color: #fff; letter-spacing: 0.04em; line-height: 1.15; }
-    .offline .comms-freq-num { color: var(--dim); }
-
-    /* 실시간 움직이는 신호 바 */
-    .comms-eq { display: flex; align-items: flex-end; gap: 3px; height: 26px; padding-top: 4px; }
-    .comms-eq i { display: block; width: 4px; background: var(--mint); border-radius: 1px; animation: eqBounce 1.1s ease-in-out infinite alternate; }
-    .comms-eq i:nth-child(2n) { animation-duration: 0.75s; background: #4bf1e2; }
-    .comms-eq i:nth-child(3n) { animation-duration: 1.35s; }
-    .comms-eq i:nth-child(5n) { background: var(--crimson); animation-duration: 0.65s; }
-    .offline .comms-eq i { animation: none; height: 4px !important; background: var(--slate); }
-    @keyframes eqBounce { from { height: 4px; opacity: 0.45; } to { height: 24px; opacity: 1; } }
-
-    /* 중앙 작전 채널 정보 */
-    .comms-mid { padding: 20px 22px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
-    .comms-meta-line { font-family: var(--mono); font-size: 10.5px; color: #ff8c9b; letter-spacing: 0.12em; display: flex; gap: 14px; flex-wrap: wrap; }
+    /* 중앙 제목 및 소개글 영역 */
+    .comms-mid { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    .comms-meta-line { font-family: var(--mono); font-size: 10.5px; color: #ff8c9b; letter-spacing: 0.12em; display: flex; gap: 12px; flex-wrap: wrap; }
     .offline .comms-meta-line { color: var(--dim); }
-    .comms-title { margin: 2px 0 4px; font-size: 19px; font-weight: 800; color: #fff; }
-    .comms-desc { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.6; }
+    .comms-title { margin: 2px 0 4px; font-size: 20px; font-weight: 800; color: #fff; line-height: 1.3; }
+    .comms-desc { margin: 0; font-size: 13.8px; color: var(--sub); line-height: 1.68; }
 
-    /* 우측 채널 접속 스위치 영역 (다중 링크 지원) */
+    /* 우측 링크 버튼 영역 */
     .comms-action-bay {
-      padding: 16px 18px; border-left: 1px dashed var(--slate); background: rgba(7, 14, 25, 0.74);
+      padding: 18px; border-left: 1px dashed var(--slate); background: rgba(7, 14, 25, 0.74);
       display: flex; flex-direction: column; justify-content: center; gap: 8px;
     }
     .comms-enc { font-family: var(--mono); font-size: 9.5px; color: var(--dim); text-align: center; letter-spacing: 0.12em; margin-bottom: 2px; }
@@ -2194,9 +2184,8 @@
       });
 
      /* =====================================================================
-         11. PAGE 05: 전술 주파수 통신 채널 렌더링 (표지 + 다중 링크 지원)
+         11. PAGE 05: 작전 로그 채널 렌더링 (표지 위 CH/LIVE 오버레이 + 다중 링크)
          ===================================================================== */
-      const eqBars = Array.from({ length: 14 }, (_, i) => `<i style="animation-delay:${(i * 0.08).toFixed(2)}s"></i>`).join('');
       const commsRack = document.getElementById('comms-rack');
       commsRack.innerHTML = (data.dispatches || []).map(sc => {
         const rawLinks = (sc.links && sc.links.length)
@@ -2215,40 +2204,40 @@
         }).join('');
 
         return `
-          <article class="comms-unit ${hasCover ? 'has-cover' : ''}">
-            ${hasCover ? `
-              <div class="comms-cover">
-                <img src="${esc(sc.cover)}" alt="${esc(sc.code)}" loading="lazy" />
-                <span class="comms-cover-tag">${esc(sc.code)}</span>
+          <article class="comms-unit">
+            <div class="comms-cover">
+              ${hasCover
+                ? `<img src="${esc(sc.cover)}" alt="${esc(sc.code)}" loading="lazy" />`
+                : `<span class="comms-empty-signal">NO VISUAL</span>`}
+              <div class="comms-cover-hud">
+                <span class="comms-ch-id">${esc(sc.channel || 'CH-01')}</span>
+                <span class="comms-live-pill">${hasLive ? '● LIVE' : 'STANDBY'}</span>
               </div>
-            ` : ''}
-            <div class="comms-freq-bay">
-              <div class="comms-ch-row"><span class="comms-ch-id">${esc(sc.channel || 'CH-01')}</span><span class="comms-live-pill">${hasLive ? '● LIVE' : 'STANDBY'}</span></div>
-              <div class="comms-freq-num">${esc(sc.freq || '148.42 MHz')}</div>
-              <div class="comms-eq" aria-hidden="true">${eqBars}</div>
             </div>
             <div class="comms-mid">
-              <div class="comms-meta-line"><span>${esc(sc.code)}</span><span>// ${esc(sc.sector)}</span></div>
+              <div class="comms-meta-line"><span>${esc(sc.code)}</span>${sc.sector ? `<span>// ${esc(sc.sector)}</span>` : ''}</div>
               <h3 class="comms-title">${esc(sc.title)}</h3>
-              <p class="comms-desc">${fmtInline(sc.desc)}</p>
+              <p class="comms-desc">${fmtInline(sc.desc).replace(/\n/g, '<br>')}</p>
             </div>
             <div class="comms-action-bay">
-              <div class="comms-enc">${esc(sc.encryption || 'ENCRYPTED LINK')}</div>
+              <div class="comms-enc">${esc(sc.encryption || 'DIRECT LINK')}</div>
               <div class="comms-btn-stack">${btnHtml}</div>
             </div>
           </article>
         `;
       }).join('') + `
         <article class="comms-unit offline">
-          <div class="comms-freq-bay">
-            <div class="comms-ch-row"><span class="comms-ch-id">CH-02</span><span class="comms-live-pill">OFFLINE</span></div>
-            <div class="comms-freq-num">---.-- MHz</div>
-            <div class="comms-eq" aria-hidden="true">${eqBars}</div>
+          <div class="comms-cover">
+            <span class="comms-empty-signal">OFFLINE</span>
+            <div class="comms-cover-hud">
+              <span class="comms-ch-id">CH-02</span>
+              <span class="comms-live-pill">OFFLINE</span>
+            </div>
           </div>
           <div class="comms-mid">
-            <div class="comms-meta-line"><span>OP-004</span><span>// RESERVED FREQUENCY</span></div>
+            <div class="comms-meta-line"><span>OP-004</span><span>// RESERVED CHANNEL</span></div>
             <h3 class="comms-title">미배정 작전 채널</h3>
-            <p class="comms-desc">신규 작전 회선이 개설되면 본 주파수 슬롯이 활성화됩니다.</p>
+            <p class="comms-desc">신규 작전 회선이 개설되면 본 채널이 활성화됩니다.</p>
           </div>
           <div class="comms-action-bay">
             <div class="comms-enc">NO CARRIER</div>
