@@ -470,7 +470,7 @@ window.LIMES_DATA = {
       title: "LM-E-003 전담 조율 임무 채널",
       desc: "자진 격리를 요청한 S급 변이 개체 LM-E-003의 코어 안정화 과정을 기록하는 실시간 작전 채널.",
       links: [
-        { label: "마지막 가이딩-BLOOM", url: "https://bloom-ai.me/content/35518d22-f01f-42e8-8f04-66ad82a437ea" },
+        { label: "마지막 가이딩 BLOOM", url: "https://bloom-ai.me/content/35518d22-f01f-42e8-8f04-66ad82a437ea" },
         { label: "마지막 가이딩", url: "https://두번째주소" }
       ]
     }
