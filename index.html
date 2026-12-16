@@ -721,22 +721,27 @@
     .comms-enc { font-family: var(--mono); font-size: 9.5px; color: var(--dim); text-align: center; letter-spacing: 0.12em; margin-bottom: 2px; }
     .comms-btn-stack { display: flex; flex-direction: column; gap: 7px; }
     .comms-tune-btn {
+      position: relative;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 11px 13px; background: var(--mint); color: var(--black);
+      padding: 11px 13px; background: var(--mint-line); color: var(--mint);
       font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; font-weight: 800;
       clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
-      transition: 0.18s;
+      transition: background 0.18s, color 0.18s;
     }
-    .comms-tune-btn:hover { background: #fff; box-shadow: 0 0 22px rgba(9,216,199,0.45); }
-    .comms-tune-btn.sub-link {
-      background: rgba(9, 216, 199, 0.12); color: var(--mint);
-      border: 1px solid var(--mint-line); clip-path: none;
+    .comms-tune-btn::before {
+      content: ""; position: absolute; inset: 1px; z-index: 0;
+      background: #091522;
+      clip-path: polygon(8.5px 0, 100% 0, 100% calc(100% - 8.5px), calc(100% - 8.5px) 100%, 0 100%, 0 8.5px);
+      transition: opacity 0.18s;
     }
-    .comms-tune-btn.sub-link:hover { background: var(--mint); color: var(--black); }
+    .comms-tune-btn > span { position: relative; z-index: 1; }
+    .comms-tune-btn:hover { background: var(--mint); color: var(--black); }
+    .comms-tune-btn:hover::before { opacity: 0; }
     .comms-tune-btn.pending {
       justify-content: center; background: rgba(13,26,47,0.9); border: 1px solid var(--slate);
       color: var(--dim); pointer-events: none; clip-path: none;
-    } { background: rgba(13,26,47,0.9); border: 1px solid var(--slate); color: var(--dim); pointer-events: none; clip-path: none; font-family: var(--mono); }
+    }
+    .comms-tune-btn.pending::before { display: none; } { background: rgba(13,26,47,0.9); border: 1px solid var(--slate); color: var(--dim); pointer-events: none; clip-path: none; font-family: var(--mono); }
 
     /* =========================================================================
        PAGE 06: 가로형 스위스 사원증 발급 단말 (직군 컬러 고정 + 자동 중복방지 ID)
