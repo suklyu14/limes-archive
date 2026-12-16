@@ -2210,7 +2210,6 @@
                 ? `<img src="${esc(sc.cover)}" alt="${esc(sc.code)}" loading="lazy" />`
                 : `<span class="comms-empty-signal">NO VISUAL</span>`}
               <div class="comms-cover-hud">
-                <span class="comms-ch-id">${esc(sc.channel || 'CH-01')}</span>
                 <span class="comms-live-pill">${hasLive ? '● LIVE' : 'STANDBY'}</span>
               </div>
             </div>
@@ -2230,7 +2229,6 @@
           <div class="comms-cover">
             <span class="comms-empty-signal">OFFLINE</span>
             <div class="comms-cover-hud">
-              <span class="comms-ch-id">CH-02</span>
               <span class="comms-live-pill">OFFLINE</span>
             </div>
           </div>
