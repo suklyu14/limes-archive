@@ -1206,3 +1206,1449 @@
     </div>
   </div>
 <!-- ==================== PART 1 끝 (이 바로 아래에 파트 2를 붙여 넣으세요) ==================== -->
+  <script src="./archive.js"></script>
+  <script>
+    (function () {
+      const data = window.LIMES_DATA;
+      if (!data) {
+        document.body.innerHTML = '<div style="padding:40px;color:#BD0927;font-family:monospace;">CRITICAL ERROR: archive.js 파일을 불러올 수 없습니다.</div>';
+        return;
+      }
+
+      /* =====================================================================
+         1. WEB AUDIO SYNTHESIZER
+         ===================================================================== */
+      const SFX = (() => {
+        let ctx = null, enabled = true, radioBedNode = null, radioBedGain = null;
+        function ensure() {
+          if (!enabled) return null;
+          try {
+            if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+            if (ctx.state === 'suspended') ctx.resume();
+            return ctx;
+          } catch (e) { return null; }
+        }
+        function tone(freq, dur, type = 'sine', vol = 0.08, slideTo = null, delay = 0) {
+          const c = ensure(); if (!c) return;
+          const now = c.currentTime + delay, osc = c.createOscillator(), g = c.createGain();
+          osc.type = type; osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(vol, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(g); g.connect(c.destination);
+          osc.start(now); osc.stop(now + dur + 0.02);
+        }
+        function noiseBurst(dur = 0.09, vol = 0.06, delay = 0, freq = 1400) {
+          const c = ensure(); if (!c) return;
+          const now = c.currentTime + delay, bufSize = Math.floor(c.sampleRate * dur);
+          const buf = c.createBuffer(1, bufSize, c.sampleRate), out = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) out[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+          const src = c.createBufferSource(); src.buffer = buf;
+          const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = freq; flt.Q.value = 1.6;
+          const g = c.createGain(); g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          src.connect(flt); flt.connect(g); g.connect(c.destination); src.start(now);
+        }
+        function stopRadioBed() {
+          if (radioBedNode) { try { radioBedNode.stop(); radioBedNode.disconnect(); } catch (e) {} radioBedNode = null; }
+          if (radioBedGain) { try { radioBedGain.disconnect(); } catch (e) {} radioBedGain = null; }
+        }
+        function startRadioBed() {
+          stopRadioBed();
+          const c = ensure(); if (!c) return;
+          const buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), out = buf.getChannelData(0);
+          for (let i = 0; i < out.length; i++) out[i] = Math.random() * 2 - 1;
+          const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+          const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1150; bp.Q.value = 2.0;
+          const g = c.createGain(); g.gain.value = 0.022;
+          src.connect(bp); bp.connect(g); g.connect(c.destination); src.start();
+          radioBedNode = src; radioBedGain = g;
+        }
+        return {
+          toggle() { enabled = !enabled; if (!enabled) stopRadioBed(); else this.click(); return enabled; },
+          click() { tone(860, 0.045, 'triangle', 0.055, 420); },
+          hover() { tone(620, 0.02, 'sine', 0.018, 760); },
+          key() { tone(740, 0.038, 'sine', 0.05, 620); },
+          openFile() { tone(520, 0.06, 'sine', 0.05, 780); tone(980, 0.07, 'triangle', 0.04, 1180, 0.04); },
+          tick(high) { tone(high ? 1120 : 620, 0.025, 'square', 0.022); },
+          diskClunk() { tone(180, 0.06, 'triangle', 0.09, 78, 0); noiseBurst(0.05, 0.06, 0.02, 1600); tone(420, 0.04, 'square', 0.03, 520, 0.07); },
+          firewallAlert() { tone(190, 0.24, 'sawtooth', 0.11, 145, 0); tone(160, 0.28, 'sawtooth', 0.11, 120, 0.26); noiseBurst(0.18, 0.08, 0.02); },
+          shatter() { noiseBurst(0.22, 0.11, 0); tone(110, 0.32, 'triangle', 0.13, 38, 0); tone(640, 0.12, 'sine', 0.07, 1320, 0.06); },
+          granted() { tone(220, 0.45, 'triangle', 0.1, 110, 0); tone(523.25, 0.22, 'sine', 0.065, null, 0.04); tone(659.25, 0.26, 'sine', 0.065, null, 0.12); tone(1046.5, 0.45, 'sine', 0.075, null, 0.2); },
+          deny() { tone(155, 0.14, 'sawtooth', 0.09, 130, 0); tone(128, 0.19, 'sawtooth', 0.09, 105, 0.12); },
+          glitchErr() { noiseBurst(0.16, 0.1, 0, 900); tone(210, 0.12, 'sawtooth', 0.09, 85, 0); tone(680, 0.08, 'square', 0.06, 180, 0.09); tone(140, 0.2, 'sawtooth', 0.08, 52, 0.16); },
+          traceWarn() {
+            for (let i = 0; i < 2; i++) {
+              const o = i * 0.56;
+              tone(520, 0.24, 'sawtooth', 0.075, 840, o);
+              tone(840, 0.24, 'sawtooth', 0.075, 440, o + 0.24);
+            }
+            noiseBurst(0.18, 0.07, 0);
+          },
+          startRadioBed, stopRadioBed,
+          radioCue(type) {
+            if (type === 'roger') { noiseBurst(0.07, 0.065, 0, 1800); tone(1480, 0.05, 'sine', 0.05, 1480, 0.03); tone(1180, 0.06, 'sine', 0.04, 1180, 0.09); }
+            else if (type === 'static') { noiseBurst(0.2, 0.09, 0, 1300); noiseBurst(0.12, 0.06, 0.14, 2200); }
+            else if (type === 'alarm') { tone(620, 0.15, 'sawtooth', 0.065, 520, 0); tone(620, 0.15, 'sawtooth', 0.065, 520, 0.2); }
+            else if (type === 'cutoff') { tone(920, 0.16, 'square', 0.065, 220, 0); noiseBurst(0.18, 0.09, 0.07, 950); }
+            else if (type === 'flatline') { tone(440, 0.75, 'sine', 0.055, 415, 0); noiseBurst(0.24, 0.07, 0.55, 1200); }
+          }
+        };
+      })();
+
+      /* =====================================================================
+         2. 유틸리티 & 기본 정보 바인딩
+         ===================================================================== */
+      const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const fmtInline = s => esc(s)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#09D8C7;">$1</strong>')
+        .replace(/~~([^~]+)~~/g, '<del class="struck">$1</del>');
+      const fmtParas = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${fmtInline(p).replace(/\n/g, '<br>')}</p>`).join('');
+
+      function scrambleText(el, finalText, charset) {
+        const chars = charset || '0123456789#/%▓▒░X';
+        let frame = 0, total = 12;
+        const t = setInterval(() => {
+          frame++;
+          el.textContent = finalText.split('').map((ch, i) =>
+            ch === ' ' ? ' ' : (i < (finalText.length * frame) / total ? ch : chars[Math.floor(Math.random() * chars.length)])
+          ).join('');
+          if (frame >= total) { clearInterval(t); el.textContent = finalText; }
+        }, 26);
+      }
+
+      ['gate-logo', 'gate-logo-r', 'gate-logo-m', 'loader-logo', 'dock-logo', 'modal-logo'].forEach(id => {
+        const img = document.getElementById(id); if (img) img.src = data.site.logoUrl;
+      });
+      document.getElementById('g-node-id').textContent = data.site.nodeId;
+      document.getElementById('g-ver').textContent = data.site.version;
+      document.getElementById('gate-full').innerHTML = data.site.fullName.replace(' & ', '<br>&amp; ');
+      document.getElementById('gate-line').textContent = data.site.gateLine;
+      document.getElementById('footer-notice').textContent = data.site.notice;
+
+      function tickClock() {
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        const t = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+        document.getElementById('g-clock').textContent = `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} // ${t} KST`;
+        document.getElementById('hud-clock').textContent = `${t} KST`;
+      }
+      tickClock(); setInterval(tickClock, 1000);
+
+      let gateActive = true;
+      const coordsEl = document.getElementById('g-coords');
+      window.addEventListener('mousemove', e => {
+        if (gateActive) coordsEl.textContent = `XY: ${String(e.clientX).padStart(4, '0')} / ${String(e.clientY).padStart(4, '0')}`;
+      });
+
+      const tHtml = data.site.ticker.map(t => `<span class="ticker-item ${/DENIED|RESTRICTED|UNSANCTIONED|ENCRYPTED/i.test(t) ? 'alert' : ''}">${esc(t)}</span>`).join('');
+      document.getElementById('ticker-track').innerHTML = tHtml + tHtml;
+
+      /* =====================================================================
+         3. 첫 화면 글리치 & 16진수 매트릭스 배경
+         ===================================================================== */
+      const titleEl = document.getElementById('gate-title'), cipherStrip = document.getElementById('gate-cipher-strip'), hexTag = document.getElementById('g-hex-tag');
+      const brandWord = data.site.code;
+      function triggerWordmarkMorph() {
+        if (!gateActive) return;
+        const digits = '0123456789', corrupt = '0123456789▓▒░#%X';
+        let step = 0;
+        const iv = setInterval(() => {
+          step++;
+          if (step <= 4) {
+            titleEl.classList.add('corrupt-blur');
+            const m = Array.from({ length: brandWord.length }, () => digits[Math.floor(Math.random() * 10)]).join('');
+            titleEl.textContent = m; titleEl.setAttribute('data-text', m);
+          } else if (step <= 8) {
+            titleEl.classList.remove('corrupt-blur');
+            const m = brandWord.split('').map((ch, idx) => idx < step - 4 ? ch : corrupt[Math.floor(Math.random() * corrupt.length)]).join('');
+            titleEl.textContent = m; titleEl.setAttribute('data-text', m);
+          } else {
+            clearInterval(iv); titleEl.classList.remove('corrupt-blur');
+            titleEl.textContent = brandWord; titleEl.setAttribute('data-text', brandWord);
+          }
+        }, 56);
+      }
+
+      const cipherMessages = ['STATUS // FILTER_BYPASS_STANDBY', 'WARN // SIGNAL_DRIFT_0.42%', 'NODE // 0x411E3A_MIRROR_OPEN', 'DISK // REC-H014_PIN_LOCKED', 'AUTH // INTRUSION_SESSION_READY'];
+      let cipherIdx = 0;
+      setInterval(() => { if (gateActive) triggerWordmarkMorph(); }, 3400);
+      setInterval(() => {
+        if (!gateActive) return;
+        cipherIdx = (cipherIdx + 1) % cipherMessages.length;
+        scrambleText(cipherStrip, cipherMessages[cipherIdx], '0123456789ABCDEF/#');
+        hexTag.textContent = `0x${Math.floor(Math.random() * 0xFFFFF).toString(16).toUpperCase().padStart(5, '0')} // LOCKED`;
+      }, 2700);
+      document.getElementById('logo-trigger').addEventListener('mouseenter', () => {
+        triggerWordmarkMorph();
+        scrambleText(cipherStrip, 'ERR // OPTICAL_SPIKE_DETECTED', '0123456789!@#▓');
+      });
+
+      const canvas = document.getElementById('matrix-canvas'), ctx = canvas.getContext('2d');
+      let cols = [], frameTick = 0;
+      const hexPool = '0123456789ABCDEF0123456789█▓▒░-/:';
+      function initMatrix() {
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        cols = Array.from({ length: Math.ceil(canvas.width / 32) }, (_, i) => ({ x: i * 32 + 10, y: Math.random() * canvas.height, speed: 0.4 + Math.random() * 1.1, isRed: Math.random() < 0.16 }));
+      }
+      initMatrix(); window.addEventListener('resize', initMatrix);
+      function drawMatrix() {
+        if (!gateActive) return;
+        frameTick++;
+        ctx.fillStyle = 'rgba(3, 6, 11, 0.24)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (frameTick % 2 === 0) {
+          ctx.font = '11px "JetBrains Mono", monospace';
+          for (let i = 0; i < cols.length; i++) {
+            const c = cols[i];
+            ctx.fillStyle = c.isRed ? 'rgba(189, 9, 39, 0.36)' : 'rgba(9, 216, 199, 0.16)';
+            ctx.fillText(hexPool[Math.floor(Math.random() * hexPool.length)], c.x, c.y);
+            c.y += c.speed * 14;
+            if (c.y > canvas.height + 20) { c.y = -20; c.isRed = Math.random() < 0.16; }
+          }
+          if (Math.random() < 0.14) {
+            ctx.fillStyle = Math.random() < 0.5 ? 'rgba(9, 216, 199, 0.13)' : 'rgba(189, 9, 39, 0.2)';
+            ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 30 + Math.random() * 150, 2 + Math.random() * 5);
+          }
+        }
+        requestAnimationFrame(drawMatrix);
+      }
+      drawMatrix();
+
+      /* =====================================================================
+         4. 역추적 위험도(TRACE RISK) — 100% 1회 경고 후 계속 이용 + 구석 HUD
+         ===================================================================== */
+      let traceRisk = 12, traceTriggered = false, traceHexTimer = null;
+      const traceMeterEl = document.getElementById('trace-meter'), traceValEl = document.getElementById('trace-val'), traceFillEl = document.getElementById('trace-fill');
+      const traceOverlayEl = document.getElementById('trace-alert-overlay'), traceCornerEl = document.getElementById('trace-corner-hud'), traceCornerHex = document.getElementById('trace-corner-hex');
+      const countedEntities = new Set();
+
+      function updateTraceUI() {
+        traceValEl.textContent = traceRisk + '%';
+        traceFillEl.style.width = traceRisk + '%';
+        traceMeterEl.classList.toggle('critical', traceRisk >= 75);
+      }
+      function activateTraceWarning() {
+        if (traceTriggered) return;
+        traceTriggered = true;
+        traceOverlayEl.classList.add('active');
+        SFX.traceWarn();
+        setTimeout(() => {
+          traceOverlayEl.classList.remove('active');
+          traceCornerEl.classList.add('active');
+          if (!traceHexTimer) {
+            traceHexTimer = setInterval(() => {
+              const r = Math.floor(Math.random() * 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+              traceCornerHex.textContent = `PING // 0x${r} — HOPPING PROXY`;
+            }, 1400);
+          }
+        }, 1900);
+      }
+      function bumpTrace(amount, delayMs = 260) {
+        traceRisk = Math.min(100, traceRisk + amount);
+        updateTraceUI();
+        if (traceRisk >= 100 && !traceTriggered) setTimeout(activateTraceWarning, delayMs);
+      }
+      document.getElementById('trace-reset-btn').addEventListener('click', () => {
+        SFX.click(); traceRisk = 12; traceTriggered = false;
+        traceCornerEl.classList.remove('active');
+        if (traceHexTimer) { clearInterval(traceHexTimer); traceHexTimer = null; }
+        updateTraceUI();
+      });
+
+      /* =====================================================================
+         5. 메뉴 및 페이지 뷰 구성 (01 ~ 06)
+         ===================================================================== */
+      const corePages = [
+        { id: 'facility',   num: '01', label: '시설 구획' },
+        { id: 'protocols',  num: '02', label: '분류 · 규약' },
+        { id: 'entities',   num: '03', label: '개체 기록' },
+        { id: 'classified', num: '04', label: '기밀 문서', isVault: true },
+        { id: 'dispatches', num: '05', label: '작전 로그' },
+        { id: 'idcard',     num: '06', label: '인원 등록' }
+      ];
+      const extraPages = (data.customPages || []).map((p, i) => ({
+        id: p.id, num: p.navNum || String(7 + i).padStart(2, '0'), label: p.navLabel, custom: p
+      }));
+      const allPages = [...corePages, ...extraPages];
+
+      document.getElementById('gate-quick-links').innerHTML = allPages.map(p =>
+        `<button class="quick-chip" data-jump="${esc(p.id)}"><span>${esc(p.num)}</span>${esc(p.label)}</button>`
+      ).join('');
+      const dockNav = document.getElementById('dock-nav');
+      dockNav.innerHTML = allPages.map(p =>
+        `<button class="dock-btn ${p.isVault ? 'vault-tab' : ''}" data-page="${esc(p.id)}"><span class="dock-num">${esc(p.num)}</span><span>${esc(p.label)}</span></button>`
+      ).join('');
+
+      function getBlueprintSvg(type, locked) {
+        const c = locked ? '#BD0927' : '#09D8C7';
+        const w = locked ? 'rgba(189,9,39,0.7)' : 'rgba(233,243,244,0.75)';
+        const map = {
+          tower:   `<rect x="26" y="26" width="148" height="148" fill="none" stroke="${w}" stroke-width="2"/><rect x="52" y="52" width="96" height="96" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="86" y="86" width="28" height="28" fill="none" stroke="${c}" stroke-width="2"/><line x1="26" y1="100" x2="86" y2="100" stroke="${w}" stroke-width="1"/><line x1="114" y1="100" x2="174" y2="100" stroke="${w}" stroke-width="1"/>`,
+          gate:    `<rect x="22" y="22" width="156" height="156" fill="none" stroke="${w}" stroke-width="2"/><circle cx="100" cy="100" r="46" fill="none" stroke="${c}" stroke-width="2"/><circle cx="100" cy="100" r="18" fill="none" stroke="${w}" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="22" y1="100" x2="54" y2="100" stroke="${c}" stroke-width="2"/><line x1="146" y1="100" x2="178" y2="100" stroke="${c}" stroke-width="2"/><rect x="82" y="22" width="36" height="24" fill="none" stroke="${w}" stroke-width="1.5"/>`,
+          med:     `<rect x="24" y="24" width="152" height="152" fill="none" stroke="${w}" stroke-width="2"/><line x1="24" y1="100" x2="176" y2="100" stroke="${c}" stroke-width="2"/><rect x="38" y="38" width="44" height="44" fill="none" stroke="${w}" stroke-width="1.5"/><rect x="118" y="38" width="44" height="44" fill="none" stroke="${w}" stroke-width="1.5"/><rect x="38" y="118" width="44" height="44" fill="none" stroke="${c}" stroke-width="1.5"/><rect x="118" y="118" width="44" height="44" fill="none" stroke="${c}" stroke-width="1.5"/>`,
+          analyze: `<rect x="24" y="24" width="152" height="152" fill="none" stroke="${w}" stroke-width="2"/><circle cx="100" cy="100" r="34" fill="none" stroke="${c}" stroke-width="2"/><rect x="86" y="86" width="28" height="28" fill="none" stroke="${w}" stroke-width="1.5"/><rect x="36" y="36" width="22" height="128" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="142" y="36" width="22" height="128" fill="none" stroke="${w}" stroke-width="1.5"/>`,
+          rnd:     `<rect x="24" y="24" width="152" height="152" fill="none" stroke="${w}" stroke-width="2"/><polygon points="100,36 164,100 100,164 36,100" fill="none" stroke="${c}" stroke-width="2"/><circle cx="100" cy="100" r="22" fill="none" stroke="${w}" stroke-width="1.5"/><line x1="24" y1="24" x2="176" y2="176" stroke="${w}" stroke-width="1" stroke-dasharray="4 4"/>`,
+          cell1:   `<rect x="22" y="22" width="156" height="156" fill="none" stroke="${w}" stroke-width="2"/><line x1="22" y1="84" x2="178" y2="84" stroke="${c}" stroke-width="2"/><line x1="22" y1="116" x2="178" y2="116" stroke="${c}" stroke-width="2"/><rect x="34" y="32" width="36" height="42" fill="none" stroke="${w}" stroke-width="1.5"/><rect x="82" y="32" width="36" height="42" fill="none" stroke="${c}" stroke-width="2"/><rect x="130" y="32" width="36" height="42" fill="none" stroke="${w}" stroke-width="1.5"/><rect x="34" y="126" width="36" height="42" fill="none" stroke="${w}" stroke-width="1.5"/><rect x="82" y="126" width="36" height="42" fill="none" stroke="${w}" stroke-width="1.5"/><rect x="130" y="126" width="36" height="42" fill="none" stroke="${w}" stroke-width="1.5"/>`,
+          cell2:   `<rect x="22" y="22" width="156" height="156" fill="none" stroke="${w}" stroke-width="2"/><rect x="44" y="44" width="112" height="112" fill="none" stroke="${c}" stroke-width="2"/><rect x="68" y="68" width="64" height="64" fill="none" stroke="${w}" stroke-width="1.5" stroke-dasharray="5 3"/><line x1="100" y1="22" x2="100" y2="68" stroke="${c}" stroke-width="2"/><line x1="100" y1="132" x2="100" y2="178" stroke="${c}" stroke-width="2"/>`,
+          locked:  `<rect x="24" y="24" width="152" height="152" fill="none" stroke="${c}" stroke-width="2"/><line x1="24" y1="24" x2="176" y2="176" stroke="${c}" stroke-width="2"/><line x1="176" y1="24" x2="24" y2="176" stroke="${c}" stroke-width="2"/><circle cx="100" cy="100" r="36" fill="none" stroke="${c}" stroke-width="1.8" stroke-dasharray="6 4"/>`
+        };
+        return `<svg viewBox="0 0 200 200" aria-hidden="true">${map[type] || map.gate}</svg>`;
+      }
+
+      const stage = document.getElementById('page-stage');
+      const catCounts = {}; data.entities.forEach(e => { catCounts[e.category] = (catCounts[e.category] || 0) + 1; });
+
+      // PAGE 01: 입체 3D 아이소메트릭 시설 단면도
+      const p1 = `<section class="page-view" id="view-facility">
+        <div class="page-head"><div><div class="page-eyebrow">SECTOR 01 // ISOMETRIC INFRASTRUCTURE SCHEMATIC</div><h2 class="page-title" data-scramble="시설 구획 단면도">시설 구획 단면도</h2><div class="page-sub-hint">입체 단면 층에 마우스를 올리면 내부 도면이 분리되며, 클릭 시 구역 개요를 조회합니다.</div></div><span class="page-index-badge">01</span></div>
+        <div class="preamble-strip">${fmtInline(data.site.serverPreamble)}</div>
+        <div class="iso-workspace">
+          <div class="iso-rail" id="iso-rail">${data.facilities.map((f, idx) =>
+            `<button class="iso-rail-btn ${idx === 0 ? 'active' : ''} ${f.locked ? 'locked' : ''}" data-floor-idx="${idx}"><span>${esc(f.floor)}</span><span style="font-size:9px;opacity:0.7;">${esc(f.depth)}</span></button>`
+          ).join('')}</div>
+          <div class="iso-stage">
+            <div class="iso-hud-tl">ISOMETRIC SECTION // 1F+ (68F) TO B7<br>HOVER TO EXPLODE LAYER</div>
+            <div class="iso-stack has-focus" id="iso-stack">${data.facilities.map((f, idx) => `
+              <div class="iso-slice ${f.locked ? 'locked-slice' : ''} ${idx === 0 ? 'is-focus' : ''}" data-floor-idx="${idx}" style="--y:${idx * 34 - 16}px; z-index:${20 - idx};">
+                ${getBlueprintSvg(f.blueprint, f.locked)}
+                <span class="iso-slice-tag">${esc(f.floor)}</span>
+              </div>
+            `).join('')}</div>
+            <div class="iso-hud-br" id="iso-hover-hud">LAYER // 1F+ COVER TOWER</div>
+          </div>
+          <div class="floor-detail-panel" id="floor-detail-panel"></div>
+        </div></section>`;
+
+      // PAGE 02: 계열별 3줄 시약 랙 (1/2 크기 · 바코드/영문/한글만 표시)
+      const p2 = `<section class="page-view" id="view-protocols">
+        <div class="page-head"><div><div class="page-eyebrow">SECTOR 02 // SPECIMEN TAXONOMY &amp; DIRECTIVES</div><h2 class="page-title" data-scramble="분류 · 규약 색인">분류 · 규약 색인</h2><div class="page-sub-hint">계열별로 분류된 시약 라벨을 클릭하면 상세 기준 문서를 열람할 수 있습니다.</div></div><span class="page-index-badge">02</span></div>
+        <div class="vial-racks" id="vial-racks">${(data.protocolGroups || []).map((grp, gIdx) => `
+          <div class="vial-rack-unit" style="--rack-color:${esc(grp.themeColor)};">
+            <div class="vial-rack-head">
+              <div class="vr-left"><span class="vr-code">${esc(grp.groupCode)}</span><h3 class="vr-title">${esc(grp.groupTitle)}</h3></div>
+              <span class="vr-sub">${esc(grp.groupSub)}</span>
+            </div>
+            <div class="vial-row">${grp.items.map((item, iIdx) => `
+              <button class="vial-card" data-pg="${gIdx}" data-pi="${iIdx}" style="--v-color:${esc(item.color)};">
+                <div class="vial-cap-bar"><span>${esc(item.code)}</span><span class="vial-cap-dot"></span></div>
+                <div class="vial-label">
+                  <div class="vial-barcode"></div>
+                  <div class="vial-en">${esc(item.en)}</div>
+                  <div class="vial-ko">${esc(item.ko)}</div>
+                </div>
+              </button>
+            `).join('')}</div>
+          </div>
+        `).join('')}</div></section>`;
+
+      // PAGE 03: 개체 기록 (겉표지 콤팩트 인덱스 / 클릭 시 대형 이미지 모달)
+      const p3 = `<section class="page-view" id="view-entities">
+        <div class="page-head"><div><div class="page-eyebrow">SECTOR 03 // ENTITY &amp; ANOMALY DATABASE</div><h2 class="page-title" data-scramble="개체 기록 아카이브">개체 기록 아카이브</h2><div class="page-sub-hint">기록 파일을 클릭하면 확대 이미지와 상세 보고서를 열람할 수 있습니다.</div></div><span class="page-index-badge">03</span></div>
+        <div class="archive-toolbar"><div class="cat-pills" id="cat-pills">${data.entityCategories.map((c, i) => {
+          const cnt = c.id === 'ALL' ? data.entities.length : (catCounts[c.id] || 0);
+          return `<button class="cat-btn ${i === 0 ? 'active' : ''}" data-cat="${esc(c.id)}">${esc(c.label)} ${c.id !== 'ALL' ? esc(c.sub) : ''} <span class="cat-count">${String(cnt).padStart(2, '0')}</span></button>`;
+        }).join('')}</div><input type="text" id="entity-search" class="search-box" placeholder="> 코드명 · 키워드 검색..." /></div>
+        <div class="entity-grid" id="entity-grid"></div></section>`;
+
+      // PAGE 04: 기밀 서류 폴더(좌) + 3.5" 디스크 최후 교신 복구본(우)
+      const p4 = `<section class="page-view" id="view-classified">
+        <div class="page-head"><div><div class="page-eyebrow" style="color:#ff6b80;">SECTOR 04 // RESTRICTED VAULT &amp; MAGNETIC MEDIA</div><h2 class="page-title" data-scramble="기밀 문서 보관고">기밀 문서 보관고</h2><div class="page-sub-hint">좌측 기밀 서류 폴더와 우측 3.5인치 암호화 디스크를 선택해 열람하십시오.</div></div><span class="page-index-badge" style="color:rgba(189,9,39,0.3);">04</span></div>
+        <div class="vault-warning-banner"><span>⚠ UNAUTHORIZED ACCESS LOGGED // 상위 문건 복호화 시 감찰 역추적 수치가 상승합니다.</span><span>FILES: 06 // MAGNETIC DISK: 01</span></div>
+        <div class="vault-split">
+          <div>
+            <div class="vault-col-label"><span>// CLASSIFIED DOSSIERS</span><span>DOC-05 ~ DOC-00</span></div>
+            <div class="vault-rack" id="vault-rack"></div>
+          </div>
+          <aside class="disk-sidebar">
+            <div class="vault-col-label disk-col"><span>// 최후 교신 복구본</span><span>3.5" DISK</span></div>
+            <div id="disk-list"></div>
+          </aside>
+        </div></section>`;
+
+      // PAGE 05: 전술 주파수 통신 채널 콘솔
+      const p5 = `<section class="page-view" id="view-dispatches">
+        <div class="page-head"><div><div class="page-eyebrow">SECTOR 05 // TACTICAL OPERATION CHANNELS</div><h2 class="page-title" data-scramble="작전 로그 채널">작전 로그 채널</h2><div class="page-sub-hint">활성화된 현장·격리 작전 주파수에 접속해 실시간 기록을 확인할 수 있습니다.</div></div><span class="page-index-badge">05</span></div>
+        <div class="comms-rack" id="comms-rack"></div></section>`;
+
+      // PAGE 06: 가로형 스위스 사원증 발급 단말 (직군별 컬러 고정 + 중복 방지 자동 ID + SUKLYU 해금)
+      const p6 = `<section class="page-view" id="view-idcard">
+        <div class="page-head"><div><div class="page-eyebrow">SECTOR 06 // PERSONNEL IDENTIFICATION ISSUER</div><h2 class="page-title" data-scramble="재단 보안 출입증 발급">재단 보안 출입증 발급</h2><div class="page-sub-hint">직군에 따라 고유 카드 컬러가 적용되며, 식별 번호는 중복 없이 자동 발급됩니다.</div></div><span class="page-index-badge">06</span></div>
+        <div class="id-studio">
+          <div class="id-form-panel">
+            <div class="id-secret-banner" id="id-secret-banner">⚠ ERR_0x00 // ARCHITECT EDITION UNLOCKED.<br>에러 테마가 영구 해금되었습니다. 다른 영문 이름을 입력해도 아래 스위치로 유지할 수 있습니다.</div>
+            <div class="id-architect-row" id="id-architect-row">
+              <button type="button" class="id-architect-btn active" id="id-architect-btn">[ ERR // ARCHITECT EDITION : ON ]</button>
+            </div>
+            <div class="id-field">
+              <label for="id-name">ENGLISH NAME // 영문 성명</label>
+              <input type="text" id="id-name" class="id-input" maxlength="22" placeholder="e.g. DOYUN KIM" value="SEOYEON KANG" />
+            </div>
+            <div class="id-field">
+              <label>SERIAL ID // 중복 방지 자동 발급 번호</label>
+              <div class="id-inline-input">
+                <div class="id-serial-display"><span id="id-serial-val">LM-G-0000</span><span style="font-size:9px;color:var(--dim);">UNIQUE</span></div>
+                <button type="button" class="id-mini-btn" id="id-auto-serial" title="새 고유 번호 발급">재발급 ↻</button>
+              </div>
+            </div>
+            <div class="id-row-2">
+              <div class="id-field">
+                <label for="id-role">CLASSIFICATION // 직군 (고유 컬러)</label>
+                <select id="id-role" class="id-select">
+                  <option value="GUIDE">GUIDE (MINT)</option>
+                  <option value="ESPER">ESPER (SWISS WHITE)</option>
+                  <option value="INSPECTOR">INSPECTOR (CRIMSON)</option>
+                  <option value="RESEARCHER">BIO-LAB (DEEP PLUM)</option>
+                  <option value="FIELD">FIELD OPS (OBSIDIAN)</option>
+                </select>
+              </div>
+              <div class="id-field">
+                <label for="id-level">CLEARANCE // 등급</label>
+                <select id="id-level" class="id-select">
+                  <option value="LV.04">LEVEL 04</option>
+                  <option value="LV.03">LEVEL 03</option>
+                  <option value="LV.02">LEVEL 02</option>
+                </select>
+              </div>
+            </div>
+            <div class="id-row-2">
+              <div class="id-field">
+                <label for="id-sector">SECTOR // 배속 구역</label>
+                <select id="id-sector" class="id-select">
+                  <option value="B5 // CELL I">B5 DEEP CELL I</option>
+                  <option value="B2 // AUDIT">B2 AUDIT &amp; MED</option>
+                  <option value="B1 // OPS HQ">B1 OPS COMMAND</option>
+                  <option value="B3 // ANALYZE">B3 ANALYZE LAB</option>
+                  <option value="B4 // R&D LAB">B4 SPECIAL R&amp;D</option>
+                </select>
+              </div>
+              <div class="id-field">
+                <label for="id-trait">SPECIALTY TAG // 능력·특기 태그</label>
+                <input type="text" id="id-trait" class="id-input" maxlength="16" placeholder="e.g. THERMAL" value="CALIBRATION" />
+              </div>
+            </div>
+            <div class="id-row-2">
+              <div class="id-field">
+                <label>PHOTO TONE // 사진 필터</label>
+                <div class="id-toggle-group">
+                  <button type="button" class="id-mode-btn active" data-filter="security">보안 톤</button>
+                  <button type="button" class="id-mode-btn" data-filter="original">원본</button>
+                </div>
+              </div>
+              <div class="id-field">
+                <label>SIGNATURE // 자필 서명</label>
+                <div class="id-toggle-group">
+                  <button type="button" class="id-mode-btn active" data-sig="on">표시</button>
+                  <button type="button" class="id-mode-btn" data-sig="off">숨김</button>
+                </div>
+              </div>
+            </div>
+            <div class="id-field">
+              <label>BIOMETRIC PHOTO // 프로필 이미지 (선택)</label>
+              <div class="id-upload-row">
+                <input type="file" id="id-photo-file" accept="image/*" style="display:none;" />
+                <button type="button" class="id-file-btn" id="id-upload-btn">+ 이미지 업로드</button>
+                <button type="button" class="id-clear-btn" id="id-clear-photo-btn">제거</button>
+                <span id="id-photo-name" style="font-family:var(--mono);font-size:10px;color:var(--dim);">미등록</span>
+              </div>
+            </div>
+            <button type="button" class="id-dl-btn" id="id-download-btn">ISSUE &amp; SAVE PNG →</button>
+          </div>
+          <div class="id-preview-stage">
+            <div class="id-card-tilt" id="id-card-tilt">
+              <canvas id="id-card-canvas" width="1140" height="700"></canvas>
+              <div class="id-holo-glare" id="id-holo-glare"></div>
+            </div>
+            <div class="id-preview-note">HORIZONTAL SWISS CREDENTIAL // 1140×700 HIGH-RES PNG</div>
+          </div>
+        </div></section>`;
+
+      const pCustom = extraPages.map((ep, epIdx) => {
+        const c = ep.custom;
+        return `<section class="page-view" id="view-${esc(ep.id)}">
+          <div class="page-head"><div><div class="page-eyebrow">${esc(c.eyebrow || 'SERVER EXTENSION')}</div><h2 class="page-title" data-scramble="${esc(c.title)}">${esc(c.title)}</h2></div><span class="page-index-badge">${esc(ep.num)}</span></div>
+          ${c.lead ? `<div class="preamble-strip">${fmtInline(c.lead)}</div>` : ''}
+          <div class="vial-row">${(c.blocks || []).map((b, bIdx) =>
+            `<button class="vial-card" data-custom-p="${epIdx}" data-custom-b="${bIdx}" style="--v-color:#09D8C7;"><div class="vial-cap-bar"><span>${esc(b.code || 'LOG')}</span><span class="vial-cap-dot"></span></div><div class="vial-label"><div class="vial-barcode"></div><div class="vial-en">${esc(b.name || b.title)}</div><div class="vial-ko">${esc(b.tag || '기록')}</div></div></button>`
+          ).join('')}</div></section>`;
+      }).join('');
+
+      stage.innerHTML = p1 + p2 + p3 + p4 + p5 + p6 + pCustom;
+
+      /* =====================================================================
+         6. PAGE 01: 입체 3D 아이소메트릭 시설 단면도 인터랙션
+         ===================================================================== */
+      const floorPanel = document.getElementById('floor-detail-panel'), isoStack = document.getElementById('iso-stack');
+      const isoRail = document.getElementById('iso-rail'), isoHud = document.getElementById('iso-hover-hud');
+      const isoSlices = Array.from(isoStack.querySelectorAll('.iso-slice'));
+      const isoRailBtns = Array.from(isoRail.querySelectorAll('.iso-rail-btn'));
+      let selectedFloor = 0;
+
+      function focusIsoLayer(focusIdx) {
+        isoStack.classList.add('has-focus');
+        isoSlices.forEach((sl, i) => {
+          sl.classList.toggle('is-focus', i === focusIdx);
+          sl.classList.toggle('push-up', i < focusIdx);
+          sl.classList.toggle('push-down', i > focusIdx);
+        });
+        const f = data.facilities[focusIdx];
+        isoHud.textContent = `LAYER // ${f.floor} ${f.zone}`;
+      }
+      function renderFloor(idx) {
+        const f = data.facilities[idx];
+        floorPanel.className = `floor-detail-panel ${f.locked ? 'is-locked' : ''}`;
+        floorPanel.innerHTML = `<div>
+          <div class="fd-top"><div class="fd-big-floor">${esc(f.floor)}</div><div class="fd-meta-right"><div class="fd-cl-pill">${esc(f.clearance)}</div><div>DEPTH: ${esc(f.depth)} // ${esc(f.zone)}</div></div></div>
+          <h4 class="fd-name">${esc(f.name)}</h4><p class="fd-summary">${fmtInline(f.summary)}</p>
+          ${f.locked ? '<div class="fd-locked-alert">&gt; ACCESS DENIED // ERR_B7_RESTRICTED<br>&gt; 현재 단말 권한으로는 해당 구역의 세부 정보를 열람할 수 없습니다.</div>' : `<ul class="fd-list">${f.details.map(d => `<li>${fmtInline(d)}</li>`).join('')}</ul>`}
+        </div><div style="margin-top:20px;padding-top:12px;border-top:1px dashed var(--slate);font-family:var(--mono);font-size:10px;color:var(--dim);display:flex;justify-content:space-between;"><span>LIMES SCHEMATIC</span><span>SECTOR ${esc(f.floor)}</span></div>`;
+      }
+      function selectFloor(idx) {
+        selectedFloor = idx;
+        isoRailBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+        focusIsoLayer(idx); renderFloor(idx);
+        if (data.facilities[idx].locked) { SFX.deny(); floorPanel.classList.remove('shake'); void floorPanel.offsetWidth; floorPanel.classList.add('shake'); bumpTrace(10, 240); }
+        else SFX.click();
+      }
+      isoSlices.forEach((sl, idx) => { sl.addEventListener('mouseenter', () => { SFX.hover(); focusIsoLayer(idx); }); sl.addEventListener('click', () => selectFloor(idx)); });
+      isoStack.addEventListener('mouseleave', () => focusIsoLayer(selectedFloor));
+      isoRailBtns.forEach((btn, idx) => { btn.addEventListener('mouseenter', () => focusIsoLayer(idx)); btn.addEventListener('mouseleave', () => focusIsoLayer(selectedFloor)); btn.addEventListener('click', () => selectFloor(idx)); });
+      focusIsoLayer(0); renderFloor(0);
+
+      /* =====================================================================
+         7. B5 실시간 파형 오실로스코프 & 공용 상세 모달 (대형 이미지 강조)
+         ===================================================================== */
+      let teleRafId = null, teleStatTimer = null;
+      function stopTelemetry() {
+        if (teleRafId) { cancelAnimationFrame(teleRafId); teleRafId = null; }
+        if (teleStatTimer) { clearInterval(teleStatTimer); teleStatTimer = null; }
+      }
+      function startTelemetry(canvasEl, bpmEl, surgeEl, statusEl) {
+        stopTelemetry();
+        const c = canvasEl.getContext('2d'), dpr = window.devicePixelRatio || 1, rect = canvasEl.getBoundingClientRect();
+        const W = Math.max(300, Math.floor(rect.width)), H = Math.max(100, Math.floor(rect.height));
+        canvasEl.width = W * dpr; canvasEl.height = H * dpr; c.scale(dpr, dpr);
+        const SAMPLES = 180, ecgBuf = new Array(SAMPLES).fill(0), coreBuf = new Array(SAMPLES).fill(0.55);
+        let phase = 0, coreBase = 0.58, spikeFrames = 0, currentBpm = 88, currentSurge = 64.2;
+
+        function sampleEcg(t) {
+          if (t > 0.10 && t < 0.18) return Math.sin(((t - 0.10) / 0.08) * Math.PI) * 0.16;
+          if (t >= 0.24 && t < 0.27) return -((t - 0.24) / 0.03) * 0.22;
+          if (t >= 0.27 && t < 0.31) return -0.22 + ((t - 0.27) / 0.04) * 1.18;
+          if (t >= 0.31 && t < 0.35) return 0.96 - ((t - 0.31) / 0.04) * 1.28;
+          if (t >= 0.35 && t < 0.38) return -0.32 + ((t - 0.35) / 0.03) * 0.32;
+          if (t >= 0.48 && t < 0.62) return Math.sin(((t - 0.48) / 0.14) * Math.PI) * 0.24;
+          return (Math.random() - 0.5) * 0.035;
+        }
+        function drawFrame() {
+          phase += 0.022 + (spikeFrames > 0 ? 0.008 : 0); if (phase >= 1) phase -= 1;
+          if (spikeFrames <= 0 && Math.random() < 0.012) spikeFrames = 24 + Math.floor(Math.random() * 26);
+          if (spikeFrames > 0) spikeFrames--;
+          ecgBuf.shift(); ecgBuf.push(sampleEcg(phase) + (spikeFrames > 0 ? (Math.random() - 0.5) * 0.12 : 0));
+          coreBase += ((spikeFrames > 0 ? 0.84 : (0.54 + Math.sin(Date.now() * 0.0014) * 0.09)) - coreBase) * 0.12;
+          const coreVal = Math.max(0.15, Math.min(0.96, coreBase + (Math.random() - 0.5) * (spikeFrames > 0 ? 0.28 : 0.09)));
+          coreBuf.shift(); coreBuf.push(coreVal);
+          currentSurge = Math.max(42, Math.min(94.8, coreVal * 95));
+          currentBpm = Math.round((spikeFrames > 0 ? 108 : 86) + Math.sin(Date.now() * 0.002) * 5 + (Math.random() - 0.5) * 3);
+
+          c.fillStyle = '#02050a'; c.fillRect(0, 0, W, H);
+          c.strokeStyle = 'rgba(23,54,79,0.36)'; c.lineWidth = 1; c.beginPath();
+          for (let x = 0; x < W; x += 28) { c.moveTo(x, 0); c.lineTo(x, H); }
+          for (let y = 0; y < H; y += 24) { c.moveTo(0, y); c.lineTo(W, y); }
+          c.stroke();
+
+          c.save(); c.setLineDash([4, 4]); c.strokeStyle = 'rgba(189,9,39,0.42)';
+          c.beginPath(); c.moveTo(0, H * 0.2); c.lineTo(W, H * 0.2); c.stroke(); c.restore();
+
+          c.save(); c.strokeStyle = spikeFrames > 0 ? '#ff3b59' : '#BD0927'; c.lineWidth = spikeFrames > 0 ? 2 : 1.5;
+          c.shadowColor = '#BD0927'; c.shadowBlur = spikeFrames > 0 ? 12 : 6; c.beginPath();
+          for (let i = 0; i < SAMPLES; i++) { const x = (i / (SAMPLES - 1)) * (W - 14), y = H - coreBuf[i] * (H - 18) - 8; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+          c.stroke(); c.fillStyle = '#ff7d90'; c.beginPath(); c.arc(W - 14, H - coreBuf[SAMPLES - 1] * (H - 18) - 8, 2.8, 0, Math.PI * 2); c.fill(); c.restore();
+
+          c.save(); c.strokeStyle = '#09D8C7'; c.lineWidth = 1.7; c.shadowColor = '#09D8C7'; c.shadowBlur = 8; c.beginPath();
+          const base = H * 0.68;
+          for (let i = 0; i < SAMPLES; i++) { const x = (i / (SAMPLES - 1)) * (W - 14), y = base - ecgBuf[i] * (H * 0.42); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+          c.stroke(); c.fillStyle = '#c8fff9'; c.beginPath(); c.arc(W - 14, base - ecgBuf[SAMPLES - 1] * (H * 0.42), 2.8, 0, Math.PI * 2); c.fill(); c.restore();
+          teleRafId = requestAnimationFrame(drawFrame);
+        }
+        drawFrame();
+        teleStatTimer = setInterval(() => {
+          bpmEl.textContent = `${currentBpm} BPM`; surgeEl.textContent = `${currentSurge.toFixed(1)}%`;
+          const sp = currentSurge >= 76; surgeEl.classList.toggle('spike', sp);
+          statusEl.textContent = sp ? '⚠ CORE SURGE SPIKE — CALIBRATION REQUIRED' : 'LIVE SIGNAL // B5 SENSOR ARRAY NOMINAL';
+          statusEl.style.color = sp ? '#ff6278' : 'var(--dim)';
+        }, 240);
+      }
+
+      const modal = document.getElementById('doc-modal'), mCode = document.getElementById('m-code'), mBadge = document.getElementById('m-badge'), mBody = document.getElementById('m-body');
+      function openProtocolModal(item, groupTitle) {
+        stopTelemetry(); SFX.openFile();
+        mCode.textContent = `${item.code} // ${item.en} (${item.ko})`; mBadge.textContent = item.unit || 'SPEC'; mBadge.className = 'risk-badge risk-RESTRICTED';
+        mBody.innerHTML = `<div class="meta-grid-4"><div><span class="meta-k">CODE</span><span class="meta-v">${esc(item.code)}</span></div><div><span class="meta-k">CATEGORY</span><span class="meta-v">${esc(groupTitle || 'SPEC')}</span></div><div><span class="meta-k">TERM</span><span class="meta-v">${esc(item.en)}</span></div><div><span class="meta-k">CLASS</span><span class="meta-v">${esc(item.unit || '-')}</span></div></div><div class="dossier-sec"><h4>SPECIFICATION (기준 규약)</h4><div class="dossier-txt">${fmtParas(item.body)}</div></div>`;
+        modal.classList.add('open'); document.body.style.overflow = 'hidden';
+      }
+
+      function openEntityModal(code) {
+        const item = data.entities.find(x => x.code === code); if (!item) return;
+        stopTelemetry(); SFX.openFile();
+        if (!countedEntities.has(code) && (item.risk === 'CRITICAL' || item.clearanceLabel === 'DOC-02')) { countedEntities.add(code); bumpTrace(8, 800); }
+        mCode.textContent = `${item.code} // ${item.title}`; mBadge.textContent = item.risk; mBadge.className = `risk-badge risk-${item.risk}`;
+
+        // 상세 페이지에서는 이미지를 크고 선명하게(잘림 없이) 쇼케이스
+        const heroImgBlock = item.image ? `
+          <div class="modal-hero-showcase">
+            <div class="mhs-frame">
+              <img src="${esc(item.image)}" alt="${esc(item.code)}" />
+              <div class="feed-scan"></div>
+            </div>
+            <div class="mhs-bar">
+              <span>${esc(item.imageCaption || item.code + ' // OPTICAL RECORD')}</span>
+              <span class="rec-pill">${item.liveTelemetry ? '● LIVE FEED' : 'HIGH-RES CAPTURE'}</span>
+            </div>
+          </div>
+        ` : '';
+
+        const metricsBlock = (item.metrics && item.metrics.length) ? `
+          <div class="meta-grid-4">
+            ${item.metrics.map(m => `<div><span class="meta-k">${esc(m.label)}</span><span class="meta-v">${esc(m.value)}</span></div>`).join('')}
+          </div>
+        ` : `<div class="meta-grid-4"><div><span class="meta-k">CLASSIFICATION</span><span class="meta-v">${esc(item.categoryLabel)}</span></div><div><span class="meta-k">CLEARANCE</span><span class="meta-v">${esc(item.clearanceLabel)}</span></div><div><span class="meta-k">DEPARTMENT</span><span class="meta-v">${esc(item.department)}</span></div></div>`;
+
+        const hasTele = item.liveTelemetry === true;
+        const teleBlock = hasTele ? `<div class="telemetry-panel"><div class="tele-head"><span class="tele-title"><span class="dot-pulse red"></span> B5-CELL LIVE TELEMETRY</span><div class="tele-stats"><span class="tele-stat"><span class="swatch ecg"></span>BPM <span class="tele-val-ecg" id="tele-bpm">-- BPM</span></span><span class="tele-stat"><span class="swatch core"></span>CORE SURGE <span class="tele-val-core" id="tele-surge">--.-%</span></span></div></div><div class="tele-canvas-wrap"><canvas id="telemetry-canvas"></canvas></div><div class="tele-foot"><span id="tele-status">LIVE SIGNAL // B5 SENSOR ARRAY NOMINAL</span><span>CH1: BIOMETRIC ECG / CH2: CORE OUTPUT</span></div></div>` : '';
+
+        mBody.innerHTML = `${heroImgBlock}${metricsBlock}${teleBlock}
+          <div class="dossier-sec"><h4>01 / CONTAINMENT &amp; HANDLING (대응 및 격리 수칙)</h4><div class="dossier-txt">${fmtParas(item.protocols)}</div></div>
+          <div class="dossier-sec"><h4>02 / DESCRIPTION (개체 상세 기록)</h4><div class="dossier-txt">${fmtParas(item.description)}</div></div>
+          ${item.addendum ? `<div class="dossier-sec"><h4>03 / ARCHIVE ADDENDUM (부록 메모)</h4><div class="addendum-box dossier-txt">${fmtParas(item.addendum)}</div></div>` : ''}`;
+        modal.classList.add('open'); document.body.style.overflow = 'hidden';
+        if (hasTele) requestAnimationFrame(() => { const tc = document.getElementById('telemetry-canvas'); if (tc) startTelemetry(tc, document.getElementById('tele-bpm'), document.getElementById('tele-surge'), document.getElementById('tele-status')); });
+      }
+      function closeModal() { if (!modal.classList.contains('open')) return; stopTelemetry(); SFX.click(); modal.classList.remove('open'); document.body.style.overflow = ''; }
+
+      document.getElementById('vial-racks').addEventListener('click', e => {
+        const card = e.target.closest('.vial-card'); if (!card) return;
+        const grp = data.protocolGroups[Number(card.dataset.pg)];
+        openProtocolModal(grp.items[Number(card.dataset.pi)], grp.groupTitle);
+      });
+      stage.addEventListener('click', e => {
+        const btn = e.target.closest('[data-custom-p]'); if (!btn) return;
+        const p = extraPages[Number(btn.dataset.customP)].custom, b = p.blocks[Number(btn.dataset.customB)];
+        openProtocolModal({ code: b.code || 'LOG', en: b.name || b.title, ko: b.tag || p.title, unit: 'EXTENSION', body: b.body }, p.title);
+      });
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+      /* =====================================================================
+         8. PAGE 03: 개체 기록 (겉표지 콤팩트 인덱스 렌더링)
+         ===================================================================== */
+      let activeCat = 'ALL', query = '';
+      const entityGrid = document.getElementById('entity-grid');
+      function renderEntities() {
+        const q = query.trim().toLowerCase();
+        const list = data.entities.filter(item => (activeCat === 'ALL' || item.category === activeCat) && (!q || `${item.code} ${item.title} ${item.categoryLabel} ${item.summary} ${item.alias}`.toLowerCase().includes(q)));
+        if (!list.length) {
+          const meta = data.entityCategories.find(c => c.id === activeCat);
+          entityGrid.innerHTML = `<div class="empty-vault"><div class="empty-vault-code">${esc((!q && meta) ? meta.emptyTitle : 'NO MATCHING RECORD')}</div><p class="empty-vault-msg">${esc((!q && meta) ? meta.emptyMsg : '검색어와 일치하는 개체 기록이 없습니다.')}</p></div>`;
+          return;
+        }
+        entityGrid.innerHTML = list.map(item => `
+          <article class="entity-card risk-border-${esc(item.risk)}" data-code="${esc(item.code)}">
+            <div class="ec-thumb">
+              ${item.image
+                ? `<img src="${esc(item.image)}" alt="${esc(item.code)}" loading="lazy" /><span class="ec-thumb-badge">${item.liveTelemetry ? 'LIVE' : 'IMG'}</span>`
+                : `<div class="ec-thumb-empty">${esc(item.num)}<span>${esc(item.category)}</span></div>`}
+            </div>
+            <div class="ec-body">
+              <div>
+                <div class="ec-top-row">
+                  <span class="ec-code">${esc(item.code)}</span>
+                  <span class="risk-badge risk-${esc(item.risk)}">${esc(item.risk)}</span>
+                </div>
+                <h3 class="ec-title">${esc(item.title)}</h3>
+                <div class="ec-sub">${esc(item.categoryLabel)}</div>
+              </div>
+              <div class="ec-foot">
+                <span>${esc(item.department)}</span>
+                <span class="ec-open">열람 →</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+      renderEntities();
+      document.getElementById('cat-pills').addEventListener('click', e => { const btn = e.target.closest('.cat-btn'); if (!btn) return; SFX.click(); document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); activeCat = btn.dataset.cat; renderEntities(); });
+      document.getElementById('entity-search').addEventListener('input', e => { query = e.target.value; renderEntities(); });
+      entityGrid.addEventListener('click', e => { const card = e.target.closest('.entity-card'); if (card) openEntityModal(card.dataset.code); });
+
+      /* =====================================================================
+         9. PAGE 04: 기밀 서류 폴더 + 최종 경고 팝업 + 전용 종이 서류 뷰어
+         ===================================================================== */
+      const vaultRack = document.getElementById('vault-rack');
+      const dcModal = document.getElementById('decrypt-confirm-modal');
+      const dcProgWrap = document.getElementById('dc-prog-wrap'), dcProgFill = document.getElementById('dc-prog-fill'), dcProgTxt = document.getElementById('dc-prog-txt');
+      const dcActions = document.getElementById('dc-actions'), dcConfirmBtn = document.getElementById('dc-confirm-btn');
+      const cvModal = document.getElementById('classified-viewer-modal'), cvPaper = document.getElementById('cv-paper');
+      const unlockedManual = new Set();
+      let pendingDocIdx = null, isDecrypting = false;
+
+      function renderVault() {
+        vaultRack.innerHTML = data.classifiedDocs.map((doc, idx) => {
+          const isUnl = unlockedManual.has(idx);
+          const typeCls = doc.access === 'MANUAL' ? `type-manual ${isUnl ? 'is-unlocked' : ''}` : (doc.access === 'SECRET' ? 'type-secret' : 'type-open');
+          const title = (doc.access === 'MANUAL' && isUnl && doc.revealedTitle) ? doc.revealedTitle : doc.sealedTitle;
+          const footTxt = doc.access === 'CLICK_OPEN' ? '열람 가능' : (doc.access === 'MANUAL' ? (isUnl ? '복호화 완료 · 열람' : '암호화됨 · 복호화') : '접근 거부');
+          return `
+            <button type="button" class="dossier-folder ${typeCls}" id="df-card-${idx}" data-df-idx="${idx}">
+              <span class="df-tab"><span>${esc(doc.docId)}</span><span style="opacity:0.65;">${esc(doc.level)}</span></span>
+              <div class="df-body">
+                <span class="df-stamp">${esc(isUnl ? 'DECRYPTED' : doc.stamp)}</span>
+                <div>
+                  <div class="df-docno">${esc(doc.docNo)} // ${esc(doc.tag)}</div>
+                  <h4 class="df-title">${esc(title)}</h4>
+                  <div class="df-dept">${esc(doc.dept)}</div>
+                  ${doc.access === 'SECRET' ? `<div class="df-deny-msg" id="df-deny-${idx}">ACCESS DENIED [${esc(doc.errorCode)}]</div>` : ''}
+                </div>
+                <div class="df-foot"><span>${footTxt}</span><span>${doc.access === 'SECRET' ? '×' : 'OPEN →'}</span></div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+      renderVault();
+
+      function openClassifiedViewer(doc) {
+        SFX.openFile();
+        document.getElementById('cv-bar-id').textContent = `${doc.docId} // ${doc.docNo} (${doc.level})`;
+        document.getElementById('cv-stamp').textContent = doc.stamp || 'CLASSIFIED';
+        document.getElementById('cv-doc-no').textContent = doc.docNo || doc.docId;
+        document.getElementById('cv-level').textContent = `${doc.level} (${doc.docId})`;
+        document.getElementById('cv-dept').textContent = doc.dept || '-';
+        document.getElementById('cv-title').textContent = doc.revealedTitle || doc.sealedTitle;
+        document.getElementById('cv-body').innerHTML = fmtParas(doc.body);
+        document.getElementById('cv-foot-code').textContent = `FILE HASH // ${doc.docNo}`;
+        cvPaper.classList.toggle('is-topsecret', doc.access === 'MANUAL');
+        cvModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeClassifiedViewer() {
+        if (!cvModal.classList.contains('open')) return;
+        SFX.click(); cvModal.classList.remove('open'); document.body.style.overflow = '';
+      }
+
+      function openDecryptConfirm(idx) {
+        const doc = data.classifiedDocs[idx];
+        pendingDocIdx = idx; isDecrypting = false;
+        document.getElementById('dc-doc-id').textContent = `${doc.docId} // ${doc.level}`;
+        document.getElementById('dc-advisory').textContent = doc.advisory || '';
+        document.getElementById('dc-warn').textContent = `⚠ ${doc.warning || ''}`;
+        dcProgWrap.classList.remove('active'); dcProgFill.style.width = '0%';
+        dcActions.style.display = 'flex'; dcConfirmBtn.disabled = false;
+        SFX.firewallAlert();
+        dcModal.classList.add('open'); document.body.style.overflow = 'hidden';
+      }
+      function closeDecryptConfirm() {
+        if (isDecrypting || !dcModal.classList.contains('open')) return;
+        SFX.click(); dcModal.classList.remove('open'); document.body.style.overflow = ''; pendingDocIdx = null;
+      }
+
+      dcConfirmBtn.addEventListener('click', () => {
+        if (pendingDocIdx === null || isDecrypting) return;
+        isDecrypting = true;
+        const idx = pendingDocIdx, doc = data.classifiedDocs[idx];
+        dcActions.style.display = 'none';
+        dcProgWrap.classList.add('active');
+        dcProgTxt.textContent = 'BYPASSING ENCRYPTION KEY...';
+        SFX.firewallAlert();
+        let p = 0;
+        const t = setInterval(() => {
+          p += 6 + Math.random() * 10; if (p >= 100) p = 100;
+          dcProgFill.style.width = p + '%';
+          dcProgTxt.textContent = `DECRYPTING ${doc.docId}... ${Math.floor(p)}%`;
+          SFX.tick(p > 60);
+          if (p >= 100) {
+            clearInterval(t); SFX.shatter();
+            unlockedManual.add(idx); renderVault();
+            bumpTrace(doc.docId === 'DOC-02' ? 20 : 18, 900);
+            setTimeout(() => {
+              isDecrypting = false;
+              dcModal.classList.remove('open');
+              pendingDocIdx = null;
+              openClassifiedViewer(doc);
+            }, 260);
+          }
+        }, 65);
+      });
+
+      vaultRack.addEventListener('click', e => {
+        const card = e.target.closest('.dossier-folder'); if (!card) return;
+        const idx = Number(card.dataset.dfIdx), doc = data.classifiedDocs[idx];
+        if (doc.access === 'SECRET') {
+          SFX.deny();
+          const msg = document.getElementById(`df-deny-${idx}`); if (msg) msg.classList.add('show');
+          card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+          bumpTrace(12, 240); return;
+        }
+        if (doc.access === 'CLICK_OPEN' || unlockedManual.has(idx)) openClassifiedViewer(doc);
+        else openDecryptConfirm(idx);
+      });
+
+      document.getElementById('dc-close-btn').addEventListener('click', closeDecryptConfirm);
+      document.getElementById('dc-cancel-btn').addEventListener('click', closeDecryptConfirm);
+      dcModal.addEventListener('click', e => { if (e.target === dcModal) closeDecryptConfirm(); });
+      document.getElementById('cv-close-btn').addEventListener('click', closeClassifiedViewer);
+      cvModal.addEventListener('click', e => { if (e.target === cvModal) closeClassifiedViewer(); });
+
+      /* =====================================================================
+         10. 3.5" 마그네틱 디스크 — 최후 교신 복구본
+         ===================================================================== */
+      const diskListEl = document.getElementById('disk-list'), pinModal = document.getElementById('pin-modal'), pinSheet = document.getElementById('pin-sheet');
+      const pinSlots = document.querySelectorAll('#pin-slots .pin-slot'), pinStatus = document.getElementById('pin-status');
+      const diskModal = document.getElementById('disk-modal'), diskShell = document.getElementById('disk-shell'), diskTranscript = document.getElementById('disk-transcript');
+      const diskProgFill = document.getElementById('disk-prog-fill'), diskTimecode = document.getElementById('disk-timecode'), diskPlayBtn = document.getElementById('disk-play-btn');
+      const unlockedDisks = new Set();
+      const DISK_SPEED = 1.65;
+      let pendingDisk = null, pinBuffer = '', activeDisk = null, diskPlaying = false, diskStartTs = 0, diskTimers = [], diskTypeIvs = [], diskWaveRaf = null, diskEnergy = 0.15;
+
+      function renderDisks() {
+        diskListEl.innerHTML = (data.disks || []).map(dk => {
+          const ok = unlockedDisks.has(dk.id);
+          return `<article class="disk-card ${ok ? 'unlocked' : ''}" data-disk-id="${esc(dk.id)}">
+            <div class="disk-top-mech">
+              <span class="disk-arrow">▲</span>
+              <div class="disk-shutter-bay"><div class="disk-shutter-metal"><div class="disk-shutter-window"></div></div></div>
+              <span class="disk-hd-mark">HD</span>
+            </div>
+            <div class="disk-paper-label">
+              <div class="dpl-top"><span>MAGNETIC DISK<br>3.5 INCH / 1.44 MB</span><span style="text-align:right;">LIMES<br>ARCHIVE</span></div>
+              <div class="dpl-cat-lbl">CATALOG NO.</div>
+              <div class="dpl-cat-no">${esc(dk.id)}</div>
+              <div class="dpl-grid">
+                <div><span>OBJECT</span><strong>Disk Media</strong></div>
+                <div><span>STATUS</span><strong>${ok ? 'Unlocked' : 'PIN Sealed'}</strong></div>
+                <div><span>TRACK</span><strong>Text Log</strong></div>
+              </div>
+              <div class="dpl-foot"><span>${esc(dk.title)}</span><span class="dpl-chip"></span></div>
+            </div>
+            <div class="disk-meta-note">
+              <span>${ok ? '▶ 디스크 삽입 및 재생' : 'PIN HINT // ' + esc(dk.hint)}</span>
+              <span>${ok ? 'OPEN →' : 'LOCKED'}</span>
+            </div>
+          </article>`;
+        }).join('');
+      }
+      renderDisks();
+
+      function updatePinSlots() { pinSlots.forEach((s, i) => { s.textContent = pinBuffer[i] || '-'; s.classList.toggle('filled', Boolean(pinBuffer[i])); }); }
+      function openPinModal(dk) {
+        pendingDisk = dk; pinBuffer = ''; updatePinSlots();
+        document.getElementById('pin-target-id').textContent = `${dk.id} // PIN REQUIRED`;
+        document.getElementById('pin-advisory').textContent = dk.advisory || '';
+        document.getElementById('pin-hint-txt').textContent = `HINT: ${dk.hint}`;
+        pinStatus.textContent = '4자리 암호를 입력하십시오.'; pinStatus.className = 'pin-status';
+        SFX.openFile(); pinModal.classList.add('open'); document.body.style.overflow = 'hidden';
+      }
+      function closePinModal() { if (!pinModal.classList.contains('open')) return; SFX.click(); pinModal.classList.remove('open'); document.body.style.overflow = ''; pendingDisk = null; }
+      function verifyPin() {
+        if (!pendingDisk) return;
+        if (pinBuffer.length < 4) { SFX.deny(); pinStatus.textContent = '4자리 숫자를 모두 입력하십시오.'; pinStatus.className = 'pin-status err'; return; }
+        if (pinBuffer === String(pendingDisk.pin)) {
+          const target = pendingDisk; SFX.shatter(); pinStatus.textContent = 'ACCESS GRANTED // MOUNTING DISK...'; pinStatus.className = 'pin-status ok';
+          unlockedDisks.add(target.id); renderDisks(); bumpTrace(12, 1400);
+          setTimeout(() => { pinModal.classList.remove('open'); pendingDisk = null; openDiskPlayer(target); }, 360);
+        } else {
+          SFX.deny(); pinStatus.textContent = 'ERROR // INVALID PIN CODE'; pinStatus.className = 'pin-status err';
+          pinSheet.classList.remove('shake'); void pinSheet.offsetWidth; pinSheet.classList.add('shake');
+          pinBuffer = ''; updatePinSlots(); bumpTrace(5, 260);
+        }
+      }
+      function handlePinInput(key) {
+        if (!pinModal.classList.contains('open') || !pendingDisk) return;
+        if (key === 'CLR') { SFX.click(); pinBuffer = ''; updatePinSlots(); pinStatus.textContent = '초기화되었습니다.'; pinStatus.className = 'pin-status'; }
+        else if (key === 'BACK') { SFX.click(); pinBuffer = pinBuffer.slice(0, -1); updatePinSlots(); }
+        else if (key === 'OK') verifyPin();
+        else if (/^[0-9]$/.test(key) && pinBuffer.length < 4) { SFX.key(); pinBuffer += key; updatePinSlots(); if (pinBuffer.length === 4) setTimeout(verifyPin, 120); }
+      }
+      document.getElementById('keypad-grid').addEventListener('click', e => { const b = e.target.closest('.kp-btn'); if (b) handlePinInput(b.dataset.key); });
+      document.getElementById('pin-close-btn').addEventListener('click', closePinModal);
+      pinModal.addEventListener('click', e => { if (e.target === pinModal) closePinModal(); });
+
+      const fmtSec = sec => `${String(Math.floor(Math.max(0, sec) / 60)).padStart(2, '0')}:${(Math.max(0, sec) % 60).toFixed(1).padStart(4, '0')}`;
+      function drawDiskWave() {
+        const cv = document.getElementById('disk-wave-canvas'); if (!cv) return;
+        const c = cv.getContext('2d'), dpr = window.devicePixelRatio || 1, rect = cv.getBoundingClientRect();
+        const W = Math.max(240, Math.floor(rect.width)), H = Math.max(44, Math.floor(rect.height));
+        if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c.fillStyle = '#02050a'; c.fillRect(0, 0, W, H);
+        c.strokeStyle = 'rgba(23,54,79,0.5)'; c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke();
+        diskEnergy += ((diskPlaying ? 0.28 : 0.05) - diskEnergy) * 0.1;
+        const bars = 48, bw = W / bars;
+        for (let i = 0; i < bars; i++) {
+          const cw = 1 - Math.abs((i / (bars - 1)) * 2 - 1) * 0.5, j = Math.random();
+          const amp = diskPlaying ? (diskEnergy * cw * (0.35 + j * 0.95) * (H * 0.45)) : (1.5 + j * 2);
+          c.fillStyle = (diskEnergy > 0.62 && j > 0.5) ? 'rgba(189,9,39,0.88)' : 'rgba(9,216,199,0.68)';
+          c.fillRect(i * bw + 1.5, H / 2 - amp, Math.max(2, bw - 3), amp * 2);
+        }
+        if (diskPlaying && activeDisk) {
+          const ve = ((Date.now() - diskStartTs) / 1000) * DISK_SPEED, cl = Math.min(activeDisk.duration, ve);
+          diskTimecode.textContent = `${fmtSec(cl)} / ${fmtSec(activeDisk.duration)}`;
+          diskProgFill.style.width = `${(cl / activeDisk.duration) * 100}%`;
+          if (ve >= activeDisk.duration + 0.5) { stopDiskPlayback(true); return; }
+        }
+        diskWaveRaf = requestAnimationFrame(drawDiskWave);
+      }
+      function stopDiskPlayback(keep = false) {
+        diskPlaying = false; diskShell.classList.remove('is-playing'); SFX.stopRadioBed();
+        diskTimers.forEach(clearTimeout); diskTimers = [];
+        diskTypeIvs.forEach(clearInterval); diskTypeIvs = [];
+        if (diskWaveRaf) { cancelAnimationFrame(diskWaveRaf); diskWaveRaf = null; }
+        diskPlayBtn.textContent = '▶ DISK READ';
+        if (!keep && activeDisk) { diskProgFill.style.width = '0%'; diskTimecode.textContent = `00:00.0 / ${fmtSec(activeDisk.duration)}`; }
+        if (diskModal.classList.contains('open')) { diskEnergy = 0.05; diskWaveRaf = requestAnimationFrame(drawDiskWave); }
+      }
+      function startDiskPlayback() {
+        if (!activeDisk) return;
+        stopDiskPlayback(false); SFX.diskClunk();
+        diskPlaying = true; diskShell.classList.add('is-playing'); diskStartTs = Date.now();
+        diskPlayBtn.textContent = '● READING (REPLAY)'; diskTranscript.innerHTML = ''; SFX.startRadioBed();
+        activeDisk.lines.forEach(line => {
+          const tid = setTimeout(() => {
+            if (!diskPlaying) return;
+            diskEnergy = (line.cue === 'alarm' || line.cue === 'cutoff') ? 1.0 : 0.8;
+            if (line.cue) SFX.radioCue(line.cue);
+            const row = document.createElement('div'); row.className = `bb-line role-${line.role}`;
+            row.innerHTML = `<span class="bb-tc">${esc(line.tc)}</span><span class="bb-spk">[${esc(line.speaker)}]</span><span class="bb-txt"></span>`;
+            diskTranscript.appendChild(row);
+            const txtEl = row.querySelector('.bb-txt'), full = line.text;
+            let ci = 0;
+            const iv = setInterval(() => {
+              ci += 3; txtEl.textContent = full.slice(0, ci);
+              diskTranscript.scrollTop = diskTranscript.scrollHeight;
+              if (ci >= full.length) { txtEl.textContent = full; clearInterval(iv); }
+            }, 14);
+            diskTypeIvs.push(iv);
+          }, (line.time / DISK_SPEED) * 1000);
+          diskTimers.push(tid);
+        });
+      }
+      function openDiskPlayer(dk) {
+        activeDisk = dk; stopDiskPlayback(false); SFX.diskClunk();
+        document.getElementById('disk-m-code').textContent = `${dk.id} // ${dk.title}`;
+        document.getElementById('disk-lbl-id').textContent = dk.id;
+        document.getElementById('disk-lbl-dur').textContent = fmtSec(dk.duration);
+        document.getElementById('disk-m-meta').textContent = dk.meta.split('//')[0].trim();
+        diskTimecode.textContent = `00:00.0 / ${fmtSec(dk.duration)}`; diskProgFill.style.width = '0%';
+        diskTranscript.innerHTML = '<div class="bb-placeholder">&gt; [▶ DISK READ] 버튼을 누르면 디스크 셔터가 열리며 손상된 교신 파형과 녹취 기록이 빠르게 복구 재생됩니다.</div>';
+        diskModal.classList.add('open'); document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => { diskEnergy = 0.05; diskWaveRaf = requestAnimationFrame(drawDiskWave); });
+      }
+      function closeDiskPlayer() { if (!diskModal.classList.contains('open')) return; stopDiskPlayback(false); SFX.diskClunk(); diskModal.classList.remove('open'); document.body.style.overflow = ''; activeDisk = null; }
+
+      diskListEl.addEventListener('click', e => { const card = e.target.closest('.disk-card'); if (!card) return; const dk = (data.disks || []).find(x => x.id === card.dataset.diskId); if (!dk) return; unlockedDisks.has(dk.id) ? openDiskPlayer(dk) : openPinModal(dk); });
+      diskPlayBtn.addEventListener('click', startDiskPlayback);
+      document.getElementById('disk-stop-btn').addEventListener('click', () => { SFX.diskClunk(); stopDiskPlayback(true); });
+      document.getElementById('disk-close-btn').addEventListener('click', closeDiskPlayer);
+      diskModal.addEventListener('click', e => { if (e.target === diskModal) closeDiskPlayer(); });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeModal(); closeDecryptConfirm(); closeClassifiedViewer(); closePinModal(); closeDiskPlayer(); return; }
+        if (pinModal.classList.contains('open')) {
+          if (/^[0-9]$/.test(e.key)) handlePinInput(e.key);
+          else if (e.key === 'Backspace') handlePinInput('BACK');
+          else if (e.key === 'Enter') handlePinInput('OK');
+        }
+      });
+
+      /* =====================================================================
+         11. PAGE 05: 전술 주파수 통신 채널 렌더링
+         ===================================================================== */
+      const eqBars = Array.from({ length: 14 }, (_, i) => `<i style="animation-delay:${(i * 0.08).toFixed(2)}s"></i>`).join('');
+      const commsRack = document.getElementById('comms-rack');
+      commsRack.innerHTML = (data.dispatches || []).map(sc => {
+        const hasUrl = sc.url && sc.url.trim() !== '' && sc.url !== '#';
+        return `
+          <article class="comms-unit">
+            <div class="comms-freq-bay">
+              <div class="comms-ch-row"><span class="comms-ch-id">${esc(sc.channel || 'CH-01')}</span><span class="comms-live-pill">${hasUrl ? '● LIVE' : 'STANDBY'}</span></div>
+              <div class="comms-freq-num">${esc(sc.freq || '148.42 MHz')}</div>
+              <div class="comms-eq" aria-hidden="true">${eqBars}</div>
+            </div>
+            <div class="comms-mid">
+              <div class="comms-meta-line"><span>${esc(sc.code)}</span><span>// ${esc(sc.sector)}</span></div>
+              <h3 class="comms-title">${esc(sc.title)}</h3>
+              <p class="comms-desc">${fmtInline(sc.desc)}</p>
+            </div>
+            <div class="comms-action-bay">
+              <div class="comms-enc">${esc(sc.encryption || 'ENCRYPTED LINK')}</div>
+              <a class="comms-tune-btn ${hasUrl ? '' : 'pending'}" href="${hasUrl ? esc(sc.url) : '#'}" ${hasUrl ? 'target="_blank" rel="noopener"' : ''}>
+                ${hasUrl ? 'TUNE CHANNEL →' : 'LINK STANDBY'}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('') + `
+        <article class="comms-unit offline">
+          <div class="comms-freq-bay">
+            <div class="comms-ch-row"><span class="comms-ch-id">CH-02</span><span class="comms-live-pill">OFFLINE</span></div>
+            <div class="comms-freq-num">---.-- MHz</div>
+            <div class="comms-eq" aria-hidden="true">${eqBars}</div>
+          </div>
+          <div class="comms-mid">
+            <div class="comms-meta-line"><span>OP-004</span><span>// RESERVED FREQUENCY</span></div>
+            <h3 class="comms-title">미배정 작전 채널</h3>
+            <p class="comms-desc">신규 작전 회선이 개설되면 본 주파수 슬롯이 활성화됩니다.</p>
+          </div>
+          <div class="comms-action-bay">
+            <div class="comms-enc">NO CARRIER</div>
+            <div class="comms-tune-btn pending">CHANNEL LOCKED</div>
+          </div>
+        </article>
+      `;
+
+      /* =====================================================================
+         12. PAGE 06: 가로형 스위스 사원증 (직군별 컬러 고정 + 중복 방지 자동 ID)
+         ===================================================================== */
+      (function initIdCardStudio() {
+        const cv = document.getElementById('id-card-canvas'); if (!cv) return;
+        const c = cv.getContext('2d'), W = 1140, H = 700;
+
+        const nameIn = document.getElementById('id-name'), serialValEl = document.getElementById('id-serial-val');
+        const roleSel = document.getElementById('id-role'), sectorSel = document.getElementById('id-sector');
+        const levelSel = document.getElementById('id-level'), traitIn = document.getElementById('id-trait');
+        const fileIn = document.getElementById('id-photo-file'), photoNameEl = document.getElementById('id-photo-name');
+        const secretBanner = document.getElementById('id-secret-banner'), archRow = document.getElementById('id-architect-row'), archBtn = document.getElementById('id-architect-btn');
+        const tiltBox = document.getElementById('id-card-tilt'), glareEl = document.getElementById('id-holo-glare');
+
+        let photoImg = null, photoFilter = 'security', showSig = true, currentSerial = '';
+        let archUnlocked = false, archMode = false;
+        const LS_KEY = 'limes_issued_serials_v2';
+
+        // 직군별 고유 고정 테마
+        const ROLE_THEMES = {
+          GUIDE:      { prefix: 'G', title: 'GUIDE',     trait: 'CALIBRATION',    bg: '#09D8C7', bg2: '#07B5A7', ink: '#040910', muted: '#093B3B', line: 'rgba(4,9,16,0.34)',    accent: '#040910', accentText: '#09D8C7', slash: 'rgba(4,9,16,0.12)',   photoTint: 'rgba(9,216,199,0.18)',  sign: 'rgba(4,9,16,0.34)' },
+          ESPER:      { prefix: 'E', title: 'ESPER',     trait: 'COMBAT UNIT',    bg: '#EDF3F4', bg2: '#DCE6E9', ink: '#060B12', muted: '#465F70', line: 'rgba(6,11,18,0.28)',   accent: '#09D8C7', accentText: '#040910', slash: '#09D8C7',             photoTint: 'rgba(9,216,199,0.14)',  sign: 'rgba(6,11,18,0.28)' },
+          INSPECTOR:  { prefix: 'I', title: 'INSPECTOR', trait: 'INTERNAL AUDIT', bg: '#BD0927', bg2: '#8B071C', ink: '#FFFFFF', muted: '#FFC6CF', line: 'rgba(255,255,255,0.3)',accent: '#060A10', accentText: '#FFFFFF', slash: 'rgba(6,10,16,0.28)',  photoTint: 'rgba(189,9,39,0.22)',   sign: 'rgba(255,255,255,0.32)' },
+          RESEARCHER: { prefix: 'R', title: 'BIO-LAB',   trait: 'WAVE ANALYSIS',  bg: '#26102E', bg2: '#0D1A2F', ink: '#F2F7F8', muted: '#C2A0CE', line: 'rgba(9,216,199,0.32)', accent: '#09D8C7', accentText: '#040910', slash: '#4A2143',             photoTint: 'rgba(65,30,58,0.28)',   sign: 'rgba(233,243,244,0.28)' },
+          FIELD:      { prefix: 'F', title: 'FIELD OPS', trait: 'HOLLOW OPS',     bg: '#070B11', bg2: '#0D1A2F', ink: '#F3F8F9', muted: '#7A97AA', line: 'rgba(23,54,79,0.9)',   accent: '#09D8C7', accentText: '#040910', slash: '#17364F',             photoTint: 'rgba(9,216,199,0.12)',  sign: 'rgba(149,176,193,0.28)' }
+        };
+
+        function getIssuedSet() { try { return new Set(JSON.parse(localStorage.getItem(LS_KEY) || '[]')); } catch (e) { return new Set(); } }
+        function recordSerial(code) { try { const s = getIssuedSet(); s.add(code); localStorage.setItem(LS_KEY, JSON.stringify(Array.from(s).slice(-400))); } catch (e) {} }
+        function issueUniqueSerial(prefix) {
+          const used = getIssuedSet();
+          let code = '';
+          for (let i = 0; i < 60; i++) {
+            code = `LM-${prefix}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+            if (!used.has(code)) break;
+          }
+          currentSerial = code;
+          serialValEl.textContent = code;
+        }
+        issueUniqueSerial('G');
+
+        function rrect(ctx2, x, y, w, h, r) {
+          ctx2.beginPath();
+          ctx2.moveTo(x + r, y); ctx2.lineTo(x + w - r, y); ctx2.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx2.lineTo(x + w, y + h - r); ctx2.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx2.lineTo(x + r, y + h); ctx2.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx2.lineTo(x, y + r); ctx2.quadraticCurveTo(x, y, x + r, y);
+          ctx2.closePath();
+        }
+        function drawLimesSymbol(ctx2, cx, cy, r, color, alpha = 1) {
+          ctx2.save(); ctx2.globalAlpha = alpha; ctx2.strokeStyle = color; ctx2.fillStyle = color;
+          ctx2.lineWidth = r * 0.28; ctx2.lineCap = 'round';
+          ctx2.beginPath(); ctx2.arc(cx, cy, r, Math.PI * 0.78, Math.PI * 1.56); ctx2.stroke();
+          ctx2.beginPath(); ctx2.arc(cx, cy, r, Math.PI * 1.80, Math.PI * 0.56); ctx2.stroke();
+          ctx2.beginPath(); ctx2.arc(cx, cy, r * 0.21, 0, Math.PI * 2); ctx2.fill();
+          ctx2.restore();
+        }
+        function drawBarcode(ctx2, x, y, w, h, seedStr, color, errMode) {
+          ctx2.save();
+          let hash = 2166136261;
+          for (let i = 0; i < seedStr.length; i++) { hash ^= seedStr.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+          const seq = [2,1,2,1,1,3,1,2];
+          for (let i = 0; i < 48; i++) { hash = Math.imul(hash ^ (i * 37), 2246822519); seq.push(((hash >>> 0) % 4) + 1); }
+          seq.push(2,1,1,2,2);
+          const unit = w / seq.reduce((a, b) => a + b, 0);
+          let cx = x;
+          seq.forEach((u, idx) => {
+            if (idx % 2 === 0) {
+              ctx2.fillStyle = (errMode && idx % 10 === 0) ? '#09D8C7' : color;
+              ctx2.fillRect(cx, y, Math.max(1.5, u * unit), h);
+            }
+            cx += u * unit;
+          });
+          ctx2.restore();
+        }
+
+        function drawPass() {
+          const raw = (nameIn.value || '').trim();
+          if (/(suklyu|섴류)/i.test(raw) && !archUnlocked) {
+            archUnlocked = true; archMode = true;
+            SFX.glitchErr();
+            secretBanner.classList.add('show');
+            archRow.classList.add('unlocked');
+            archBtn.classList.add('active');
+            archBtn.textContent = '[ ERR // ARCHITECT EDITION : ON ]';
+            tiltBox.classList.remove('glitch-flash'); void tiltBox.offsetWidth; tiltBox.classList.add('glitch-flash');
+          }
+
+          const isErr = archMode;
+          const th = ROLE_THEMES[roleSel.value] || ROLE_THEMES.GUIDE;
+          const cleanEn = raw.replace(/[^a-zA-Z0-9\s._-]/g, '').trim().toUpperCase();
+          const displayName = cleanEn || (/(섴류)/i.test(raw) ? 'SUKLYU' : 'UNIDENTIFIED');
+          const serial = isErr ? 'ERR-00-ROOT' : currentSerial;
+          const lvl = isErr ? 'ERR.00' : levelSel.value;
+          const sector = isErr ? '0x00 // ROOT' : sectorSel.value;
+          const roleTitle = isErr ? 'ARCHITECT' : th.title;
+          const trait = isErr ? 'SYSTEM OVERRIDE' : ((traitIn.value || '').trim().toUpperCase() || th.trait);
+          const d = new Date();
+          const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+
+          const bg = isErr ? '#060609' : th.bg, bg2 = isErr ? '#14040A' : th.bg2;
+          const ink = isErr ? '#FFFFFF' : th.ink, muted = isErr ? '#FF8093' : th.muted;
+          const line = isErr ? 'rgba(189,9,39,0.55)' : th.line;
+          const accent = isErr ? '#BD0927' : th.accent, accentText = isErr ? '#FFFFFF' : th.accentText;
+
+          c.clearRect(0, 0, W, H);
+          c.save();
+          rrect(c, 10, 10, W - 20, H - 20, 22);
+          c.clip();
+
+          const g = c.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, bg); g.addColorStop(1, bg2);
+          c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+          c.save();
+          c.fillStyle = isErr ? '#BD0927' : th.slash;
+          c.beginPath(); c.moveTo(910, 118); c.lineTo(958, 118); c.lineTo(845, 586); c.lineTo(797, 586); c.closePath(); c.fill();
+          if (isErr) {
+            c.fillStyle = 'rgba(9, 216, 199, 0.28)';
+            c.beginPath(); c.moveTo(976, 118); c.lineTo(996, 118); c.lineTo(883, 586); c.lineTo(863, 586); c.closePath(); c.fill();
+          }
+          c.restore();
+
+          c.save(); c.fillStyle = '#03060B'; c.strokeStyle = line; c.lineWidth = 2;
+          rrect(c, W / 2 - 66, 26, 132, 20, 10); c.fill(); c.stroke(); c.restore();
+
+          if (isErr) {
+            drawLimesSymbol(c, 68, 72, 25, '#09D8C7', 0.85);
+            drawLimesSymbol(c, 74, 72, 25, '#BD0927', 0.9);
+            drawLimesSymbol(c, 71, 72, 25, '#FFFFFF', 1);
+          } else {
+            drawLimesSymbol(c, 71, 72, 25, roleSel.value === 'ESPER' ? '#09D8C7' : ink, 1);
+          }
+          c.font = '400 32px "Michroma", sans-serif';
+          if (isErr) {
+            c.fillStyle = '#09D8C7'; c.fillText('LIMES', 114, 83);
+            c.fillStyle = '#BD0927'; c.fillText('LIMES', 120, 83);
+            c.fillStyle = '#FFFFFF'; c.fillText('LIMES', 117, 83);
+          } else {
+            c.fillStyle = ink; c.fillText('LIMES', 117, 83);
+          }
+          c.fillStyle = muted; c.font = '700 12px "JetBrains Mono", monospace';
+          c.fillText(isErr ? 'ERR_0x00 // SYSTEM MALFUNCTION' : 'IDENTIFICATION CARD // INTERNAL', 310, 79);
+
+          c.fillStyle = accent; c.fillRect(W - 196, 42, 156, 52);
+          c.fillStyle = accentText; c.font = '400 22px "Michroma", sans-serif';
+          c.textAlign = 'center'; c.fillText(lvl, W - 118, 76); c.textAlign = 'left';
+
+          c.strokeStyle = line; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(40, 118); c.lineTo(W - 40, 118); c.moveTo(40, 586); c.lineTo(W - 40, 586); c.stroke();
+
+          // 좌측 프로필 사진 프레임
+          const px = 40, py = 142, pw = 324, ph = 384;
+          c.save(); c.fillStyle = '#05080F'; c.fillRect(px, py, pw, ph);
+          if (photoImg) {
+            const ir = photoImg.width / photoImg.height, fr = pw / ph;
+            let sx = 0, sy = 0, sw = photoImg.width, sh = photoImg.height;
+            if (ir > fr) { sw = photoImg.height * fr; sx = (photoImg.width - sw) / 2; }
+            else { sh = photoImg.width / fr; sy = (photoImg.height - sh) * 0.22; }
+            if (photoFilter === 'security' || isErr) c.filter = isErr ? 'grayscale(90%) contrast(1.3)' : 'grayscale(76%) contrast(1.12)';
+            c.drawImage(photoImg, sx, sy, sw, sh, px, py, pw, ph);
+            c.filter = 'none';
+            if (photoFilter === 'security' || isErr) { c.fillStyle = isErr ? 'rgba(189,9,39,0.24)' : th.photoTint; c.fillRect(px, py, pw, ph); }
+          } else {
+            drawLimesSymbol(c, px + pw / 2, py + ph / 2 - 18, 56, isErr ? '#BD0927' : '#09D8C7', 0.35);
+            c.fillStyle = isErr ? '#ff7c8f' : '#7a97aa'; c.font = '700 13px "JetBrains Mono", monospace';
+            c.textAlign = 'center'; c.fillText(isErr ? '[ SIGNAL CORRUPTED ]' : '[ COGNITIVE FILTERED ]', px + pw / 2, py + ph / 2 + 74); c.textAlign = 'left';
+          }
+          c.fillStyle = 'rgba(0,0,0,0.18)'; for (let sy2 = py; sy2 < py + ph; sy2 += 5) c.fillRect(px, sy2, pw, 1);
+          c.fillStyle = isErr ? '#BD0927' : '#09D8C7'; c.font = '800 11px "JetBrains Mono", monospace';
+          c.fillText(isErr ? '● ERR_FEED // 0x00' : '● BIO-SYNC // LIVE', px + 12, py + 22);
+          c.restore();
+
+          c.strokeStyle = isErr ? '#BD0927' : ink; c.lineWidth = 2; c.strokeRect(px, py, pw, ph);
+          c.fillStyle = muted; c.font = '700 11px "JetBrains Mono", monospace';
+          c.fillText(`IMG.REF // ${serial}`, px, py + ph + 24);
+          c.fillText(`ISSUED  // ${dateStr}`, px, py + ph + 44);
+
+          // 우측 스위스 데이터시트 그리드
+          const gx = 396, gw = W - 40 - gx;
+          c.strokeStyle = line; c.lineWidth = 1.5;
+          c.beginPath();
+          c.moveTo(gx, 142); c.lineTo(gx + gw, 142);
+          c.moveTo(gx, 286); c.lineTo(gx + gw, 286);
+          c.moveTo(gx, 404); c.lineTo(gx + gw, 404);
+          c.moveTo(gx + gw * 0.36, 286); c.lineTo(gx + gw * 0.36, 404);
+          c.moveTo(gx + gw * 0.70, 286); c.lineTo(gx + gw * 0.70, 404);
+          c.moveTo(gx + gw * 0.38, 404); c.lineTo(gx + gw * 0.38, 566);
+          c.stroke();
+
+          c.fillStyle = muted; c.font = '700 11px "JetBrains Mono", monospace';
+          c.fillText(isErr ? '01 // UNAUTHORIZED IDENTITY OVERRIDE' : '01 // PERSONNEL NAME', gx + 4, 166);
+          let nameSize = 62;
+          c.font = `700 ${nameSize}px "Space Grotesk", sans-serif`;
+          while (c.measureText(displayName).width > gw - 24 && nameSize > 30) { nameSize -= 2; c.font = `700 ${nameSize}px "Space Grotesk", sans-serif`; }
+          if (isErr) {
+            c.fillStyle = '#09D8C7'; c.fillText(displayName, gx + 1, 248);
+            c.fillStyle = '#BD0927'; c.fillText(displayName, gx + 7, 248);
+            c.fillStyle = '#FFFFFF'; c.fillText(displayName, gx + 4, 248);
+          } else {
+            c.fillStyle = ink; c.fillText(displayName, gx + 4, 248);
+          }
+
+          const c1 = gx + 6, c2 = gx + gw * 0.36 + 16, c3 = gx + gw * 0.70 + 16;
+          c.fillStyle = muted; c.font = '700 10.5px "JetBrains Mono", monospace';
+          c.fillText('02 // CLASSIFICATION', c1, 310);
+          c.fillText('03 // ASSIGNED SECTOR', c2, 310);
+          c.fillText('04 // SERIAL ID', c3, 310);
+
+          c.fillStyle = ink; c.font = '700 28px "Space Grotesk", sans-serif'; c.fillText(roleTitle, c1, 356);
+          c.font = '700 22px "JetBrains Mono", monospace'; c.fillText(sector, c2, 354);
+          c.fillStyle = isErr ? '#09D8C7' : ink; c.font = '700 21px "JetBrains Mono", monospace'; c.fillText(serial, c3, 354);
+
+          c.fillStyle = muted; c.font = '700 11px "JetBrains Mono", monospace';
+          c.fillText(`TAG: ${trait}`, c1, 382);
+          c.fillText(isErr ? 'STATUS: CORRUPTED' : 'STATUS: VERIFIED', c2, 382);
+          c.fillText(isErr ? 'FAULT_CODE: 0x00' : 'SECURITY PASS', c3, 382);
+
+          // IC 칩 + 자필 서명
+          const chipX = c1, chipY = 426;
+          c.strokeStyle = isErr ? '#09D8C7' : ink; c.lineWidth = 1.6; c.strokeRect(chipX, chipY, 64, 46);
+          c.beginPath();
+          c.moveTo(chipX + 21, chipY); c.lineTo(chipX + 21, chipY + 46);
+          c.moveTo(chipX + 43, chipY); c.lineTo(chipX + 43, chipY + 46);
+          c.moveTo(chipX, chipY + 23); c.lineTo(chipX + 64, chipY + 23);
+          c.stroke();
+
+          c.fillStyle = accent; c.fillRect(chipX + 78, chipY + 4, 152, 36);
+          c.fillStyle = accentText; c.font = '800 13.5px "JetBrains Mono", monospace';
+          c.textAlign = 'center'; c.fillText(isErr ? 'OVERRIDDEN' : 'ACTIVE PASS', chipX + 154, chipY + 27); c.textAlign = 'left';
+
+          if (showSig) {
+            c.save();
+            c.fillStyle = muted; c.font = '700 9.5px "JetBrains Mono", monospace';
+            c.fillText('AUTHORIZED SIGNATURE', chipX, 502);
+            c.fillStyle = isErr ? '#09D8C7' : ink;
+            c.font = '600 40px "Caveat", cursive';
+            const sigName = displayName.toLowerCase().replace(/\b\w/g, m => m.toUpperCase());
+            c.fillText(sigName.slice(0, 16), chipX + 4, 548);
+            c.restore();
+          } else {
+            c.fillStyle = muted; c.font = '600 10.5px "JetBrains Mono", monospace';
+            c.fillText('BIOMETRIC CHIP EMBEDDED', chipX, 530);
+          }
+
+          // 굵고 선명한 정식 가로 바코드
+          const bcX = gx + gw * 0.38 + 18, bcY = 424, bcW = W - 46 - bcX, bcH = 98;
+          drawBarcode(c, bcX, bcY, bcW, bcH, serial + displayName + trait, isErr ? '#FFFFFF' : ink, isErr);
+          c.fillStyle = ink; c.font = '700 12px "JetBrains Mono", monospace';
+          c.fillText(`${serial}   //   ${dateStr.replace(/\./g, '')}   //   ${lvl}`, bcX, bcY + bcH + 22);
+
+          // 하단 푸터 + 미세하고 얇은 AUTH. SUKLYU 각인
+          c.fillStyle = muted; c.font = '600 11.5px "JetBrains Mono", monospace';
+          c.fillText('LIMINAL INCIDENT MANAGEMENT & ENTITY SECURITY', 40, 634);
+          c.fillStyle = isErr ? 'rgba(9, 216, 199, 0.45)' : th.sign;
+          c.font = '300 10.5px "JetBrains Mono", monospace';
+          c.textAlign = 'right';
+          c.fillText(isErr ? 'ROOT OVERRIDE // AUTH. SUKLYU' : 'ISSUED BY // AUTH. SUKLYU', W - 40, 634);
+          c.textAlign = 'left';
+
+          c.restore();
+          rrect(c, 10, 10, W - 20, H - 20, 22);
+          c.strokeStyle = isErr ? '#BD0927' : line; c.lineWidth = isErr ? 3 : 2; c.stroke();
+        }
+
+        [nameIn, traitIn].forEach(el => el.addEventListener('input', drawPass));
+        [sectorSel, levelSel].forEach(el => el.addEventListener('change', () => { SFX.click(); drawPass(); }));
+
+        roleSel.addEventListener('change', () => {
+          SFX.click();
+          const th = ROLE_THEMES[roleSel.value] || ROLE_THEMES.GUIDE;
+          issueUniqueSerial(th.prefix);
+          traitIn.value = th.trait;
+          drawPass();
+        });
+
+        archBtn.addEventListener('click', () => {
+          archMode = !archMode;
+          archBtn.classList.toggle('active', archMode);
+          archBtn.textContent = archMode ? '[ ERR // ARCHITECT EDITION : ON ]' : '[ ERR // ARCHITECT EDITION : OFF ]';
+          archMode ? SFX.glitchErr() : SFX.click();
+          drawPass();
+        });
+
+        document.getElementById('id-auto-serial').addEventListener('click', () => {
+          SFX.tick(true);
+          const th = ROLE_THEMES[roleSel.value] || ROLE_THEMES.GUIDE;
+          issueUniqueSerial(th.prefix);
+          drawPass();
+        });
+
+        document.querySelectorAll('[data-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SFX.click();
+            document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active'); photoFilter = btn.dataset.filter; drawPass();
+          });
+        });
+        document.querySelectorAll('[data-sig]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SFX.click();
+            document.querySelectorAll('[data-sig]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active'); showSig = btn.dataset.sig === 'on'; drawPass();
+          });
+        });
+
+        document.getElementById('id-upload-btn').addEventListener('click', () => { SFX.click(); fileIn.click(); });
+        fileIn.addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0]; if (!f) return;
+          const rd = new FileReader();
+          rd.onload = ev => {
+            const img = new Image();
+            img.onload = () => { photoImg = img; photoNameEl.textContent = f.name.slice(0, 18); SFX.openFile(); drawPass(); };
+            img.src = ev.target.result;
+          };
+          rd.readAsDataURL(f);
+        });
+        document.getElementById('id-clear-photo-btn').addEventListener('click', () => { SFX.click(); photoImg = null; fileIn.value = ''; photoNameEl.textContent = '미등록'; drawPass(); });
+
+        document.getElementById('id-download-btn').addEventListener('click', () => {
+          SFX.granted(); drawPass();
+          recordSerial(currentSerial);
+          const a = document.createElement('a');
+          const safe = (nameIn.value || 'AGENT').trim().replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
+          a.download = `LIMES-ID-${safe || 'AGENT'}.png`; a.href = cv.toDataURL('image/png'); a.click();
+          // 발급 직후 다음 발급 시 중복 방지를 위해 새 고유 번호 자동 준비
+          const th = ROLE_THEMES[roleSel.value] || ROLE_THEMES.GUIDE;
+          issueUniqueSerial(th.prefix);
+          drawPass();
+        });
+
+        tiltBox.addEventListener('mousemove', e => {
+          const r = tiltBox.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          tiltBox.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg)`;
+          glareEl.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(9,216,199,0.38) 0%, rgba(189,9,39,0.2) 34%, transparent 65%)`;
+        });
+        tiltBox.addEventListener('mouseleave', () => { tiltBox.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+
+        drawPass();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawPass);
+      })();
+
+      /* =====================================================================
+         13. 침투 로딩 + 72.4% 방화벽 차단/돌파 + 100% 셔터 분할
+         ===================================================================== */
+      const gateEl = document.getElementById('gate-screen'), appEl = document.getElementById('app-shell');
+      const loaderEl = document.getElementById('breach-loader'), loaderWin = document.getElementById('loader-window');
+      const loaderBar = document.getElementById('loader-bar'), loaderPct = document.getElementById('loader-pct');
+      const loaderLogs = document.getElementById('loader-logs'), loaderStatus = document.getElementById('loader-status');
+      const loaderBrand = document.getElementById('loader-brand'), loaderBarTitle = document.getElementById('loader-bar-title');
+      const shutterTop = document.getElementById('shutter-top'), shutterBot = document.getElementById('shutter-bot');
+      let isLoading = false;
+
+      function switchPage(pageId) {
+        document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+        document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.id === `view-${pageId}`));
+        const activeView = document.getElementById(`view-${pageId}`);
+        if (activeView) { const tEl = activeView.querySelector('[data-scramble]'); if (tEl) scrambleText(tEl, tEl.dataset.scramble, '0123456789#/%▓'); }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function runBreachLoader(targetPage) {
+        if (isLoading) return;
+        isLoading = true; SFX.click();
+        loaderWin.classList.remove('breach-warn', 'breach-granted', 'shake');
+        shutterTop.className = ''; shutterBot.className = '';
+        loaderEl.classList.add('active'); loaderBar.style.width = '0%'; loaderPct.textContent = '00.0%'; loaderLogs.innerHTML = '';
+        loaderBarTitle.textContent = 'BREACH PROTOCOL // DECRYPTING SERVER';
+        loaderStatus.textContent = 'BYPASSING COGNITIVE FILTER...';
+
+        const logSteps = [
+          { at: 6,  html: '&gt; CONNECTING TO LIMES MIRROR NODE KR-04...' },
+          { at: 24, html: '&gt; SPOOFING IDENTIFICATION TOKEN [LV.04]... <span class="ok">[OK]</span>' },
+          { at: 46, html: '&gt; STRIPPING COGNITIVE FILTER LAYER... <span class="ok">[BYPASSED]</span>' },
+          { at: 83, html: '&gt; MOUNTING FACILITY &amp; VAULT INDEX... <span class="ok">[SYNCED]</span>' },
+          { at: 94, html: '&gt; VERIFYING MIRROR SESSION HASH... <span class="ok">[READY]</span>' }
+        ];
+        let printed = 0, pct = 0, stalled72 = false, stalled98 = false, isPaused = false, tickCount = 0;
+        const appendLog = h => { loaderLogs.innerHTML += h + '<br>'; loaderLogs.scrollTop = loaderLogs.scrollHeight; };
+        const triggerShake = () => { loaderWin.classList.remove('shake'); void loaderWin.offsetWidth; loaderWin.classList.add('shake'); };
+
+        const timer = setInterval(() => {
+          tickCount++;
+          if (isPaused) { if (stalled72 && !stalled98) loaderBrand.textContent = Math.random() < 0.5 ? 'ERR0R' : '403##'; return; }
+          pct += stalled72 ? (0.9 + Math.random() * 1.8) : (1.0 + Math.random() * 2.0);
+
+          if (!stalled72 && pct >= 72) {
+            pct = 72.4; stalled72 = true; isPaused = true;
+            loaderBar.style.width = '72.4%'; loaderPct.textContent = '72.4%';
+            loaderWin.classList.add('breach-warn'); loaderBarTitle.textContent = 'ALERT // SECURITY BARRIER DETECTED';
+            triggerShake(); SFX.firewallAlert();
+            loaderStatus.textContent = '⚠ SECURITY FIREWALL DETECTED // ACCESS BLOCKED';
+            appendLog('&gt; <span class="err">[ALERT] INTERNAL BARRIER DETECTED AT 72.4%</span>');
+            setTimeout(() => { triggerShake(); SFX.deny(); loaderStatus.textContent = 'INJECTING FORCE OVERRIDE [0xBD0927]...'; appendLog('&gt; <span class="err">FORCING ROOT OVERRIDE PAYLOAD...</span>'); }, 850);
+            setTimeout(() => { loaderWin.classList.remove('breach-warn'); loaderBarTitle.textContent = 'BREACH PROTOCOL // BARRIER SHATTERED'; triggerShake(); SFX.shatter(); loaderStatus.textContent = 'BARRIER BREACHED // RESUMING DECRYPTION...'; appendLog('&gt; FIREWALL SHATTERED... <span class="ok">[BREACHED]</span>'); isPaused = false; }, 1850);
+            return;
+          }
+          if (!stalled98 && pct >= 98.5) {
+            pct = 98.7; stalled98 = true; isPaused = true;
+            loaderBar.style.width = '98.7%'; loaderPct.textContent = '98.7%';
+            loaderStatus.textContent = 'FINALIZING SESSION HANDSHAKE...'; SFX.tick(true);
+            setTimeout(() => { isPaused = false; }, 480); return;
+          }
+
+          if (pct >= 100) pct = 100;
+          loaderBar.style.width = pct.toFixed(1) + '%'; loaderPct.textContent = pct.toFixed(1).padStart(4, '0') + '%';
+          if (tickCount % 2 === 0) SFX.tick(stalled72);
+          loaderBrand.textContent = (pct < 97 && Math.random() < 0.45) ? Array.from({ length: 5 }, () => Math.floor(Math.random() * 10)).join('') : 'LIMES';
+          while (printed < logSteps.length && pct >= logSteps[printed].at) { appendLog(logSteps[printed].html); printed++; }
+
+          if (pct >= 100) {
+            clearInterval(timer); loaderBrand.textContent = 'LIMES';
+            loaderStatus.textContent = 'DECRYPTION COMPLETE // UNLOCKING SERVER';
+            appendLog('&gt; <span class="ok">ACCESS GRANTED. ENTERING LIMES INTERNAL SERVER.</span>');
+            setTimeout(() => {
+              SFX.granted(); loaderWin.classList.add('breach-granted');
+              shutterTop.classList.add('closed'); shutterBot.classList.add('closed');
+              gateEl.classList.add('exited'); gateActive = false; appEl.classList.add('visible');
+              switchPage(targetPage || 'facility');
+              setTimeout(() => {
+                loaderEl.classList.remove('active');
+                shutterTop.classList.remove('closed'); shutterBot.classList.remove('closed');
+                shutterTop.classList.add('split'); shutterBot.classList.add('split');
+                setTimeout(() => { shutterTop.className = ''; shutterBot.className = ''; isLoading = false; }, 680);
+              }, 950);
+            }, 260);
+          }
+        }, 85);
+      }
+
+      function returnGate() {
+        stopTelemetry(); stopDiskPlayback(false); SFX.click();
+        gateEl.classList.remove('exited'); appEl.classList.remove('visible');
+        if (!gateActive) { gateActive = true; drawMatrix(); }
+      }
+
+      document.getElementById('enter-archive-btn').addEventListener('click', () => runBreachLoader('facility'));
+      document.getElementById('gate-quick-links').addEventListener('click', e => { const ch = e.target.closest('.quick-chip'); if (ch) runBreachLoader(ch.dataset.jump); });
+      dockNav.addEventListener('click', e => { const btn = e.target.closest('.dock-btn'); if (!btn) return; SFX.click(); switchPage(btn.dataset.page); });
+      document.getElementById('disconnect-btn').addEventListener('click', returnGate);
+      document.getElementById('dock-home-btn').addEventListener('click', returnGate);
+
+      const sfxBtn = document.getElementById('sfx-toggle-btn');
+      sfxBtn.addEventListener('click', () => { const on = SFX.toggle(); sfxBtn.textContent = on ? 'SFX: ON' : 'SFX: OFF'; sfxBtn.classList.toggle('sfx-on', on); });
+    })();
+  </script>
+</body>
+</html>
