@@ -2577,16 +2577,80 @@
         });
         document.getElementById('id-clear-photo-btn').addEventListener('click', () => { SFX.click(); photoImg = null; fileIn.value = ''; photoNameEl.textContent = '미등록'; drawPass(); });
 
-        document.getElementById('id-download-btn').addEventListener('click', () => {
-          SFX.granted(); drawPass();
+        function dataUrlToBlob(dataUrl) {
+          const parts = dataUrl.split(',');
+          const mime = parts[0].match(/:(.*?);/)[1];
+          const bin = atob(parts[1]);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          return new Blob([arr], { type: mime });
+        }
+
+        function openMobileSaveModal(dataUrl, fileName) {
+          stopTelemetry();
+          mCode.textContent = `ID ISSUED // ${fileName}`;
+          mBadge.textContent = 'SAVE PNG';
+          mBadge.className = 'risk-badge risk-RESTRICTED';
+          mBody.innerHTML = `
+            <div style="text-align:center;">
+              <p style="margin:0 0 14px;font-size:13.5px;color:#cfe6e8;">
+                아래 출입증 이미지를 <strong style="color:#09D8C7;">길게 눌러 [사진에 저장]</strong>을 선택하세요.
+              </p>
+              <img src="${dataUrl}" alt="${esc(fileName)}" style="width:100%;max-width:680px;height:auto;display:block;margin:0 auto 16px;border:1px solid var(--mint-line);border-radius:10px;" />
+              <a href="${dataUrl}" download="${esc(fileName)}" style="display:inline-block;padding:10px 20px;background:var(--mint);color:var(--black);font-family:var(--mono);font-size:11.5px;font-weight:800;">파일 앱으로 다운로드 ↓</a>
+            </div>
+          `;
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function prepareNextSerial() {
           recordSerial(currentSerial);
-          const a = document.createElement('a');
-          const safe = (nameIn.value || 'AGENT').trim().replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
-          a.download = `LIMES-ID-${safe || 'AGENT'}.png`; a.href = cv.toDataURL('image/png'); a.click();
-          // 발급 직후 다음 발급 시 중복 방지를 위해 새 고유 번호 자동 준비
           const th = ROLE_THEMES[roleSel.value] || ROLE_THEMES.GUIDE;
           issueUniqueSerial(th.prefix);
           drawPass();
+        }
+
+        document.getElementById('id-download-btn').addEventListener('click', async () => {
+          SFX.granted();
+          drawPass();
+
+          const safe = (nameIn.value || 'AGENT').trim().replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
+          const fileName = `LIMES-ID-${safe || 'AGENT'}.png`;
+          const dataUrl = cv.toDataURL('image/png');
+          const blob = dataUrlToBlob(dataUrl);
+
+          const isIOS = /iP(hone|ad|od)/i.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+          if (isIOS) {
+            try {
+              const file = new File([blob], fileName, { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], title: fileName });
+                prepareNextSerial();
+                return;
+              }
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+            // 공유 시트가 지원되지 않는 인앱 브라우저에서는 이미지 저장 창 표시
+            openMobileSaveModal(dataUrl, fileName);
+            prepareNextSerial();
+            return;
+          }
+
+          // PC · 안드로이드: Blob URL로 안정적인 직접 다운로드
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = fileName;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+          prepareNextSerial();
         });
 
         tiltBox.addEventListener('mousemove', e => {
