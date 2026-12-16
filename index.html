@@ -652,18 +652,21 @@
     }
 
     /* =========================================================================
-       PAGE 05: 작전 로그 채널 — 전술 주파수 통신 데크 UI
+       PAGE 05: 작전 로그 채널 — 표지 + 전술 주파수 통신 데크 UI
        ========================================================================= */
     .comms-rack { display: flex; flex-direction: column; gap: 16px; }
     .comms-unit {
       position: relative;
       background: linear-gradient(135deg, rgba(11, 22, 39, 0.96) 0%, rgba(4, 8, 15, 0.98) 68%, rgba(65, 30, 58, 0.34) 100%);
       border: 1px solid var(--mint-line); overflow: hidden;
-      display: grid; grid-template-columns: 205px 1fr 220px; align-items: stretch;
+      display: grid; grid-template-columns: 205px 1fr 235px; align-items: stretch;
       box-shadow: 0 14px 36px rgba(0,0,0,0.6);
     }
+    .comms-unit.has-cover {
+      grid-template-columns: 160px 180px 1fr 235px;
+    }
     .comms-unit::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 3;
       background: linear-gradient(90deg, var(--mint), transparent 55%, var(--crimson));
     }
     .comms-unit.offline {
@@ -671,9 +674,29 @@
     }
     .comms-unit.offline::before { background: var(--slate); }
 
+    /* 맨 앞 표지 이미지 슬롯 */
+    .comms-cover {
+      position: relative; background: #02050a; border-right: 1px solid var(--slate);
+      min-height: 168px; overflow: hidden;
+    }
+    .comms-cover img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+      display: block; transition: transform 0.45s ease;
+    }
+    .comms-unit:hover .comms-cover img { transform: scale(1.06); }
+    .comms-cover::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(3,6,11,0.35) 0%, transparent 35%, rgba(3,6,11,0.78) 100%);
+    }
+    .comms-cover-tag {
+      position: absolute; bottom: 8px; left: 8px; z-index: 2;
+      padding: 2px 6px; background: rgba(3,6,11,0.85); border: 1px solid rgba(9,216,199,0.45);
+      font-family: var(--mono); font-size: 8.5px; font-weight: 800; color: var(--mint); letter-spacing: 0.1em;
+    }
+
     /* 좌측 주파수 미터 패널 */
     .comms-freq-bay {
-      padding: 20px 18px; background: rgba(2, 5, 10, 0.86); border-right: 1px solid var(--slate);
+      padding: 18px 16px; background: rgba(2, 5, 10, 0.86); border-right: 1px solid var(--slate);
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
     .comms-ch-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10.5px; }
@@ -681,7 +704,7 @@
     .offline .comms-ch-id { color: var(--dim); }
     .comms-live-pill { padding: 2px 7px; background: var(--maroon); border: 1px solid var(--crimson); color: #ff8e9e; font-size: 9px; font-weight: 800; }
     .offline .comms-live-pill { background: transparent; border-color: var(--slate); color: var(--dim); }
-    .comms-freq-num { font-family: var(--brand); font-size: 20px; color: #fff; letter-spacing: 0.04em; line-height: 1.1; }
+    .comms-freq-num { font-family: var(--brand); font-size: 19px; color: #fff; letter-spacing: 0.04em; line-height: 1.15; }
     .offline .comms-freq-num { color: var(--dim); }
 
     /* 실시간 움직이는 신호 바 */
@@ -694,27 +717,36 @@
     @keyframes eqBounce { from { height: 4px; opacity: 0.45; } to { height: 24px; opacity: 1; } }
 
     /* 중앙 작전 채널 정보 */
-    .comms-mid { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .comms-mid { padding: 20px 22px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
     .comms-meta-line { font-family: var(--mono); font-size: 10.5px; color: #ff8c9b; letter-spacing: 0.12em; display: flex; gap: 14px; flex-wrap: wrap; }
     .offline .comms-meta-line { color: var(--dim); }
-    .comms-title { margin: 2px 0 4px; font-size: 20px; font-weight: 800; color: #fff; }
+    .comms-title { margin: 2px 0 4px; font-size: 19px; font-weight: 800; color: #fff; }
     .comms-desc { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.6; }
 
-    /* 우측 채널 접속 스위치 영역 */
+    /* 우측 채널 접속 스위치 영역 (다중 링크 지원) */
     .comms-action-bay {
-      padding: 20px; border-left: 1px dashed var(--slate); background: rgba(7, 14, 25, 0.7);
-      display: flex; flex-direction: column; justify-content: center; gap: 10px;
+      padding: 16px 18px; border-left: 1px dashed var(--slate); background: rgba(7, 14, 25, 0.74);
+      display: flex; flex-direction: column; justify-content: center; gap: 8px;
     }
-    .comms-enc { font-family: var(--mono); font-size: 9.5px; color: var(--dim); text-align: center; letter-spacing: 0.12em; }
+    .comms-enc { font-family: var(--mono); font-size: 9.5px; color: var(--dim); text-align: center; letter-spacing: 0.12em; margin-bottom: 2px; }
+    .comms-btn-stack { display: flex; flex-direction: column; gap: 7px; }
     .comms-tune-btn {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 14px; background: var(--mint); color: var(--black);
-      font-family: var(--brand); font-size: 11px; letter-spacing: 0.12em; font-weight: 700;
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 13px; background: var(--mint); color: var(--black);
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; font-weight: 800;
+      clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
       transition: 0.18s;
     }
-    .comms-tune-btn:hover { background: #fff; box-shadow: 0 0 24px rgba(9,216,199,0.45); }
-    .comms-tune-btn.pending { background: rgba(13,26,47,0.9); border: 1px solid var(--slate); color: var(--dim); pointer-events: none; clip-path: none; font-family: var(--mono); }
+    .comms-tune-btn:hover { background: #fff; box-shadow: 0 0 22px rgba(9,216,199,0.45); }
+    .comms-tune-btn.sub-link {
+      background: rgba(9, 216, 199, 0.12); color: var(--mint);
+      border: 1px solid var(--mint-line); clip-path: none;
+    }
+    .comms-tune-btn.sub-link:hover { background: var(--mint); color: var(--black); }
+    .comms-tune-btn.pending {
+      justify-content: center; background: rgba(13,26,47,0.9); border: 1px solid var(--slate);
+      color: var(--dim); pointer-events: none; clip-path: none;
+    } { background: rgba(13,26,47,0.9); border: 1px solid var(--slate); color: var(--dim); pointer-events: none; clip-path: none; font-family: var(--mono); }
 
     /* =========================================================================
        PAGE 06: 가로형 스위스 사원증 발급 단말 (직군 컬러 고정 + 자동 중복방지 ID)
