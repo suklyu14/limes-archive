@@ -467,11 +467,11 @@ window.LIMES_DATA = {
       sector: "SECTOR B5 // CELL 04",
       encryption: "AES-LIMES // LIVE",
       cover: "https://i.ibb.co/yB0JgH3v/from-Pix-AI-2088482647128718473.png",
-      title: "LM-E-003 전담 조율 임무 채널",
-      desc: "자진 격리를 요청한 S급 변이 개체 LM-E-003의 코어 안정화 과정을 기록하는 실시간 작전 채널.",
+      title: "마지막 가이딩",
+      desc: "2년 전 죽은 내 연인이 괴물로 돌아왔다. 내 임무는 그의 폐기다.",
       links: [
-        { label: "마지막 가이딩 BLOOM", url: "https://bloom-ai.me/content/35518d22-f01f-42e8-8f04-66ad82a437ea" },
-        { label: "마지막 가이딩", url: "https://두번째주소" }
+        { label: "BLOOM", url: "https://bloom-ai.me/content/35518d22-f01f-42e8-8f04-66ad82a437ea" },
+        { label: "ZETA", url: "https://zeta-ai.io/ko/plots/15a66303-4031-4c26-923f-c959b0e83b90/profile?share_id=hun52xx6" }
       ]
     }
   ],
