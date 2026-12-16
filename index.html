@@ -914,7 +914,8 @@
       .iso-stage { min-height: 460px; }
       .vault-split, .id-studio, .disk-modal-grid { grid-template-columns: 1fr; }
       .disk-sidebar { position: static; }
-      .comms-unit { grid-template-columns: 1fr; }
+      .comms-unit, .comms-unit.has-cover { grid-template-columns: 1fr; }
+      .comms-cover { border-right: 0; border-bottom: 1px solid var(--slate); height: 240px; }
       .comms-freq-bay { border-right: 0; border-bottom: 1px solid var(--slate); }
       .comms-action-bay { border-left: 0; border-top: 1px dashed var(--slate); }
     }
@@ -2192,17 +2193,37 @@
         }
       });
 
-      /* =====================================================================
-         11. PAGE 05: 전술 주파수 통신 채널 렌더링
+     /* =====================================================================
+         11. PAGE 05: 전술 주파수 통신 채널 렌더링 (표지 + 다중 링크 지원)
          ===================================================================== */
       const eqBars = Array.from({ length: 14 }, (_, i) => `<i style="animation-delay:${(i * 0.08).toFixed(2)}s"></i>`).join('');
       const commsRack = document.getElementById('comms-rack');
       commsRack.innerHTML = (data.dispatches || []).map(sc => {
-        const hasUrl = sc.url && sc.url.trim() !== '' && sc.url !== '#';
+        const rawLinks = (sc.links && sc.links.length)
+          ? sc.links
+          : [{ label: 'TUNE CHANNEL', url: sc.url || '' }];
+        const hasLive = rawLinks.some(l => l.url && l.url.trim() !== '' && l.url !== '#');
+        const hasCover = Boolean(sc.cover && sc.cover.trim() !== '');
+
+        const btnHtml = rawLinks.map((lk, idx) => {
+          const valid = lk.url && lk.url.trim() !== '' && lk.url !== '#';
+          const cls = valid ? (idx > 0 ? 'sub-link' : '') : 'pending';
+          return `<a class="comms-tune-btn ${cls}" href="${valid ? esc(lk.url) : '#'}" ${valid ? 'target="_blank" rel="noopener"' : ''}>
+            <span>${valid ? esc(lk.label || 'TUNE CHANNEL') : 'LINK STANDBY'}</span>
+            ${valid ? '<span>→</span>' : ''}
+          </a>`;
+        }).join('');
+
         return `
-          <article class="comms-unit">
+          <article class="comms-unit ${hasCover ? 'has-cover' : ''}">
+            ${hasCover ? `
+              <div class="comms-cover">
+                <img src="${esc(sc.cover)}" alt="${esc(sc.code)}" loading="lazy" />
+                <span class="comms-cover-tag">${esc(sc.code)}</span>
+              </div>
+            ` : ''}
             <div class="comms-freq-bay">
-              <div class="comms-ch-row"><span class="comms-ch-id">${esc(sc.channel || 'CH-01')}</span><span class="comms-live-pill">${hasUrl ? '● LIVE' : 'STANDBY'}</span></div>
+              <div class="comms-ch-row"><span class="comms-ch-id">${esc(sc.channel || 'CH-01')}</span><span class="comms-live-pill">${hasLive ? '● LIVE' : 'STANDBY'}</span></div>
               <div class="comms-freq-num">${esc(sc.freq || '148.42 MHz')}</div>
               <div class="comms-eq" aria-hidden="true">${eqBars}</div>
             </div>
@@ -2213,9 +2234,7 @@
             </div>
             <div class="comms-action-bay">
               <div class="comms-enc">${esc(sc.encryption || 'ENCRYPTED LINK')}</div>
-              <a class="comms-tune-btn ${hasUrl ? '' : 'pending'}" href="${hasUrl ? esc(sc.url) : '#'}" ${hasUrl ? 'target="_blank" rel="noopener"' : ''}>
-                ${hasUrl ? 'TUNE CHANNEL →' : 'LINK STANDBY'}
-              </a>
+              <div class="comms-btn-stack">${btnHtml}</div>
             </div>
           </article>
         `;
@@ -2233,7 +2252,7 @@
           </div>
           <div class="comms-action-bay">
             <div class="comms-enc">NO CARRIER</div>
-            <div class="comms-tune-btn pending">CHANNEL LOCKED</div>
+            <div class="comms-btn-stack"><div class="comms-tune-btn pending">CHANNEL LOCKED</div></div>
           </div>
         </article>
       `;
