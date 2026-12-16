@@ -459,6 +459,7 @@ window.LIMES_DATA = {
   ],
 
   // 8. 페이지 05: 작전 로그 채널
+// 8. 페이지 05: 작전 로그 채널
   dispatches: [
     {
       channel: "CH-01",
@@ -466,11 +467,15 @@ window.LIMES_DATA = {
       code: "OP-003",
       sector: "SECTOR B5 // CELL 04",
       encryption: "AES-LIMES // LIVE",
+      cover: "https://i.ibb.co/yB0JgH3v/from-Pix-AI-2088482647128718473.png",
       title: "LM-E-003 전담 조율 임무 채널",
       desc: "자진 격리를 요청한 S급 변이 개체 LM-E-003의 코어 안정화 과정을 기록하는 실시간 작전 채널.",
-      url: "" // 나중에 봇 링크를 "" 안에 입력
+      links: [
+        { label: "마지막 가이딩(Bloom)", url: "https://bloom-ai.me/content/35518d22-f01f-42e8-8f04-66ad82a437ea" },
+        { label: "마지막 가이딩", url: "여기에_두번째_주소_입력" }
+      ]
     }
-  ],
+  ],,
 
   // 9. [확장용] 나만의 새 메뉴 페이지 슬롯
   customPages: []
