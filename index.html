@@ -2254,7 +2254,11 @@
          ===================================================================== */
       (function initIdCardStudio() {
         const cv = document.getElementById('id-card-canvas'); if (!cv) return;
-        const c = cv.getContext('2d'), W = 1140, H = 700;
+        const c = cv.getContext('2d');
+        const W = 1140, H = 700;
+        const SCALE = 2; // 2배 고화질(2280×1400) · 더 올리려면 3(3420×2100)으로 변경
+        cv.width = W * SCALE;
+        cv.height = H * SCALE;
 
         const nameIn = document.getElementById('id-name'), serialValEl = document.getElementById('id-serial-val');
         const roleSel = document.getElementById('id-role'), sectorSel = document.getElementById('id-sector');
