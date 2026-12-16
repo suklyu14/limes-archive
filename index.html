@@ -2358,9 +2358,13 @@
           const line = isErr ? 'rgba(189,9,39,0.55)' : th.line;
           const accent = isErr ? '#BD0927' : th.accent, accentText = isErr ? '#FFFFFF' : th.accentText;
 
+          c.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+          c.imageSmoothingEnabled = true;
+          c.imageSmoothingQuality = 'high';
           c.clearRect(0, 0, W, H);
           c.save();
-          rrect(c, 10, 10, W - 20, H - 20, 22);
+          c.beginPath();
+          c.rect(0, 0, W, H);
           c.clip();
 
           const g = c.createLinearGradient(0, 0, W, H);
@@ -2514,8 +2518,9 @@
           c.textAlign = 'left';
 
           c.restore();
-          rrect(c, 10, 10, W - 20, H - 20, 22);
-          c.strokeStyle = isErr ? '#BD0927' : line; c.lineWidth = isErr ? 3 : 2; c.stroke();
+          c.strokeStyle = isErr ? '#BD0927' : line;
+          c.lineWidth = isErr ? 4 : 2;
+          c.strokeRect(1.5, 1.5, W - 3, H - 3);
         }
 
         [nameIn, traitIn].forEach(el => el.addEventListener('input', drawPass));
