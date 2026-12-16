@@ -2201,7 +2201,7 @@
 
         const btnHtml = rawLinks.map((lk, idx) => {
           const valid = lk.url && lk.url.trim() !== '' && lk.url !== '#';
-          const cls = valid ? (idx > 0 ? 'sub-link' : '') : 'pending';
+          const cls = valid ? '' : 'pending';
           return `<a class="comms-tune-btn ${cls}" href="${valid ? esc(lk.url) : '#'}" ${valid ? 'target="_blank" rel="noopener"' : ''}>
             <span>${valid ? esc(lk.label || 'TUNE CHANNEL') : 'LINK STANDBY'}</span>
             ${valid ? '<span>→</span>' : ''}
