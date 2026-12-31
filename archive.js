@@ -473,6 +473,19 @@ window.LIMES_DATA = {
         { label: "BLOOM", url: "https://bloom-ai.me/content/35518d22-f01f-42e8-8f04-66ad82a437ea" },
         { label: "ZETA", url: "https://zeta-ai.io/ko/plots/15a66303-4031-4c26-923f-c959b0e83b90/profile?share_id=hun52xx6" }
       ]
+    },
+    {
+      channel: "CH-02",
+      code: "OP-004",
+      sector: "CIVILIAN ZONE // UNCONFIRMED",
+      encryption: "AES-LIMES // LIVE",
+      cover: "https://i.ibb.co/YBCTvsyQ/from-Pix-AI-2090944366270338262.png",
+      title: "완벽한 남친 옆, 나만 보이는 존재",
+      desc: '"오늘 유독 예민하네."\n내 떨림의 이유를 그만 모른다.',
+      links: [
+        { label: "BLOOM", url: "https://bloom-ai.me/content/b9053289-3d79-4006-979d-908e13300248" },
+        { label: "ZETA", url: "https://zeta-ai.io/ko/plots/b78e21d4-c1b8-464a-97c8-6539caf70d98/profile?share_id=87ja8ca5a" }
+      ]
     }
   ],
 
