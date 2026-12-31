@@ -10,21 +10,22 @@ window.LIMES_DATA = {
     koreanName: "리메스",
     logoUrl: "https://i.ibb.co/Jjps5HCy/LIMES-2.png",
     nodeId: "MIRROR-KR04 // SUBNET-09",
-    version: "KERNEL 6.22-ARCHIVE",
+    version: "KERNEL 6.30-ARCHIVE",
     gateLine: "비인가 미러 노드로 접속됨. 열람 및 복호화 기록은 감찰 서버에 저장될 수 있습니다.",
     serverPreamble: "기준 물리 법칙이 무너지고 이질 법칙이 지배하는 단층 공간 「공백(Hollow)」을 봉쇄하며, 관련 개체와 인력을 관리하는 초국가적 기관 LIMES의 내부 서버. 대외적으로는 다국적 바이오·에너지 기업으로 위장 운영된다.",
     ticker: [
       "LIMES INTERNAL NETWORK // UNSANCTIONED MIRROR",
       "COGNITIVE FILTER STATUS: NOMINAL",
       "FACILITY SCHEMATIC: 1F+ (68F) TO B7 INDEXED",
+      "LM-S RECORDS: PARTIAL OBSERVATION LOGGED",
+      "PERSONNEL DIRECTORY: SECTOR 06 ACTIVE",
       "DOC-03 / DOC-02: RESTRICTED DIRECTIVES",
-      "DISK REC-H014: PIN ENCRYPTED",
-      "DOC-01 / DOC-00: ACCESS DENIED"
+      "DISK REC-H014: PIN ENCRYPTED"
     ],
     notice: "LIMES INTERNAL TERMINAL // 본 서버의 기록은 외부 유출이 금지되어 있으며, 3등급 이상 문서에 무단 접근할 경우 행정 심의 대상이 된다."
   },
 
-  // 2. 페이지 01: 시설 구획 (객관적 설명체)
+  // 2. 페이지 01: 시설 구획
   facilities: [
     {
       floor: "1F+",
@@ -137,7 +138,7 @@ window.LIMES_DATA = {
     }
   ],
 
-  // 3. 페이지 02: 분류 · 규약 (계열별 3줄 시약 랙 + 담백한 백과사전 문체)
+  // 3. 페이지 02: 분류 · 규약
   protocolGroups: [
     {
       groupCode: "RACK 01",
@@ -166,8 +167,8 @@ window.LIMES_DATA = {
           body: `공백 내부의 이질 법칙 속에서 자생한 비인간 변칙체.\n\n자아 없는 공간·물리 현상(LM-P 환경형)과 공백 환경에 맞춰 진화한 비생물학적 포식자(LM-B 생태형)로 구분된다.`
         },
         {
-          code: "TAX-06", en: "SOVEREIGN", ko: "고위 고유체", unit: "LM-S", color: "#2C70B8",
-          body: `일반 환경형이나 생태형의 규격을 벗어나는 최상위 변칙 지성체 분류.\n\n현재 단말 권한에서는 분류 코드 외의 세부 관측 기록과 대응 지침이 비공개 처리되어 있다.`
+          code: "TAX-06", en: "SOVEREIGN", ko: "상위 고유체", unit: "LM-S", color: "#2C70B8",
+          body: `일반 환경형이나 생태형의 규격을 벗어나는 최상위 변칙 지성체 분류.\n\n극소수의 단편 관측 기록만 제한적으로 색인되어 있으며, 대부분 유효한 격리 수단과 대응 지침이 확립되지 않았다.`
         }
       ]
     },
@@ -216,10 +217,10 @@ window.LIMES_DATA = {
     { id: "LM-E", label: "LM-E", sub: "변이체", emptyTitle: "NO RECORD // LM-E", emptyMsg: "열람 가능한 변이체 기록이 없습니다." },
     { id: "LM-P", label: "LM-P", sub: "환경형", emptyTitle: "NO RECORD // LM-P", emptyMsg: "열람 가능한 환경형 기록이 없습니다." },
     { id: "LM-B", label: "LM-B", sub: "생태형", emptyTitle: "NO RECORD // LM-B", emptyMsg: "열람 가능한 생태형 기록이 없습니다." },
-    { id: "LM-S", label: "LM-S", sub: "고위 고유체", emptyTitle: "RESTRICTED // LM-S", emptyMsg: "권한 부족으로 해당 분류의 기록을 열람할 수 없습니다." }
+    { id: "LM-S", label: "LM-S", sub: "상위 고유체", emptyTitle: "RESTRICTED // LM-S", emptyMsg: "권한 부족으로 해당 분류의 기록을 열람할 수 없습니다." }
   ],
 
-  // 5. 개체 기록 (과장 없는 건조·명확한 나무위키형 서술)
+  // 5. 개체 기록 (다중 이미지는 images 배열로 입력)
   entities: [
     {
       code: "LM-E-003",
@@ -244,6 +245,85 @@ window.LIMES_DATA = {
       protocols: `1. 개체는 심층 격리동 B5-04 단독 차폐 셀에 수용하며, 담당 감찰관 문현서의 실시간 모니터링 아래 관리한다.\n2. 공식 각인 개체 특성상 타인의 조율에 강한 거부 반응을 보이므로, 등록된 각인 파트너에게만 출입과 조율을 허가한다.\n3. 매 회차 코어 폭주도와 변이율 수치를 기록하며, 출력이 임계치에 근접하면 즉시 자동 차폐 격벽을 가동한다.`,
       description: `고열 계열 S급 공백(LM-H-014) 내부에 장기간 고립되면서, 본래 보유하던 열 에너지 조작 능력이 공백의 이질 법칙과 비가역적으로 융합된 S급 변이 개체.\n\n기본적인 인지 능력과 의사소통은 정상 수준을 유지하고 있으며 격리 절차에도 협조적이다. 다만 능력을 개방하거나 감정이 급변할 때, 또는 조율이 장시간 이루어지지 않을 경우 코어 폭주도가 빠르게 상승한다.`,
       addendum: `[B5 관찰실 운용 메모]\n개체와 배정된 전담 가이드는 사고 이전 공식 등록된 각인 파트너 관계다. 조율이 누적됨에 따라 사적 감정 유착이나 임무 판단 저하가 나타나지 않는지 감찰 기록에 지속적으로 병기할 것.`
+    },
+    {
+      code: "LM-S-002",
+      num: "002",
+      category: "LM-S",
+      categoryLabel: "상위 고유체 · 빛의 법칙",
+      risk: "CRITICAL",
+      clearanceLabel: "DOC-02",
+      title: "백(白)",
+      alias: "외견 20대 후반 추정 · 신장 190cm (인간형)",
+      department: "비격리 · 상시 추적 대상",
+      images: [
+        "https://i.ibb.co/Z6D9k0Zt/u9432652886-ar-3749-edit-h-9acf2942-2e3c-4296-890b-689bf4fb6e7d-1.png",
+        "https://i.ibb.co/2YqY1vzF/from-Pix-AI-2091982831455038585.png"
+      ],
+      imageCaption: "OPTICAL ANOMALY // LM-S-002 RECORD",
+      metrics: [
+        { label: "CLASS", value: "LM-S (LIGHT)" },
+        { label: "APPARENT", value: "20s / 190cm" },
+        { label: "LAW TYPE", value: "빛의 법칙 지배" },
+        { label: "STATUS", value: "UNCONTAINED" }
+      ],
+      summary: "빛의 법칙으로 온전한 체온과 인간형 육체를 응축해 빚어낸 상위 고유체. 단층 개방 없이 현실 구역을 자유롭게 오간다.",
+      protocols: `1. 현재 재단의 물리 차폐 설비와 표준 관측 장비로는 개체의 이동을 통제하거나 격리할 수 없다.\n2. 일반인의 시야에는 포착되지 않은 채 특정 인원에게만 선택적으로 접촉하는 사례가 보고되므로, 이상 현상 감지 시 단독 대응을 금지하고 즉시 상부에 보고한다.`,
+      description: `빛의 법칙을 지배하는 상위 고유체(LM-S). 빛을 응축해 실제 인간과 구별되지 않는 체온과 육체를 빚어낸 실체로, 외견은 20대 후반의 남성형(신장 약 190cm)을 띠나 육체의 세부는 의지에 따라 자유롭게 조율할 수 있다.\n\n일반적인 고유체와 달리 별도의 공백 단층을 열지 않고도 인간 세계를 자유롭게 오간다. 특히 빛이 사물을 스쳐 지나듯 누구를 흔적 없이 투과하고 누구에게 온전한 모습과 감촉, 목소리로 닿을지를 개체의 의지로 결정하는 선택적 실체화 특성을 보인다.`,
+      addendum: `[생체·법칙연구국 관측 메모]\n환경형 고유체 LM-P-700(백색 광학 공백) 내부에서 최초 파장 흔적이 검출되었다. 현재 재단의 인지 필터와 표준 감시망은 해당 개체에게 실질적인 효력을 발휘하지 못한다.`
+    },
+    {
+      code: "LM-S-004",
+      num: "004",
+      category: "LM-S",
+      categoryLabel: "상위 고유체 · 미확인 지성체",
+      risk: "CRITICAL",
+      clearanceLabel: "DOC-02",
+      title: "불명 「붉은 실이 묶인 속죄양」",
+      alias: "가칭: 속죄양 · 추정 신장 200cm",
+      department: "비격리 · 단편 관측 기록",
+      images: [
+        "https://i.ibb.co/Fb90v5dZ/suklyu-no-yellow-eyes-amber-eyes-golden-eyes-vertica-311caa53-948c-4bad-bdb0-0935624cb3f3-0.png",
+        "https://i.ibb.co/zMkBG1G/suklyu-Refined-Korean-dark-fantasy-semi-realistic-digital-ill-1eb6cf03-b1cb-4eab-a3e2-57810d1b95a9-2.png",
+        "https://i.ibb.co/6300PQs/suklyu-Refined-Korean-dark-fantasy-semi-realistic-digital-ill-c2fa46a8-0be5-42c4-b217-ddf419f015f2-1.png"
+      ],
+      imageCaption: "FRAGMENTED CAPTURE // LM-S-004",
+      metrics: [
+        { label: "CLASS", value: "LM-S (UNKNOWN)" },
+        { label: "HEIGHT", value: "~200cm EST." },
+        { label: "AGE", value: "UNKNOWN" },
+        { label: "STATUS", value: "UNCONTAINED" }
+      ],
+      summary: "정확한 명칭과 지배 법칙이 규명되지 않은 추정 신장 200cm의 상위 고유체. 신체 전반에 얽힌 붉은 실이 주요 식별 특징이다.",
+      protocols: `1. 유효한 격리 수단과 교전 지침이 확립되지 않았다.\n2. 현장 수색 중 붉은 실 형태의 변칙 구조물이나 개체 출현 징후가 확인되면 즉시 탐색을 중단하고 외곽 구역을 봉쇄한다.`,
+      description: `정확한 명칭과 기원, 연령이 모두 불명인 상위 고유체(LM-S). 단편적인 시각 자료 기준 신장 약 200cm에 달하는 장신으로 추정되며, 산양을 연상시키는 특징과 전신에 묶인 붉은 실이 핵심 식별 요소로 기록되어 있다.\n\n구체적인 지배 법칙과 행동 목적은 아직 밝혀지지 않았다. 다만 개체가 관측된 구역에서는 주변 공간이 이질적으로 변모하며, 대면 인원에게 극심한 위압감과 인지 혼란이 보고된다.`,
+      addendum: `[파장 분석실 단편 메모]\n회수된 시각 기록 외의 정밀 파장 데이터는 대부분 손상되었다. 관련 공백 및 추가 관측 사례가 확보되는 대로 기록을 갱신할 예정.`
+    },
+    {
+      code: "LM-P-700",
+      num: "700",
+      category: "LM-P",
+      categoryLabel: "환경형 고유체 · 무한 광학 공간",
+      risk: "RESTRICTED",
+      clearanceLabel: "DOC-03",
+      title: "백색 광학 공백",
+      alias: "Infinite White Void · LM-S-002 연관 단층",
+      department: "파장 분석실 B3 · 고위 단층 관측",
+      images: [
+        "https://i.ibb.co/kVSvLSDH/suklyu-Extreme-wide-shot-of-an-infinite-ethereal-white-void-d-6d676195-e1c6-40e3-b62d-45a93063ede2-0.png",
+        "https://i.ibb.co/gMfQ132c/suklyu-Extreme-wide-shot-of-an-infinite-ethereal-white-void-d-6d676195-e1c6-40e3-b62d-45a93063ede2-3.png"
+      ],
+      imageCaption: "FIELD-REC // LM-P-700 WHITE VOID",
+      metrics: [
+        { label: "CLASS", value: "LM-P (ENV)" },
+        { label: "BOUNDARY", value: "UNDEFINED" },
+        { label: "LIGHTING", value: "OMNIDIRECTIONAL" },
+        { label: "LINKED", value: "LM-S-002" }
+      ],
+      summary: "상위 고유체 백(LM-S-002)이 머물렀던 것으로 확인된 무한 백색 공간. 지평선과 그림자 없이 눈부신 빛만 끝없이 펼쳐져 있다.",
+      protocols: `1. 내부에서는 거리 감각과 방향 인지가 빠르게 상실되므로 진입 시 차광 보호구와 위치 고정용 비콘을 반드시 휴대한다.\n2. 시야 이상이나 극심한 공허감·방향 상실이 발생하면 즉시 탐사를 중단하고 철수한다.`,
+      description: `상위 고유체 LM-S-002(백)와 연관된 광학 계열 환경형 고유체(LM-P). 하늘과 바닥의 경계, 그림자, 기준이 될 만한 구조물이 전혀 존재하지 않으며, 사방에서 균일하고 눈부신 백색광이 끝없이 이어지는 공간이다.\n\n물리적 파괴성이나 공격적인 생태형 개체는 관측되지 않으나, 아무런 참조점이 없는 광활한 공백 상태 자체가 진입 인원의 시간 감각과 공간 인식을 급격히 마비시킨다. 표준 광학 거리 측정기 역시 공간의 한계를 계산하지 못하고 오류를 일으킨다.`,
+      addendum: `[B3 파장 분석 메모]\n열역학 붕괴 지대(LM-P-451)와 달리 즉각적인 신체 손상은 없으나, 공간 전체가 고밀도 광학 법칙으로 치환되어 있어 장시간 체류 시 심각한 인지 박리가 발생할 수 있다.`
     },
     {
       code: "LM-P-451",
@@ -356,7 +436,7 @@ window.LIMES_DATA = {
     }
   ],
 
-  // 6. 페이지 04: 기밀 문서 (건조하고 명료한 내부 문서 서술)
+  // 6. 페이지 04: 기밀 문서
   classifiedDocs: [
     {
       docId: "DOC-05",
@@ -458,7 +538,7 @@ window.LIMES_DATA = {
     }
   ],
 
-// 8. 페이지 05: 작전 로그 채널
+  // 8. 페이지 05: 작전 로그 채널
   dispatches: [
     {
       channel: "CH-01",
@@ -489,6 +569,98 @@ window.LIMES_DATA = {
     }
   ],
 
-  // 9. [확장용] 나만의 새 메뉴 페이지 슬롯
+  // 9. 페이지 06: 인원 명부 (카테고리 필터 + 재단 소속 인원 신원 파일)
+  personnelRoles: [
+    { id: "ALL",        label: "ALL",        sub: "전체" },
+    { id: "ESPER",      label: "ESPER",      sub: "에스퍼" },
+    { id: "INSPECTOR",  label: "INSPECTOR",  sub: "감찰관" },
+    { id: "RESEARCHER", label: "BIO-LAB",    sub: "연구원" },
+    { id: "GUIDE",      label: "GUIDE",      sub: "가이드" }
+  ],
+
+  personnel: [
+    {
+      id: "LM-E-1003",
+      role: "ESPER",
+      roleLabel: "S급 에스퍼",
+      name: "서강우",
+      enName: "SEO KANGWOO",
+      age: "31세",
+      height: "189cm",
+      ability: "열에너지 조작",
+      department: "전 중앙작전부 (B5-04 격리 이관)",
+      clearance: "SUSPENDED",
+      status: "TRANSFERRED",
+      statusLabel: "격리 이관",
+      images: [
+        "https://i.ibb.co/FCWfSm5/from-Pix-AI-2095221298357209588.png"
+      ],
+      summary: "열에너지 조작 계열 구 S급 에스퍼. 2년 전 LM-H-014 사변 이후 현재 B5-04 격리동으로 기록이 이관되었다.",
+      profile: `중앙작전부 소속으로 고위험 공백 제압 임무를 수행하던 S급 에스퍼. 고온의 열에너지를 생성하고 제어하는 데 특화된 최상위 전투 전력으로 분류되었다.\n\n2년 전 S급 공백 붕괴 사변(LM-H-014) 당시 내부에 고립되어 공식 사망 처리되었으나, 비가역 변이체 상태로 복귀한 뒤 현역 인원 명부에서 제외되어 개체 기록(LM-E-003)으로 이관되었다.`,
+      note: `[인사과 기록 이관 메모]\n현역 식별 코드(LM-E-1003)는 비활성화되었으며, 최신 생체 계측 및 관리 내역은 03 개체 기록의 LM-E-003 문서를 참조할 것.`
+    },
+    {
+      id: "LM-E-1029",
+      role: "ESPER",
+      roleLabel: "S급 에스퍼",
+      name: "차태건",
+      enName: "CHA TAEGEON",
+      age: "29세",
+      height: "188cm",
+      ability: "운동에너지 증폭",
+      department: "B1 중앙작전부 · 현장 대응팀",
+      clearance: "LV.04",
+      status: "ACTIVE",
+      statusLabel: "현역",
+      images: [
+        "https://i.ibb.co/99LJKsjN/from-Pix-AI-2095221629496543977.png"
+      ],
+      summary: "운동에너지 증폭 능력을 보유한 중앙작전부 소속 현역 S급 에스퍼.",
+      profile: `물체와 신체의 운동에너지를 순간적으로 증폭시켜 압도적인 타격력과 기동력을 발휘하는 S급 에스퍼. 고위험 공백(LM-H)의 현장 진압과 대형 생태형 고유체 제압 작전에 우선 투입되는 핵심 전력이다.\n\n출력 특성상 작전 중 침식 부하 상승 폭이 큰 편이므로, 복귀 직후 정해진 주기에 맞춰 정기 계측과 조율 절차를 이행한다.`,
+      note: `[인사과 평가 비고]\n임무 완수율과 현장 대응 안정성이 모두 최상위권으로 평가된다. 특이 보안 위반 이력 없음.`
+    },
+    {
+      id: "LM-I-2041",
+      role: "INSPECTOR",
+      roleLabel: "감찰관",
+      name: "문현서",
+      enName: "MOON HYUNSEO",
+      age: "33세",
+      height: "185cm",
+      ability: "비능력자 (행정 · 보안 감찰)",
+      department: "B2 감찰동 · B5 격리 감찰 전담",
+      clearance: "LV.03",
+      status: "ACTIVE",
+      statusLabel: "현역",
+      images: [
+        "https://i.ibb.co/20K6nVjj/from-Pix-AI-2095219956690137127.png"
+      ],
+      summary: "내부 보안 심의와 등록 인원 감찰을 담당하는 감찰동 소속 감찰관. 현재 B5-04 격리 셀 관리 감찰을 맡고 있다.",
+      profile: `B2 감찰동 소속으로 등록된 에스퍼·가이드 페어의 정기 감찰, 내부 보안 규정 위반 조사, 행정 심의 절차를 집행하는 감찰관.\n\n원칙 중심의 엄격한 규정 적용으로 알려져 있으며, 현재 심층 격리동 B5-04 셀(LM-E-003)의 관찰실 모니터링과 조율 출입 통제를 전담하고 있다.`,
+      note: `[감찰국 배정 비고]\n3등급 보안 인가 보유. 고위험 격리 구역 내 인원 유착 및 규정 이탈 여부 점검 권한이 부여되어 있음.`
+    },
+    {
+      id: "LM-R-3018",
+      role: "RESEARCHER",
+      roleLabel: "생체·법칙연구국 연구원",
+      name: "오지혁",
+      enName: "OH JIHYEOK",
+      age: "37세",
+      height: "183cm",
+      ability: "비능력자 (생체 · 이질 법칙 연구)",
+      department: "B3 파장 분석실 · B4 고보안 연구동",
+      clearance: "LV.03",
+      status: "ACTIVE",
+      statusLabel: "현역",
+      images: [
+        "https://i.ibb.co/Dfrv7G0D/from-Pix-AI-2095218674611825582.png"
+      ],
+      summary: "공백의 이질 법칙과 변칙 개체의 생체 구조를 분석하는 생체·법칙연구국 소속 책임 연구원.",
+      profile: `생체·법칙연구국 소속으로 공백 내부의 변칙 물리 법칙, 고유체 표본의 생체 메커니즘, 침식 파장 안정화 기술을 연구하는 인력.\n\nB3 파장 분석실과 B4 고보안 연구동을 오가며 현장에서 회수된 변칙 시료와 고위 단층 관측 데이터를 정리·분석하는 역할을 맡고 있다.`,
+      note: `[연구국 보안 비고]\n3등급 연구 구역 상시 출입 인가 보유. 세부 연구 과제의 일부는 상위 기밀 서버로 분리 관리됨.`
+    }
+  ],
+
+  // 10. [확장용] 나만의 새 메뉴 페이지 슬롯
   customPages: []
 };
